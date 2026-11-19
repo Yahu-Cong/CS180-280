@@ -1,0 +1,13 @@
+{
+  "seed": 180,
+  "groups": 8,
+  "size": 256,
+  "eligible_caption_groups": 1079,
+  "indoor_regex": "\\b(kitchen|bathroom|bedroom|living room|dining room|office|hallway)\\b",
+  "splits": [
+    "train",
+    "validation"
+  ],
+  "revision": "1c3b714c9691eb6dd11c2c1e92eab1ac29584fa0",
+  "selection": "uniform caption sampling; one stable row per source; no image-based filtering"
+}

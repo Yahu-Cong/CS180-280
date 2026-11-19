@@ -22,3 +22,20 @@ We use only its training and validation splits, because the test split contains 
 
 ## Limitations
 Indoor scenes are dominated by bathrooms and kitchens; the generators are from 2023–24; the scale is small; and the pretrained models that estimate 3D cues make their own mistakes.
+
+## Plane-intersection reprojection (jiankang)
+
+An executable implementation and reproducible pilot are in
+[`plane_reprojection/`](plane_reprojection/README.md). It fits planes from interior
+depth samples and compares their reprojected intersection against an RGB-annotated
+edge. The implementation includes a local annotation tool, synthetic validation,
+frozen depth/calibration inference, coverage tracking, and matched-caption analysis.
+
+The full MS COCOAI release was downloaded and SHA-256 verified. The new
+[dataset audit](docs/MS_COCOAI_dataset_zh.md) found caption overlap between official
+splits and source-dependent native resolutions. Its explicitly documented indoor
+keyword filter differs from the earlier subset described above.
+
+The initial 48-image experiment yielded 13 valid scores and only one matched real
+caption. It validates execution but cannot establish detection performance.
+See the [experiment report](results/plane_reprojection_pilot/EXPERIMENT_REPORT_ZH.md).

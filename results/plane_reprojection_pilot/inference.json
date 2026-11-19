@@ -1,0 +1,69 @@
+{
+  "depth_model": "/mnt/d/\u5b66\u4e60/05.\u8bfe\u7a0b/2026\u79cb/COMPSCI 180 - Intro to Computer Vision and Computational Photography/Project Final/models/depth-anything-v2-metric-indoor-small",
+  "depth_weights_sha256": "e990eb82fbf11b05b7813261196a2b841bdcf5a05f64396724a8987fa90504a3",
+  "model_config": {
+    "_commit_hash": null,
+    "architectures": [
+      "DepthAnythingForDepthEstimation"
+    ],
+    "backbone": null,
+    "backbone_config": {
+      "architectures": [
+        "Dinov2Model"
+      ],
+      "hidden_size": 384,
+      "image_size": 518,
+      "model_type": "dinov2",
+      "num_attention_heads": 6,
+      "out_features": [
+        "stage3",
+        "stage6",
+        "stage9",
+        "stage12"
+      ],
+      "out_indices": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "patch_size": 14,
+      "reshape_hidden_states": false,
+      "torch_dtype": "float32"
+    },
+    "backbone_kwargs": null,
+    "depth_estimation_type": "metric",
+    "fusion_hidden_size": 64,
+    "head_hidden_size": 32,
+    "head_in_index": -1,
+    "initializer_range": 0.02,
+    "max_depth": 20,
+    "model_type": "depth_anything",
+    "neck_hidden_sizes": [
+      48,
+      96,
+      192,
+      384
+    ],
+    "patch_size": 14,
+    "reassemble_factors": [
+      4,
+      2,
+      1,
+      0.5
+    ],
+    "reassemble_hidden_size": 384,
+    "torch_dtype": "float32",
+    "transformers_version": null,
+    "use_pretrained_backbone": false,
+    "use_timm_backbone": false
+  },
+  "calibration": "geocalib-pinhole",
+  "calibration_sha256": "86d6aeacd8bbd974c59ce39f61854e00d36911c732ad89be471476fd708722ac",
+  "nominal_focal": null,
+  "torch": "2.9.1+cu128",
+  "depth_convention": "optical-axis z; metric indoor model",
+  "device": "cpu",
+  "threads": 4,
+  "torch_seed_per_image": 180
+}

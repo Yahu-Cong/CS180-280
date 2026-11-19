@@ -1,0 +1,14 @@
+{
+  "geocalib_source_revision": "1dedb29f94fc11b896c5f572005978aeebccd67f",
+  "depth_model_revision": "8078d68a9c75a972131914f6afd0c1723be0da7f",
+  "dataset_revision": "1c3b714c9691eb6dd11c2c1e92eab1ac29584fa0",
+  "original_task_sha256": "2981b540cf06a748bb87956fb132b9b2b504fbf9397769a071a40a58f55588e2",
+  "idea_sha256": "e708c33485cb3fd866e3924dbb0450d891418d57b650d10d27cee5b5d17bf59d",
+  "protocol_sha256": "f873cd6031adb2f45e4a4cbd9064a55bdca587e21ade0b833e8abc9c4703da0a",
+  "project4_review": [
+    "parta.py:compute_H",
+    "partb.py:RANSAC_homography"
+  ],
+  "compute": "CPU only; GPU not accessible in this session",
+  "tests_passed_before_real_data": 15
+}

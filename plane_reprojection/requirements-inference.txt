@@ -1,0 +1,7 @@
+-r requirements.txt
+torch>=2.4,<3
+torchvision>=0.19
+transformers==4.57.3
+kornia==0.7.4
+opencv-python>=4.8
+geocalib @ git+https://github.com/cvg/GeoCalib.git@1dedb29f94fc11b896c5f572005978aeebccd67f

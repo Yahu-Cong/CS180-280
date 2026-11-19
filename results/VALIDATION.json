@@ -1,0 +1,15 @@
+{
+  "unit_and_integration_tests": "15 passed (unittest discover -s tests -v)",
+  "synthetic_cases": 5,
+  "downloaded_shards_verified": 17,
+  "dataset_records": 96000,
+  "pilot_images": 48,
+  "depth_and_intrinsic_caches_checked": 48,
+  "frozen_annotation_hash_verified": true,
+  "scoring_variants": 3,
+  "scores_per_variant": 13,
+  "missing_images_retained": true,
+  "overlay_files_per_variant": 15,
+  "html_javascript_syntax": "node --check passed",
+  "scientific_outcome": "insufficient matched captions for a detection-performance claim"
+}

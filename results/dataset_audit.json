@@ -1,0 +1,82 @@
+{
+  "records": 96000,
+  "by_split_source": {
+    "test/dalle3": 7500,
+    "test/midjourney6": 7500,
+    "test/real": 7500,
+    "test/sd21": 7500,
+    "test/sd3": 7500,
+    "test/sdxl": 7500,
+    "train/dalle3": 7000,
+    "train/midjourney6": 7000,
+    "train/real": 7000,
+    "train/sd21": 7000,
+    "train/sd3": 7000,
+    "train/sdxl": 7000,
+    "validation/dalle3": 1500,
+    "validation/midjourney6": 1500,
+    "validation/real": 1500,
+    "validation/sd21": 1500,
+    "validation/sd3": 1500,
+    "validation/sdxl": 1500
+  },
+  "unique_captions": {
+    "train": 6944,
+    "validation": 1495,
+    "test": 1500
+  },
+  "caption_overlap": {
+    "train/validation": 26,
+    "train/test": 33,
+    "validation/test": 8
+  },
+  "indoor_records_train_validation": 6570,
+  "indoor_regex": "\\b(kitchen|bathroom|bedroom|living room|dining room|office|hallway)\\b",
+  "native_dimensions_first24_per_shard": {
+    "midjourney6": {
+      "436x436": 70
+    },
+    "real": {
+      "427x640": 5,
+      "640x416": 2,
+      "640x480": 17,
+      "640x427": 5,
+      "500x366": 1,
+      "329x640": 1,
+      "640x428": 2,
+      "640x640": 2,
+      "425x640": 1,
+      "640x505": 1,
+      "640x425": 1,
+      "480x640": 8,
+      "640x478": 1,
+      "500x333": 2,
+      "360x640": 1,
+      "640x443": 1,
+      "500x375": 3,
+      "496x640": 1,
+      "640x424": 2,
+      "640x575": 1,
+      "375x500": 2,
+      "640x401": 1,
+      "565x640": 1,
+      "500x447": 1,
+      "426x640": 1,
+      "626x586": 1,
+      "512x326": 1
+    },
+    "sd21": {
+      "768x768": 68
+    },
+    "sdxl": {
+      "1024x1024": 59
+    },
+    "sd3": {
+      "1024x1024": 74
+    },
+    "dalle3": {
+      "270x270": 71
+    }
+  },
+  "label_inconsistencies": 0
+}
