@@ -3,3 +3,5 @@
 __MACOSX/
 __pycache__/
 *.pyc
+/coco_indoor_trainval/
+*.pt

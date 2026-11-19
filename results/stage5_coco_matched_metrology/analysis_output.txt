@@ -1,0 +1,43 @@
+=== coverage ===
+dalle3       scored   328 /  1442 (22.7%)  errors=0
+midjourney   scored   189 /  1442 (13.1%)  errors=0
+real         scored   199 /  1442 (13.8%)  errors=0
+sd21         scored   227 /  1442 (15.7%)  errors=0
+sd3          scored   155 /  1442 (10.7%)  errors=0
+sdxl         scored   297 /  1442 (20.6%)  errors=0
+TOTAL        scored  1395 /  8652 (16.1%)
+
+=== chi2_nu ===
+scored (N>=2): 1395 / 8652
+pooled AUROC: 0.393 (95% CI 0.350-0.436)  n=1395
+  dalle3       AUROC 0.368 (CI 0.323-0.417)  n=527
+  midjourney   AUROC 0.339 (CI 0.289-0.393)  n=388
+  sd21         AUROC 0.432 (CI 0.380-0.485)  n=426
+  sd3          AUROC 0.427 (CI 0.369-0.482)  n=354
+  sdxl         AUROC 0.408 (CI 0.360-0.454)  n=496
+
+=== chi2_nu_robust ===
+scored (N>=2): 1395 / 8652
+pooled AUROC: 0.400 (95% CI 0.356-0.446)  n=1395
+  dalle3       AUROC 0.383 (CI 0.336-0.433)  n=527
+  midjourney   AUROC 0.358 (CI 0.307-0.412)  n=388
+  sd21         AUROC 0.439 (CI 0.385-0.492)  n=426
+  sd3          AUROC 0.413 (CI 0.356-0.471)  n=354
+  sdxl         AUROC 0.410 (CI 0.361-0.454)  n=496
+
+=== max_pairwise_discrepancy ===
+scored (N>=2): 1395 / 8652
+pooled AUROC: 0.404 (95% CI 0.359-0.447)  n=1395
+  dalle3       AUROC 0.392 (CI 0.346-0.443)  n=527
+  midjourney   AUROC 0.340 (CI 0.290-0.395)  n=388
+  sd21         AUROC 0.434 (CI 0.380-0.487)  n=426
+  sd3          AUROC 0.440 (CI 0.379-0.497)  n=354
+  sdxl         AUROC 0.416 (CI 0.368-0.465)  n=496
+
+=== confound check: raw object count N (all records, no abstain filter) ===
+pooled AUROC (N): 0.547 (95% CI 0.534-0.560)  n=8652
+  dalle3       AUROC 0.624 (CI 0.606-0.640)  n=2884
+  midjourney   AUROC 0.526 (CI 0.509-0.542)  n=2884
+  sd21         AUROC 0.526 (CI 0.509-0.543)  n=2884
+  sd3          AUROC 0.473 (CI 0.457-0.488)  n=2884
+  sdxl         AUROC 0.589 (CI 0.573-0.605)  n=2884
