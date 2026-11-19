@@ -1,8 +1,9 @@
 # Results: object-height consistency, COCO-matched pilot
 
 Method: `stage5/ohc/`, hyperparameters frozen in `stage5/PROTOCOL_METROLOGY.md`
-before this run. Spec deviations (including one correctness bug found and
-fixed mid-pass) are in `stage5/DEVIATIONS.md`. Declared direction:
+before this run. Spec deviations (including three detection-pipeline
+correctness bugs found and fixed mid-pass) are in `stage5/DEVIATIONS.md`.
+Declared direction:
 **higher dispersion (chi2_nu) = predicted generated, lower = predicted real.**
 
 Dataset: the same full `coco_indoor_trainval.zip` used for the collinearity
@@ -14,18 +15,18 @@ gallery below, is at `metrology_result.pptx` in this directory.
 
 ## Headline result: coverage is low, and the effect is reversed
 
-**Coverage: 1,395 / 8,652 images (16.1%)** reached the `N >= 2` valid
+**Coverage: 1,308 / 8,652 images (15.1%)** reached the `N >= 2` valid
 floor-standing-object minimum needed to compute a dispersion score at all —
 below the spec's own 20% go/no-go bar (Sec 9). Per generator:
 
 | Generator | Scored | Total | Coverage |
 | --- | --- | --- | --- |
-| dalle3 | 328 | 1442 | 22.7% |
-| midjourney | 189 | 1442 | 13.1% |
-| real | 199 | 1442 | 13.8% |
-| sd21 | 227 | 1442 | 15.7% |
-| sd3 | 155 | 1442 | 10.7% |
-| sdxl | 297 | 1442 | 20.6% |
+| dalle3 | 310 | 1442 | 21.5% |
+| midjourney | 183 | 1442 | 12.7% |
+| real | 182 | 1442 | 12.6% |
+| sd21 | 208 | 1442 | 14.4% |
+| sd3 | 139 | 1442 | 9.6% |
+| sdxl | 286 | 1442 | 19.8% |
 
 This matches the "honest scope note" in the spec itself: this dataset's
 indoor captions are bathroom/kitchen-heavy, and most of those photos have
@@ -37,22 +38,22 @@ the gauge-fixing anchor Sec 4.2 calls for.
 the reduced chi-square dispersion across objects) is significantly *below*
 chance, in the direction opposite the pre-registered hypothesis:**
 
-**Pooled AUROC: 0.393 (95% CI 0.350–0.436).** Real photos' floor-standing
+**Pooled AUROC: 0.400 (95% CI 0.357–0.446).** Real photos' floor-standing
 objects imply *more* scattered camera heights than generated images' do —
 the reverse of "a generator can't keep its object scales consistent with
 one camera." Every generator individually falls on the same side of 0.5:
 
 | Generator | AUROC | 95% CI | n scored |
 | --- | --- | --- | --- |
-| dalle3 | 0.368 | 0.323–0.417 | 527 |
-| midjourney | 0.339 | 0.289–0.393 | 388 |
-| sd21 | 0.432 | 0.380–0.485 | 426 |
-| sd3 | 0.427 | 0.369–0.482 | 354 |
-| sdxl | 0.408 | 0.360–0.454 | 496 |
+| dalle3 | 0.386 | 0.338–0.437 | 492 |
+| midjourney | 0.343 | 0.290–0.396 | 365 |
+| sd21 | 0.437 | 0.383–0.493 | 390 |
+| sd3 | 0.415 | 0.355–0.473 | 321 |
+| sdxl | 0.419 | 0.369–0.468 | 468 |
 
 Secondary aggregates agree: `chi2_nu_robust` (median-based) pooled AUROC
-0.400 (CI 0.356–0.446); `max_pairwise_discrepancy` pooled AUROC 0.404 (CI
-0.359–0.447). `same_class_dispersion` is reported in `results.jsonl` but is
+0.396 (CI 0.354–0.442); `max_pairwise_discrepancy` pooled AUROC 0.414 (CI
+0.370–0.459). `same_class_dispersion` is reported in `results.jsonl` but is
 rarely computable (needs 2+ objects of the *same* class) and isn't used
 here. This consistent, CI-excludes-0.5 reversal is exactly the kind of
 result Sec 7 asked us to pre-register a direction for, given "the reversal
@@ -60,13 +61,13 @@ history" — and it reversed again, on a different geometric cue than the
 ones that reversed before.
 
 **Illustrative threshold (median split), pooled real vs. any-generated:**
-accuracy 0.469, precision 0.826, recall 0.482, F1 0.609, **balanced
-accuracy 0.437** — below the 0.5 chance line, consistent with the AUROC.
+accuracy 0.469, precision 0.830, recall 0.482, F1 0.610, **balanced
+accuracy 0.436** — below the 0.5 chance line, consistent with the AUROC.
 The high precision number is again a base-rate artifact (this scored
-subset is 857 generated to 199 real, base rate 0.857, almost exactly the
+subset is 1,126 generated to 182 real, base rate 0.861, almost exactly the
 precision) — balanced accuracy and AUROC are the numbers to trust.
 
-## A real correctness bug was found and fixed before this result
+## Real correctness bugs were found and fixed — and fixing them barely moved the number
 
 Mid-analysis, the lowest-dispersion extremes were dominated by images where
 YOLOv8s-seg had detected the *same physical object twice* (two overlapping,
@@ -74,8 +75,36 @@ unmerged boxes for one toilet) — two "objects" that are actually one
 trivially agree on implied camera height, faking a perfect real-looking
 score. Fixed with an IoU-based same-class deduplication step
 (`ohc/contact.py::deduplicate_same_class`) before any scoring, and the full
-8,652-image run was redone from scratch. The numbers above are from the
-corrected run. Full details in `DEVIATIONS.md` item 8.
+8,652-image run was redone from scratch. Full details in `DEVIATIONS.md`
+item 8.
+
+That rerun still reversed (pooled AUROC 0.393), so rather than accept the
+reversal at face value, I inspected the most extreme remaining real-photo
+cases qualitatively — all `chi2_nu` 15–24, `classes=['toilet']`, `N=2` —
+before looking at what fixing anything would do to the AUROC. Found two
+more bugs, both biased toward inflating *real* photos' apparent dispersion
+specifically: (a) item 8's IoU dedup still missed same-object duplicates
+when one YOLO mask leaked into the background and became ~2x the other's
+area, since their symmetric IoU then fell under the 0.5 threshold even
+though one mask was ~99–100% contained in the other; and (b) YOLOv8s-seg
+occasionally merges a floor-standing object's mask with adjacent
+background (confirmed: one connected component, no gap, spanning 80–97% of
+image height), landing the "top" point on a wall instead of the object.
+Sampled 20 real + 20 generated images with exactly two `toilet` detections:
+15% (6/41) of real masks exceeded 80% of image height vs. 0% (0/47) of
+generated masks — a real, asymmetric source of extraction noise favoring
+real photos. Both are fixed in `ohc/contact.py` (an `iomin`-based dedup
+check and a `max_mask_height_frac=0.8` sanity filter) and the full run was
+redone again from scratch; the numbers above are from that corrected run.
+Full details in `DEVIATIONS.md` item 10.
+
+**Fixing both bugs moved pooled AUROC from 0.393 to 0.400 — essentially no
+change, and still significantly reversed.** These two bugs were real and
+worth fixing on their own terms, but they are not the explanation for the
+reversal: whatever is driving it is broader than these two specific
+failure modes. That raises the evidentiary bar for the "extraction noise"
+hypothesis in the Recommendation section below — it would need to be a
+more pervasive effect than these two bugs account for, not a one-off fix.
 
 ## Confound check
 
@@ -85,10 +114,10 @@ object count `N` (no geometry at all) against the label:
 | Generator | AUROC (N) |
 | --- | --- |
 | dalle3 | 0.624 |
-| midjourney | 0.526 |
-| sd21 | 0.526 |
-| sd3 | 0.473 |
-| sdxl | 0.589 |
+| midjourney | 0.527 |
+| sd21 | 0.528 |
+| sd3 | 0.467 |
+| sdxl | 0.591 |
 | **pooled** | **0.547** |
 
 There is a mild confound — DALL·E 3 and SDXL images tend to have slightly
@@ -106,7 +135,7 @@ the geometric logic working as designed in isolated cases, not typical-case
 performance.
 
 **Works — real photo, correctly low dispersion**
-(`images/real/c1216_0.jpg`, chi2_nu = 0.0004): a row of four COCO-"toilet"
+(`images/real/c1216_0.jpg`, chi2_nu = 0.00038): a row of four COCO-"toilet"
 detections (these are actually urinals — COCO's label set has no separate
 class for them) in a public restroom. All four imply camera heights within
 a centimeter of each other (0.71–0.73 m) — exactly the geometric signature
@@ -115,7 +144,7 @@ standardized fixtures.
 ![works: real, low score](examples/works_real_low_score.png)
 
 **Works — generated photo, correctly high dispersion**
-(`images/sdxl/c0950_0.jpg`, chi2_nu = 101.0): an SDXL kitchen with torn
+(`images/sdxl/c0950_0.jpg`, chi2_nu = 101.2): an SDXL kitchen with torn
 paper debris scattered on the floor (a common SDXL clutter artifact). The
 oven and refrigerator implied wildly different camera heights (max
 pairwise discrepancy 7.76 sigma) — plausibly because the floor clutter
@@ -126,7 +155,7 @@ from "a messy real-looking floor fooled the object detector's base point."
 ![works: generated, high score](examples/works_generated_high_score.png)
 
 **Fails — real photo, false positive**
-(`images/real/c1360_0.jpg`, chi2_nu = 89.8): a real bathroom with a toilet
+(`images/real/c1360_0.jpg`, chi2_nu = 88.5): a real bathroom with a toilet
 and a person. The toilet's extracted "top" point reads 1.70 m — a real
 toilet is about 0.75 m — almost certainly because the base/top extraction
 in this cluttered scene (flowers, a dresser, hanging towels beside the
@@ -136,7 +165,7 @@ contributor to this image's residual.
 ![fails: real, high score](examples/fails_real_high_score.png)
 
 **Fails — generated photo, false negative**
-(`images/midjourney/c0239_0.jpg`, chi2_nu ≈ 0.0000004): Midjourney rendered
+(`images/midjourney/c0239_0.jpg`, chi2_nu ≈ 3×10⁻⁸): Midjourney rendered
 a dilapidated two-toilet bathroom (peeling tile, debris) where both toilets
 land at *exactly* 0.73 m implied camera height. The generator got the
 relative scale between the two fixtures essentially perfect — there's
@@ -148,15 +177,20 @@ architecture, not the geometry.
 ## Recommendation
 
 As implemented, this cue doesn't just fail to separate real from
-generated — on the ~16% of images where it produces a score at all, it's
+generated — on the ~15% of images where it produces a score at all, it's
 significantly anti-correlated with the hypothesis, consistently across all
 five generators. Combined with coverage below the spec's own go/no-go
 threshold, I'd recommend against investing further in this v1 approach
-before investigating *why* the direction reversed: the two "fails" examples
-above suggest base/top-point extraction noise (not generator scale errors)
-may dominate the signal on this specific, often-cluttered bathroom/kitchen
-dataset — which would also explain why real photos, often messier than
-generated ones, show *more* dispersion. Worth checking before trying this
-method's Sec 4.2 (fitted priors) or the open-vocab door/counter extension:
-neither fixes a reversed sign driven by extraction noise rather than by
-real vs. generated scale consistency.
+before investigating *why* the direction reversed. The two detection-
+pipeline bugs found and fixed above are real but, per that section, don't
+explain it — fixing them moved pooled AUROC by 0.007, not toward 0.5 in any
+meaningful way. The two "fails" examples above still point at base/top-point
+extraction noise as a plausible broader driver (the toilet example's "top"
+point reads a physically impossible 1.70 m for a fixture that's ~0.75 m
+tall, and that's with both known bugs already fixed), but given two
+targeted fixes barely moved the number, that hypothesis now needs to be
+checked systematically — e.g. auditing `base_and_top`'s extraction error
+directly against real vs. generated images — rather than assumed. Worth
+doing before trying this method's Sec 4.2 (fitted priors) or the
+open-vocab door/counter extension: neither fixes a reversed sign driven by
+extraction noise rather than by real vs. generated scale consistency.

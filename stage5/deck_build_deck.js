@@ -125,16 +125,18 @@ pres.defineSlideMaster({
   const s = pres.addSlide({ masterName: "DARK_CONTENT" });
   s.addText("Headline result", { placeholder: "title" });
 
-  s.addText("16.1%", { x: 0.7, y: 1.7, w: 5.6, h: 1.5, fontSize: 60, bold: true, color: C.accent4, align: "center" });
+  s.addText("15.1%", { x: 0.7, y: 1.7, w: 5.6, h: 1.5, fontSize: 60, bold: true, color: C.accent4, align: "center" });
   s.addText("coverage: images reaching N ≥ 2\nvalid floor-standing objects\n(spec's own go/no-go bar: 20%)", { x: 0.7, y: 3.15, w: 5.6, h: 1.3, fontSize: 14, color: C.background2, align: "center" });
 
-  s.addText("0.393", { x: 6.9, y: 1.7, w: 5.6, h: 1.5, fontSize: 60, bold: true, color: C.accent3, align: "center" });
-  s.addText("pooled AUROC on scored subset\n95% CI 0.350–0.436 — below chance,\nreversed from the declared direction", { x: 6.9, y: 3.15, w: 5.6, h: 1.3, fontSize: 14, color: C.background2, align: "center" });
+  s.addText("0.400", { x: 6.9, y: 1.7, w: 5.6, h: 1.5, fontSize: 60, bold: true, color: C.accent3, align: "center" });
+  s.addText("pooled AUROC on scored subset\n95% CI 0.357–0.446 — below chance,\nreversed from the declared direction", { x: 6.9, y: 3.15, w: 5.6, h: 1.3, fontSize: 14, color: C.background2, align: "center" });
 
   s.addShape(pres.ShapeType.line, { x: 6.65, y: 1.8, w: 0, h: 2.6, line: { color: C.accent6, width: 1, dashType: "dash" } });
 
-  s.addText("Every one of the 5 generators individually falls below 0.5 (range 0.339–0.432). All five, same direction.",
-    { x: 0.7, y: 5.1, w: 11.8, h: 0.8, fontSize: 15, italic: true, color: C.background2, align: "center" });
+  s.addText("Every one of the 5 generators individually falls below 0.5 (range 0.343–0.437). All five, same direction.",
+    { x: 0.7, y: 5.0, w: 11.8, h: 0.6, fontSize: 15, italic: true, color: C.background2, align: "center" });
+  s.addText("Two detection-pipeline bugs (duplicate detections, a mask that leaked into the background) were found and fixed before this number was computed — fixing them moved pooled AUROC from 0.393 to 0.400. The reversal isn't explained by either bug.",
+    { x: 0.7, y: 5.7, w: 11.8, h: 0.8, fontSize: 12, italic: true, color: C.accent6, align: "center" });
 }
 
 // ---------------------------------------------------------------------
@@ -145,11 +147,11 @@ pres.defineSlideMaster({
   s.addText("Object count alone: a mild confound, not the main story", { placeholder: "title" });
 
   const rows = [
-    { label: "DALL·E 3", geo: 0.368, n: 0.624 },
-    { label: "SDXL", geo: 0.408, n: 0.589 },
-    { label: "SD2.1", geo: 0.432, n: 0.526 },
-    { label: "SD3", geo: 0.427, n: 0.473 },
-    { label: "Midjourney", geo: 0.339, n: 0.526 },
+    { label: "DALL·E 3", geo: 0.386, n: 0.624 },
+    { label: "SDXL", geo: 0.419, n: 0.591 },
+    { label: "SD2.1", geo: 0.437, n: 0.528 },
+    { label: "SD3", geo: 0.415, n: 0.467 },
+    { label: "Midjourney", geo: 0.343, n: 0.527 },
   ];
   const chartX = 3.6, chartW = 8.8, maxVal = 1.0;
   const rowH = 0.72, top = 1.65;
@@ -191,13 +193,13 @@ pres.defineSlideMaster({
 
   s.addImage({ path: `${RESULTS_DIR}/examples/works_real_low_score.png`, x: 0.6, y: 1.5, w: 5.6, h: 4.2, sizing: { type: "contain", w: 5.6, h: 4.2 } });
   s.addText([
-    { text: "Real — 4 urinals, chi2_nu = 0.0004", options: { bold: true, breakLine: true, color: C.accent2 } },
+    { text: "Real — 4 urinals, chi2_nu = 0.00038", options: { bold: true, breakLine: true, color: C.accent2 } },
     { text: "All four imply camera heights within 1cm (0.71–0.73m). One camera, several standardized fixtures — exactly the signature the method targets.", options: {} },
   ], { x: 0.6, y: 5.85, w: 5.6, h: 1.45, fontSize: 12, color: C.text1 });
 
   s.addImage({ path: `${RESULTS_DIR}/examples/works_generated_high_score.png`, x: 6.9, y: 1.5, w: 5.6, h: 4.2, sizing: { type: "contain", w: 5.6, h: 4.2 } });
   s.addText([
-    { text: "SDXL — kitchen with floor debris, chi2_nu = 101.0", options: { bold: true, breakLine: true, color: C.accent3 } },
+    { text: "SDXL — kitchen with floor debris, chi2_nu = 101.2", options: { bold: true, breakLine: true, color: C.accent3 } },
     { text: "Oven and refrigerator imply wildly different heights (7.8σ apart). Caveat: floor clutter may have thrown off base-point extraction, not necessarily a generator scale error.", options: {} },
   ], { x: 6.9, y: 5.85, w: 5.6, h: 1.45, fontSize: 12, color: C.text1 });
 }
@@ -211,7 +213,7 @@ pres.defineSlideMaster({
 
   s.addImage({ path: `${RESULTS_DIR}/examples/fails_real_high_score.png`, x: 0.6, y: 1.5, w: 5.6, h: 4.2, sizing: { type: "contain", w: 5.6, h: 4.2 } });
   s.addText([
-    { text: "Real — cluttered bathroom, chi2_nu = 89.8", options: { bold: true, breakLine: true, color: C.accent3 } },
+    { text: "Real — cluttered bathroom, chi2_nu = 88.5", options: { bold: true, breakLine: true, color: C.accent3 } },
     { text: "Toilet's extracted top point reads 1.70m (should be ~0.75m) — clutter (flowers, dresser, towels) likely confused the base/top extraction. An extraction failure, not a geometry failure.", options: {} },
   ], { x: 0.6, y: 5.85, w: 5.6, h: 1.45, fontSize: 12, color: C.text1 });
 
@@ -229,7 +231,7 @@ pres.defineSlideMaster({
   const s = pres.addSlide({ masterName: "TITLE_DARK" });
   s.addText("Not usable as-is — and the reversal is the real finding", { placeholder: "title" });
   const bullets = [
-    "Coverage (16.1%) is below the spec's own go/no-go threshold — most indoor photos here have only one reference object.",
+    "Coverage (15.1%) is below the spec's own go/no-go threshold — most indoor photos here have only one reference object.",
     "Where it does score, the effect is significantly reversed, consistently across all 5 generators (not noise around chance).",
     "The two \"fails\" examples point at base/top extraction noise — not generator scale errors — as a likely driver of the reversal.",
     "Recommend: investigate the extraction-noise hypothesis before any Sec 4.2 fitted-prior or open-vocab follow-up investment.",

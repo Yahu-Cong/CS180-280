@@ -25,6 +25,18 @@ photo's objects should imply one camera height up to prior/pixel noise.
 | `min_person_aspect` | 2.0 | spec's own example value, Sec 3 filter 6 |
 | detector | YOLOv8s-seg, conf >= 0.25 | DEVIATIONS.md #7 |
 | GeoCalib weights | `pinhole` | only weights shipped for this package |
+| `dedup_iou_thresh` | 0.5 | DEVIATIONS.md #8 |
+| `dedup_iomin_thresh` | 0.8 | added after the first scored run, DEVIATIONS.md #10a |
+| `max_mask_height_frac` | 0.8 | added after the first scored run, DEVIATIONS.md #10b |
+
+**Note on the two post-hoc thresholds:** `dedup_iomin_thresh` and
+`max_mask_height_frac` were not in the original freeze — they were added
+after inspecting extreme-score examples qualitatively (DEVIATIONS.md #10),
+same discipline as item 8's original dedup fix. Both were chosen from a
+gap in a sampled, label-blind distribution (mask-height fraction: real
+examples clustered either under 0.63 or over 0.8, with nothing in
+between; same logic for the IoU-vs-iomin split) before checking what
+either threshold did to the AUROC, not tuned to move the result.
 
 **Note on `sigma_hz`:** converts GeoCalib's `gravity_uncertainty` (radians)
 to an approximate pixel uncertainty in the horizon's position via a

@@ -103,7 +103,57 @@ detection-pipeline correctness fix, not a hyperparameter chosen to move
 the headline result in either direction — found and fixed before looking
 at what it does to the AUROC numbers, and the full run was redone after.
 
-## 9. Gauge-fixing risk flagged before running (ties to Sec 9's go/no-go)
+## 10. Two more detection-pipeline bugs found after the first corrected run
+    (not a result-driven tuning choice)
+
+After item 8's fix, the pooled result still reversed. Rather than accept
+that at face value, inspected the most extreme real-photo examples
+(`chi2_nu` 15-24, all `classes=['toilet']`, `N=2`) qualitatively before
+looking at what fixing anything would do to the AUROC. Found two further
+bugs, both biased toward inflating *real* photos' apparent dispersion:
+
+**10a. Item 8's IoU dedup misses same-object duplicates when one mask has
+leaked (10b).** On `images/real/c0871_0.jpg` and `images/real/c0146_0.jpg`,
+the same physical toilet is detected twice with base points 2-3px apart
+(clearly one object), but the two masks differ enormously in area (one
+leaked per 10b, roughly 2x the other), so their symmetric IoU (0.45-0.47)
+falls just under the 0.5 dedup threshold even though intersection-over-
+smaller-mask-area ("iomin") is 0.99-1.0 -- one mask is almost entirely
+contained in the other. Fixed in `ohc/contact.py::deduplicate_same_class`
+by also collapsing pairs with `iomin > 0.8`, not just `iou > 0.5`. Checked
+against `images/real/c0606_0.jpg` and `images/real/c0359_0.jpg`, which
+*are* two genuinely separate physical toilets (bases far apart, mask IoU
+and iomin both ~0.0) -- confirms the containment check doesn't merge real
+distinct objects, only the leaked-duplicate case.
+
+**10b. YOLOv8s-seg occasionally merges a floor-standing object's mask with
+adjacent background.** On `images/real/c0606_0.jpg`, the "toilet" mask is
+one connected component (no internal gap) spanning y=4 to y=251 of a
+256px-tall image -- it merged the toilet with the grey stall divider panel
+above it, almost certainly because of similar color/texture. The resulting
+"top" point lands on the wall, not the toilet, producing a nonsense
+implied height. Sampled 20 real + 20 generated images with exactly two
+`toilet` detections (41 and 47 individual masks) and measured each mask's
+height as a fraction of image height: 15% (6/41) of real masks exceeded
+0.8, with the next-highest real value at 0.63 (a clean gap); 0% (0/47) of
+generated masks exceeded 0.8, with a max of 0.72. This asymmetry -- not
+any difference in true geometric consistency -- plausibly explains a real
+share of the reversed result: real bathroom photos are more likely to
+contain the kind of adjacent, similarly-colored stall surfaces that a
+small segmentation model merges into the object. Fixed in
+`ohc/contact.py::filter_floor_standing` with `max_mask_height_frac=0.8`,
+chosen from the gap in the sampled distribution (0.63 vs 0.8), not from
+its effect on AUROC. Verified against the same 5 extreme examples: 4 of 5
+are now correctly dropped (abstain, N<2); the 5th (`c0359_0`) is a
+genuinely separate pair of toilets with normal mask heights (0.24, 0.14)
+that still disagrees by `chi2_nu=15.4` -- left as-is, since nothing
+measurable here points to a pipeline defect rather than real extraction
+noise on that one image.
+
+Both fixes applied together before any full rerun; results below are from
+that rerun, not the one `DEVIATIONS.md` item 8 originally reported.
+
+## 11. Gauge-fixing risk flagged before running (ties to Sec 9's go/no-go)
 
 Sec 4.2 fixes the ALS gauge with `person=1.70m` or `door=2.03m`; `door`
 needs item 6's detector. A 40-image pilot on just the `real` split showed
