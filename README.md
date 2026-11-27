@@ -12,7 +12,6 @@ Can 3D cues inferred from a single image tell real photographs from AI-generated
 - **Task:** classify indoor images as real or AI-generated (generated = positive).
 - **Splits:** one fixed train / val / test split, grouped by caption so that a real photograph and the images generated from its caption never fall on different sides. Train fits models, val makes every choice (settings, thresholds, early stopping), and test is used once for the reported numbers.
 - **Metrics:** AUROC per generator against the real images, pooled AUROC as the mean of the five generator values, and 95% bootstrap intervals over caption groups.
-- **Baseline and control:** every result is shown next to an image-only baseline; trained models also get a shuffled-label control.
 - Full details: [evaluation_protocol/EvaluationProtocol.md](evaluation_protocol/EvaluationProtocol.md).
 
 ## Dataset
