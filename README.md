@@ -9,16 +9,17 @@ Real photographs come from physical 3D scenes. Image generators learn from 2D im
 Can 3D cues inferred from a single image tell real photographs from AI-generated images?
 
 ## Experimental setup
-- **Task:** classify indoor images as real or AI-generated.
-- **Splits:** by caption, so a scene never appears on both sides of a split.
-- **Evaluation:** AUROC with bootstrap confidence intervals, reported per generator.
-- **Baseline:** every result is shown next to an image-only baseline.
-- **Generalization:** a final test on a generator that was not seen in training.
+- **Task:** classify indoor images as real or AI-generated (generated = positive).
+- **Splits:** one fixed train / val / test split, grouped by caption so that a real photograph and the images generated from its caption never fall on different sides. Train fits models, val makes every choice (settings, thresholds, early stopping), and test is used once for the reported numbers.
+- **Metrics:** AUROC per generator against the real images, pooled AUROC as the mean of the five generator values, and 95% bootstrap intervals over caption groups.
+- Full details: [evaluation_protocol/EvaluationProtocol.md](evaluation_protocol/EvaluationProtocol.md).
 
 ## Dataset
 MS COCOAI: real MS COCO photographs and images from five generators (Stable Diffusion 2.1, SDXL, Stable Diffusion 3, DALL·E 3, Midjourney v6), all generated from the captions of the real photographs.
 
 We use only its training and validation splits, because the test split contains transformed copies of the images (flipped, half-brightness, noisy, JPEG-compressed). Indoor scenes are selected by caption (room words such as kitchen, bathroom, bedroom, living room; 7 outdoor captions removed). This gives 1,424 captions and 8,652 images, 1,442 per source (real and each generator). All images are center-cropped, resized to 256 × 256 and re-encoded as JPEG quality 95.
+
+**Fixed split.** Caption groups are assigned by a hash of the caption (70 / 15 / 15), with a few groups merged because some Midjourney images are identical under different captions. Train has 999 caption groups (6,072 images), val 207 (1,254) and test 218 (1,326). Each group is one folder holding the real photograph and its five generated images. The images are not stored in this repository.
 
 ## Limitations
 Indoor scenes are dominated by bathrooms and kitchens; the generators are from 2023–24; the scale is small; and the pretrained models that estimate 3D cues make their own mistakes.
