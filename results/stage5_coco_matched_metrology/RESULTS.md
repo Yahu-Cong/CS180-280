@@ -13,6 +13,12 @@ Midjourney, SD2.1, SD3, SDXL) per caption.
 A slide version of this report, with the pipeline figure and the example
 gallery below, is at `metrology_result.pptx` in this directory.
 
+**Note on evaluation methodology:** everything below through "Recommendation"
+predates `evaluation_protocol/EvaluationProtocol.md` (added to `main` after
+this pilot) and pools all 8,652 images with no held-out split. See
+"Re-evaluation under the shared protocol" near the end for the numbers
+recomputed the team's current way, on a held-out test split only.
+
 ## Headline result: coverage is low, and the effect is reversed
 
 **Coverage: 1,308 / 8,652 images (15.1%)** reached the `N >= 2` valid
@@ -194,3 +200,53 @@ directly against real vs. generated images — rather than assumed. Worth
 doing before trying this method's Sec 4.2 (fitted priors) or the
 open-vocab door/counter extension: neither fixes a reversed sign driven by
 extraction noise rather than by real vs. generated scale consistency.
+
+## Re-evaluation under the shared protocol
+
+`evaluation_protocol/EvaluationProtocol.md` landed on `main` after this
+pilot and defines a fixed train/val/test split (caption hashed, 70/15/15)
+and a different pooled-AUROC definition (mean of the 5 per-generator
+AUROCs, not a concatenated pool of all generated images against all real
+images). Re-ran `chi2_nu` against both, via `stage5/eval_protocol_metrology.py`,
+**without retuning anything** — the hyperparameters above were already
+frozen in `PROTOCOL_METROLOGY.md` before this split existed.
+
+**Split sanity check:** the protocol's own table reports 999/207/218
+caption groups (train/val/test); reproducing its hash rule locally gives
+1,001/207/216. Val matches exactly; train/test are off by 2 groups each,
+most likely the "few caption groups linked by byte-identical images" the
+protocol says are merged via a `SPLITS.md` that doesn't exist in this repo
+yet. Immaterial at this scale (2 of 1,424 groups) but noted for honesty.
+
+**Held-out test split (223 real-eligible images, 216 caption groups):**
+
+| Generator | AUROC | 95% CI | n_real | n_gen |
+| --- | --- | --- | --- | --- |
+| dalle3 | 0.426 | 0.286–0.578 | 23 | 55 |
+| midjourney | 0.373 | 0.218–0.519 | 23 | 31 |
+| sd21 | 0.511 | 0.364–0.672 | 23 | 25 |
+| sd3 | 0.478 | 0.326–0.629 | 23 | 20 |
+| sdxl | 0.450 | 0.312–0.599 | 23 | 45 |
+| **pooled (mean of 5)** | **0.448** | **0.328–0.571** | | |
+
+Val gives essentially the same picture: pooled 0.449 (CI 0.320–0.562).
+
+**This changes the conclusion in one real way: the reversal is no longer
+statistically significant.** The point estimate is still below 0.5 (same
+direction as the full-dataset result), but with only 23 scored real images
+on test, the 95% CI now straddles 0.5 (0.328–0.571) — unlike the
+full-dataset pooled-by-concatenation CI (0.357–0.446), which excluded it.
+Individually, `sd21` and `sd3` are no longer even below 0.5 on this split.
+Nothing here suggests the cue works — it's consistent with chance, not with
+the declared hypothesis — but "significantly reversed" was an artifact of
+evaluating on 6x more images than a proper held-out split allows, not a
+finding that survives the team's current methodology.
+
+**A caveat that cuts the other way:** the hyperparameters and the two bug
+fixes above (`DEVIATIONS.md` items 8 and 10) were chosen by inspecting
+extreme examples across the *entire* 8,652-image set, not restricted to
+train/val. Under the protocol's own rule ("every choice ... on val only"),
+that's a methodology violation — these test images were already looked at,
+informally, while debugging the pipeline. The test numbers above are a
+correct application of the protocol's split and pooling definitions, but
+not a fully clean held-out evaluation in its stricter sense.

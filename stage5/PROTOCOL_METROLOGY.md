@@ -71,3 +71,12 @@ captions skew bathroom/kitchen, not person-heavy) — a bad sign for Sec
 turns out to be. The full-dataset coverage number (per generator) is
 reported first in `RESULTS.md`, before any AUROC claim, per the spec's own
 ordering.
+
+## Relationship to the shared evaluation_protocol (added later)
+
+All the hyperparameters above, and the two bug fixes in `DEVIATIONS.md`
+item 10, were frozen/chosen before `evaluation_protocol/EvaluationProtocol.md`
+existed, using the full 8,652-image set rather than a train/val split. They
+are not retroactively "val-only" choices in that protocol's sense — see
+`RESULTS.md`'s "Re-evaluation under the shared protocol" section for the
+test-split numbers this produces and an explicit caveat about that gap.
