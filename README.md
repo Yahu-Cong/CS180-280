@@ -21,5 +21,16 @@ We use only its training and validation splits, because the test split contains 
 
 **Fixed split.** Caption groups are assigned by a hash of the caption (70 / 15 / 15), with a few groups merged because some Midjourney images are identical under different captions. Train has 999 caption groups (6,072 images), val 207 (1,254) and test 218 (1,326). Each group is one folder holding the real photograph and its five generated images. The images are not stored in this repository.
 
+## Dataset confounds
+
+All four 3D-consistency cues tried so far (collinearity, metrology, the
+specular-highlight proxy, and — in the companion `cs180-aigc-detection`
+repo — vanishing-point orthogonality and depth-normal disagreement) came
+back chance-level or significantly reversed. Two independent,
+dataset-construction confounds (resize ratio to 256×256, and real photos'
+center-crop vs. every generator's native square output) explain a
+meaningful share of this, quantified in
+[DATASET_CONFOUNDS.md](DATASET_CONFOUNDS.md).
+
 ## Limitations
 Indoor scenes are dominated by bathrooms and kitchens; the generators are from 2023–24; the scale is small; and the pretrained models that estimate 3D cues make their own mistakes.
