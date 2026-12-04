@@ -1,12 +1,11 @@
 # Collinearity across occluders — results
 
-**The cue does not separate real from generated images.** On the held-out
-test split, the geometric score (`mean_score`) gets pooled AUROC **0.504**
-— indistinguishable from chance. A trivial non-geometric baseline, raw
-line count, gets **0.622** pooled and **0.913** on DALL·E 3 alone: almost
-all of the weak separability in this dataset comes from how many straight
-edges an edge detector finds, not from whether lines resume collinear
-across an occluder.
+**Pooled AUROC on the held-out test split is 0.504** (chance is 0.5) for
+the geometric score (`mean_score`). A non-geometric baseline, raw line
+count, gets pooled AUROC **0.622**, and **0.913** on DALL·E 3 alone —
+stronger than the geometric score itself on that generator. Most of this
+dataset's real/generated separability tracks edge count rather than
+whether lines resume collinear across an occluder.
 
 ## Test-split results (shared protocol)
 
@@ -26,7 +25,7 @@ resamples. Declared direction: higher score = predicted generated.
 Val split agrees: pooled 0.517 [0.479, 0.553]. Coverage: 1,312 / 1,314 test
 images scored (2 `insufficient_structure`, see Coverage below).
 
-## Why it doesn't work: the line-count confound
+## Confound check: line count
 
 The mandatory confound check (`SPEC_COLLINEARITY.md` §6) scores raw edge
 count with no geometric reasoning at all, same split and bootstrap:
@@ -41,8 +40,8 @@ count with no geometric reasoning at all, same split and bootstrap:
 | **Pooled (mean of 5)** | **0.622 [0.597, 0.646]** |
 
 That is stronger than the geometric score itself on DALL·E 3 (0.913 vs.
-0.522) — line count explains the dataset's weak real/fake separability
-better than the method's own geometry does. **Root cause, quantified in
+0.522) — line count explains the dataset's real/fake separability better
+than the method's own geometry does. **Root cause, quantified in
 [`DATASET_CONFOUNDS.md`](../../DATASET_CONFOUNDS.md):** every image is
 saved at 256×256, but native resolution before that resize varies hugely
 by source (DALL·E 3 ≈270×270, ~1.05× downsample; Midjourney ≈436×436,

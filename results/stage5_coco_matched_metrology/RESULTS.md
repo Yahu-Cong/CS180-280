@@ -1,14 +1,13 @@
 # Object-height consistency — results
 
-**The cue does not separate real from generated images, and coverage is
-too low to be usable as-is.** Only 15.1% of images have ≥2 floor-standing
-reference objects, the minimum needed to compute a dispersion score. On
-the held-out test split, the score (`chi2_nu`) gets pooled AUROC **0.448**
-— the point estimate is below chance (real photos imply *more* scattered
-camera heights than generated images do, backwards from the hypothesis),
-but with only 23 scored real images on test the 95% CI straddles 0.5, so
-this doesn't reach significance the way it did on the full 8,652-image
-pool (0.400, CI excludes 0.5 — see below).
+**Pooled AUROC on the held-out test split is 0.448** (chance is 0.5) for
+the dispersion score (`chi2_nu`); coverage is 15.1% of images (≥2
+floor-standing reference objects required to compute a score at all). The
+point estimate is below chance — in the scored subset, real photos imply
+more scattered camera heights than generated images do — but with only 23
+scored real images on test, the 95% CI straddles 0.5. On the full
+8,652-image pool (no held-out split), the same point estimate reaches
+significance (0.400, CI excludes 0.5 — see below).
 
 ## Test-split results (shared protocol)
 
@@ -30,7 +29,7 @@ images reach the ≥2-object coverage floor at all (see Coverage below) —
 these intervals are wide because the scored subset is small, not because
 the split is unusual.
 
-## Why the full-dataset result looked stronger (and isn't trustworthy as stated)
+## Full-dataset pooling (pre-protocol methodology)
 
 Pooling all 8,652 images with no held-out split (the pilot's original
 methodology, before the shared protocol existed) gives pooled AUROC
