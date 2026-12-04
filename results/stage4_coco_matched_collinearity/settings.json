@@ -1,0 +1,7 @@
+{
+  "angle_thresh_deg": 3.0,
+  "perp_thresh_frac": 0.01,
+  "min_gap_frac": 0.015,
+  "max_gap_frac": 0.275,
+  "min_length_frac": 0.02
+}
