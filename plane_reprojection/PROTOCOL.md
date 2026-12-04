@@ -1,5 +1,10 @@
 # Frozen pilot protocol
 
+This is the historical 48-image pilot protocol. The current `dataset/` input,
+fixed train/val/test splits, byte-preserving preparation, and multi-instance
+caption aggregation are documented in `README.md`; the historical sampling
+rule below does not apply to that curated subset.
+
 Declared after the 11 synthetic geometry tests passed, before RGB annotation,
 real-image inference, or inspection of real-image scores (2026-11-19).
 

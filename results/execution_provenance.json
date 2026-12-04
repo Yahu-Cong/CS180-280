@@ -1,0 +1,71 @@
+{
+  "python": "3.12.13",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "environment": "/tmp/cocoai-full-gpu-env (isolated venv; existing CUDA torch inherited, inference dependencies overridden locally)",
+  "packages": {
+    "torch": "2.12.0.dev20260407+cu128",
+    "torchvision": "0.27.0.dev20260407+cu128",
+    "transformers": "4.57.3",
+    "geocalib": "1.0",
+    "kornia": "0.7.4",
+    "numpy": "2.5.5",
+    "Pillow": "12.2.0",
+    "opencv-python": "5.1.0.95",
+    "matplotlib": "3.11.2"
+  },
+  "random_seed": 180,
+  "geometry_workers": 6,
+  "gpu_inference_threads": 4,
+  "OPENBLAS_NUM_THREADS": 1,
+  "precision": "float32",
+  "model_downloads_during_inference": false,
+  "full_command": "OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python -m plane_reprojection.full_experiment --resume-prepared --output results/general_corners/full --depth-model ../models/depth-anything-v2-metric-indoor-small --geocalib-weights ../models/geocalib-pinhole.tar --device cuda --threads 4",
+  "scoring_code_note": "Inference and scoring rules were frozen before full results. During inference only the plot title/legend was clarified. After inference the overlay display was limited to the first accepted RGB-length-ranked edge, and integrity/report code and comments were completed. No candidate, score, geometric threshold, model or metric was changed by those presentation edits.",
+  "code_sha256_during_full_run": {
+    "candidates.py": "c79a05fbd65d7f2829f834df85e847d785bf7230edb95c034fecc17e83bc488f",
+    "geometry.py": "f4384287787d17f9cd2c6fd73750fb76b4b4e5763ce59850b47bed7981cff8b9",
+    "full_experiment.py": "5db17e00d1bfa492ddbf154cb3f6da4c3e3c28faf911960aab74b79d22f92569",
+    "evaluate.py": "06bb42f04520df0c94d23c995ccae0349d047fa5ccfb86d948f98f9e9faddfbf",
+    "report_full.py": "7281e99d86176744f79d7467858df45170af1eed5b4a21585a1b90ece77e72f1",
+    "dataset.py": "bb0540071dec5a875c5ebc8b8a1d7f4be1d19cec62fcba1d7b05f035aef24bfe",
+    "GENERAL_CORNERS_PROTOCOL.md": "0037b84b8c03ec1bce2a5fbb5a9d4cbccb9cee2382a9f597958862036a069772"
+  },
+  "final_code_sha256": {
+    "candidates.py": "c79a05fbd65d7f2829f834df85e847d785bf7230edb95c034fecc17e83bc488f",
+    "geometry.py": "f4384287787d17f9cd2c6fd73750fb76b4b4e5763ce59850b47bed7981cff8b9",
+    "full_experiment.py": "106acb8854c58189288238b0e09105b3ca2e1408a43f17a0035d8f7a8d560922",
+    "evaluate.py": "06bb42f04520df0c94d23c995ccae0349d047fa5ccfb86d948f98f9e9faddfbf",
+    "report_full.py": "80279bf25c3b030757ecf95fef7910bf6ebca324aefc8acf5a6ce605f1906504",
+    "dataset.py": "bb0540071dec5a875c5ebc8b8a1d7f4be1d19cec62fcba1d7b05f035aef24bfe",
+    "GENERAL_CORNERS_PROTOCOL.md": "0037b84b8c03ec1bce2a5fbb5a9d4cbccb9cee2382a9f597958862036a069772"
+  },
+  "protocol_evaluation": {
+    "date": "2026-12-03",
+    "protocol": "../../evaluation_protocol.md",
+    "status": "exploratory; train, val and test were viewed, and val-based configuration selection is not documented",
+    "model_inference_rerun": false,
+    "basis": "Metrics are computed from the saved full-run image scores; all score files and archived depth/intrinsics caches passed integrity verification.",
+    "metrics": "per-generator AUROC against all scored real images; pooled arithmetic mean of five AUROCs; 1,000 caption-group bootstrap resamples; seed 180",
+    "evaluation_code_sha256": {
+      "evaluation_protocol.md": "225dd724950649b04fc2fd059ebcec9a7cc59aebaa813cdadd11af0ec04bfe57",
+      "protocol_evaluate.py": "babbb4460b2c4a3419833a7c86efb27ff722a4d79f7540b8247aeb298edbf69d",
+      "full_experiment.py": "c38cdd66d574b91378035001b3161c5a5b9c452d6f435fb0ea6dc5204620a55f",
+      "report_full.py": "34e3072acc65d233da67b9153803ba19a4909aebe8d7b936852a081a885942d6"
+    },
+    "current_document_sha256": {
+      "protocol_snapshot.md": "aaa1734782b93000709c2dbeee9964cf13c506ced3396df0b5969a03f57945c3",
+      "EXPERIMENT_REPORT_ZH.md": "7db6d17bb7472b47cd4a9e42229637f8885664c59df925117495a6b7c2c63ce4",
+      "REPORT_ZH.md": "1f2241d1aa36e3e79d64f2105dbb7ea3b9ab4627459a7d8878d3653f8697582e",
+      "README.md": "27b26fce2f8554edbf5e372fa3c6f7f63e558ec31f07180c2460aefcfc9f9583"
+    },
+    "current_report_sha256": "1f2241d1aa36e3e79d64f2105dbb7ea3b9ab4627459a7d8878d3653f8697582e",
+    "test_metrics_sha256": "3278c7ae4a9a69d82259bb3f723ba17130c3d0de04a91c0f1948b77390d79083",
+    "test_scores_csv_sha256": "52981975bdbf5b675f8d277c016f2b6a526b0c0a1cfcb9fb0043535350a34e96",
+    "validated_score_files_sha256": {
+      "train": "d0e28cbcbff570f5c8ec79d154487f883bf941f0652b10f1602bb1d110968b16",
+      "val": "6537a01cee6140fa4af14273f2cf84ac8eda4cc006aa660b6c25d71c1e639164",
+      "test": "e224b2c5c7a5f7f6e298b6b0f28c262f02644a6f8db410cedfd0514645fa8cc0"
+    },
+    "cache_validation": "train: verified; val: verified; test: verified"
+  }
+}

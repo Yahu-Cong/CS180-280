@@ -1,0 +1,86 @@
+{
+  "coverage": {
+    "real": {
+      "total": 1012,
+      "annotated_eligible": 1012,
+      "scored": 1012,
+      "coverage": 1.0,
+      "status_counts": {
+        "ok": 1012
+      }
+    },
+    "sd21": {
+      "total": 1012,
+      "annotated_eligible": 1010,
+      "scored": 1008,
+      "coverage": 0.9960474308300395,
+      "status_counts": {
+        "ok": 1008,
+        "quality_rejected": 2,
+        "no_rgb_candidates": 2
+      }
+    },
+    "sdxl": {
+      "total": 1012,
+      "annotated_eligible": 1012,
+      "scored": 1010,
+      "coverage": 0.9980237154150198,
+      "status_counts": {
+        "ok": 1010,
+        "quality_rejected": 2
+      }
+    },
+    "sd3": {
+      "total": 1012,
+      "annotated_eligible": 1012,
+      "scored": 1012,
+      "coverage": 1.0,
+      "status_counts": {
+        "ok": 1012
+      }
+    },
+    "dalle3": {
+      "total": 1012,
+      "annotated_eligible": 1012,
+      "scored": 1011,
+      "coverage": 0.9990118577075099,
+      "status_counts": {
+        "ok": 1011,
+        "quality_rejected": 1
+      }
+    },
+    "midjourney6": {
+      "total": 1012,
+      "annotated_eligible": 1010,
+      "scored": 1008,
+      "coverage": 0.9960474308300395,
+      "status_counts": {
+        "ok": 1008,
+        "no_rgb_candidates": 2,
+        "quality_rejected": 2
+      }
+    }
+  },
+  "annotation_semantics": "eligible means at least one automatic RGB candidate, not verified physical corner",
+  "candidate_settings": {
+    "max_edges": 12,
+    "min_length": 32.0,
+    "trim_fraction": 0.1,
+    "inner_distance": 6.0,
+    "outer_distance": 18.0,
+    "min_region_pixels": 80,
+    "max_depth_jump": 0.1,
+    "opencv": "5.1.0",
+    "detector": "LSD_REFINE_STD",
+    "selection": "RGB length only, never score",
+    "semantic_verification": false
+  },
+  "images_with_rgb_candidates": 6068,
+  "images_passing_geometry_before_continuity": 6065,
+  "edge_rejection_reasons": {
+    "nearly_parallel_planes": 13090,
+    "depth_discontinuity_possible_occlusion": 8920,
+    "poor_plane_consensus": 442,
+    "collinear_surface_samples": 3
+  }
+}

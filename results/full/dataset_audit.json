@@ -1,0 +1,204 @@
+{
+  "dataset_format": "cocoai_indoor_split_v1",
+  "metadata_sha256": "fecd54c11119930b5576deae071e59a2402595acc8b9ee9c9e543be46191d751",
+  "records": 8652,
+  "caption_groups": 1424,
+  "by_split": {
+    "train": 6072,
+    "val": 1254,
+    "test": 1326
+  },
+  "by_split_source": {
+    "test/dalle3": 221,
+    "test/midjourney6": 221,
+    "test/real": 221,
+    "test/sd21": 221,
+    "test/sd3": 221,
+    "test/sdxl": 221,
+    "train/dalle3": 1012,
+    "train/midjourney6": 1012,
+    "train/real": 1012,
+    "train/sd21": 1012,
+    "train/sd3": 1012,
+    "train/sdxl": 1012,
+    "val/dalle3": 209,
+    "val/midjourney6": 209,
+    "val/real": 209,
+    "val/sd21": 209,
+    "val/sd3": 209,
+    "val/sdxl": 209
+  },
+  "caption_groups_by_split": {
+    "train": 999,
+    "val": 207,
+    "test": 218
+  },
+  "caption_group_size_counts": {
+    "6": 1409,
+    "12": 13,
+    "18": 1,
+    "24": 1
+  },
+  "instance_counts": {
+    "0": 8544,
+    "1": 90,
+    "2": 12,
+    "3": 6
+  },
+  "original_split_counts": {
+    "train": 7074,
+    "validation": 1578
+  },
+  "caption_text_available": false,
+  "hash_rule_verification": "bucket assignments checked; caption text absent, so SHA-1 and lexicographic exception choice cannot be recomputed",
+  "hash_split_exceptions": [
+    {
+      "caption_group": "c0522",
+      "caption_bucket": 49,
+      "hash_split": "train",
+      "actual_split": "test"
+    },
+    {
+      "caption_group": "c0593",
+      "caption_bucket": 31,
+      "hash_split": "train",
+      "actual_split": "test"
+    },
+    {
+      "caption_group": "c0783",
+      "caption_bucket": 91,
+      "hash_split": "test",
+      "actual_split": "train"
+    },
+    {
+      "caption_group": "c0987",
+      "caption_bucket": 44,
+      "hash_split": "train",
+      "actual_split": "val"
+    },
+    {
+      "caption_group": "c1006",
+      "caption_bucket": 71,
+      "hash_split": "val",
+      "actual_split": "train"
+    },
+    {
+      "caption_group": "c1243",
+      "caption_bucket": 61,
+      "hash_split": "train",
+      "actual_split": "test"
+    }
+  ],
+  "image_dimensions": {
+    "256x256": 8652
+  },
+  "image_formats": {
+    "JPEG": 8652
+  },
+  "image_modes": {
+    "RGB": 8652
+  },
+  "image_bytes": 220981046,
+  "unique_image_sha256": 8645,
+  "duplicate_image_sets": [
+    {
+      "sha256": "029ea9f0ad5e9345a1e92f2f1ac82abd1cdc29cc279e79027da6be72f1244081",
+      "paths": [
+        "train/c0975/midjourney_0.jpg",
+        "train/c1006/midjourney_0.jpg"
+      ],
+      "splits": [
+        "train"
+      ],
+      "caption_groups": [
+        "c0975",
+        "c1006"
+      ]
+    },
+    {
+      "sha256": "1caf7012a641fb23a9f69306583157d2b16896a69156e3c3b7dcd9635412da26",
+      "paths": [
+        "train/c0139/midjourney_0.jpg",
+        "train/c0783/midjourney_0.jpg"
+      ],
+      "splits": [
+        "train"
+      ],
+      "caption_groups": [
+        "c0139",
+        "c0783"
+      ]
+    },
+    {
+      "sha256": "43a6bd7827a06e51b257963dbe7b3aadaeb613f0129847729963bb9b2c9ccdd4",
+      "paths": [
+        "train/c0012/midjourney_0.jpg",
+        "train/c1144/midjourney_0.jpg"
+      ],
+      "splits": [
+        "train"
+      ],
+      "caption_groups": [
+        "c0012",
+        "c1144"
+      ]
+    },
+    {
+      "sha256": "62c750b97f69807ff7eb623c7f8fd441f2823bcd438e96cdf87e5db18d42204e",
+      "paths": [
+        "test/c0429/midjourney_0.jpg",
+        "test/c0522/midjourney_0.jpg",
+        "test/c0593/midjourney_0.jpg"
+      ],
+      "splits": [
+        "test"
+      ],
+      "caption_groups": [
+        "c0429",
+        "c0522",
+        "c0593"
+      ]
+    },
+    {
+      "sha256": "deba27c010f2c79196470cc50dba9086edad82e35f5ffa90e5e3db687bf0694b",
+      "paths": [
+        "test/c1211/midjourney_0.jpg",
+        "test/c1243/midjourney_0.jpg"
+      ],
+      "splits": [
+        "test"
+      ],
+      "caption_groups": [
+        "c1211",
+        "c1243"
+      ]
+    },
+    {
+      "sha256": "f46ac56782f0004c5bced2694482aa556535d5078286e1491b729ecc6dd079c3",
+      "paths": [
+        "val/c0152/midjourney_0.jpg",
+        "val/c0987/midjourney_0.jpg"
+      ],
+      "splits": [
+        "val"
+      ],
+      "caption_groups": [
+        "c0152",
+        "c0987"
+      ]
+    }
+  ],
+  "duplicate_image_records": 13,
+  "extra_duplicate_copies": 7,
+  "cross_split_duplicate_sets": [],
+  "caption_group_overlap": {
+    "train/val": 0,
+    "train/test": 0,
+    "val/test": 0
+  },
+  "missing_files": [],
+  "unlisted_files": [],
+  "image_errors": [],
+  "ignored_non_image_files": [],
+  "valid": true
+}

@@ -1,0 +1,79 @@
+{
+  "completed_at_utc": "2026-12-03T11:32:35.648294+00:00",
+  "full_dataset": true,
+  "image_count": 8652,
+  "split_scored": {
+    "train": 6061,
+    "val": 1253,
+    "test": 1325
+  },
+  "model_provenance": {
+    "depth_weights_sha256": "e990eb82fbf11b05b7813261196a2b841bdcf5a05f64396724a8987fa90504a3",
+    "calibration_sha256": "86d6aeacd8bbd974c59ce39f61854e00d36911c732ad89be471476fd708722ac",
+    "depth_model": "/mnt/d/学习/05.课程/2026秋/COMPSCI 180 - Intro to Computer Vision and Computational Photography/Project Final/models/depth-anything-v2-metric-indoor-small",
+    "model_config": {
+      "_commit_hash": null,
+      "architectures": [
+        "DepthAnythingForDepthEstimation"
+      ],
+      "backbone": null,
+      "backbone_config": {
+        "architectures": [
+          "Dinov2Model"
+        ],
+        "hidden_size": 384,
+        "image_size": 518,
+        "model_type": "dinov2",
+        "num_attention_heads": 6,
+        "out_features": [
+          "stage3",
+          "stage6",
+          "stage9",
+          "stage12"
+        ],
+        "out_indices": [
+          3,
+          6,
+          9,
+          12
+        ],
+        "patch_size": 14,
+        "reshape_hidden_states": false,
+        "torch_dtype": "float32"
+      },
+      "backbone_kwargs": null,
+      "depth_estimation_type": "metric",
+      "fusion_hidden_size": 64,
+      "head_hidden_size": 32,
+      "head_in_index": -1,
+      "initializer_range": 0.02,
+      "max_depth": 20,
+      "model_type": "depth_anything",
+      "neck_hidden_sizes": [
+        48,
+        96,
+        192,
+        384
+      ],
+      "patch_size": 14,
+      "reassemble_factors": [
+        4,
+        2,
+        1,
+        0.5
+      ],
+      "reassemble_hidden_size": 384,
+      "torch_dtype": "float32",
+      "transformers_version": null,
+      "use_pretrained_backbone": false,
+      "use_timm_backbone": false
+    },
+    "device": "cuda",
+    "device_name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+    "torch": "2.12.0.dev20260407+cu128",
+    "threads": 4,
+    "seed_per_image": 180,
+    "depth_convention": "optical-axis z; metric indoor model",
+    "dtype": "float32"
+  }
+}

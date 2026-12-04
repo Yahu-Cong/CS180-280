@@ -14,14 +14,19 @@ z, not inverse depth or ray distance. Only use a compatible metric-depth model.
 
 | Module | Purpose |
 |---|---|
-| `dataset.py` | Full download, SHA-256 verification, metadata audit, caption sampling |
+| `dataset.py` | Curated indoor CSV/JPEG audit, split-preserving export and caption-group sampling |
 | `geometry.py` | Back-projection, robust plane fitting, intersections and scores |
 | `infer.py` | Frozen Depth Anything V2 Metric Indoor Small + GeoCalib inference |
 | `run.py` | Annotation-based batch scoring, rejection reasons and overlays |
 | `evaluate.py` | Per-source coverage, matched-caption AUROC and bootstrap |
+| `protocol_evaluate.py` | Shared-protocol per-image AUROCs, equal-weight pooled AUROC and caption-group bootstrap |
+| `candidates.py` | RGB line candidates, local strips and depth-discontinuity rejection |
+| `full_experiment.py` | Frozen proposals, resumable GPU inference and scoring on all splits |
+| `report_full.py` | Full-result integrity checks, Chinese tables and fixed-sample overlays |
 | `synthetic.py` | Controlled geometry/noise/position-error experiments |
 | `annotate.html` | Local source-blind RGB annotation tool |
 | `PROTOCOL.md` | Parameters and analysis choices fixed before real-data scoring |
+| `GENERAL_CORNERS_PROTOCOL.md` | General planar corners and unverified automatic-candidate experiment |
 
 The three-plane intersection function is supplied and unit-tested as an extension;
 the primary image experiment uses two-plane edges.
@@ -30,20 +35,61 @@ the primary image experiment uses two-plane edges.
 
 Python 3.11+ is required. Install the basic dependencies for data and geometry:
 
+Set `DATASET_ROOT` to your local curated dataset directory before running these
+commands. Dataset and model assets are supplied separately from this repository;
+the examples use configurable paths instead of assuming a parent-directory layout.
+
 ```bash
 python -m pip install -r plane_reprojection/requirements.txt
 python -m unittest discover -s tests -v
-python -m plane_reprojection.synthetic --output results/plane_reprojection_synthetic
-python -m plane_reprojection.dataset download --root ../data/MS_COCOAI
-python -m plane_reprojection.dataset audit --root ../data/MS_COCOAI --output results/dataset_audit.json
-python -m plane_reprojection.dataset prepare --root ../data/MS_COCOAI --output results/plane_reprojection_pilot --groups 8
+python -m plane_reprojection.synthetic --output results/plane_reprojection_indoor_synthetic
+: "${DATASET_ROOT:?Set DATASET_ROOT to your local curated dataset directory}"
+python -m plane_reprojection.dataset audit --root "$DATASET_ROOT" --output results/indoor_dataset_audit.json
+python -m plane_reprojection.dataset prepare --root "$DATASET_ROOT" --split train \
+  --output results/plane_reprojection_indoor_train_sample --groups 8
 ```
 
-The downloader pins the dataset revision and checks every Parquet against the
-publisher's SHA-256. An interrupted `.part` download can be resumed. The complete
-17-shard download is 7,509,031,418 bytes; all splits are retained locally, while
-only train/validation are sampled for the pilot. Dataset and model files are not
-committed to Git.
+The input directory must contain `metadata.csv` plus
+`{train,val,test}/<caption_group>/<source>_<instance>.jpg`. The subset contains
+8,652 indoor images in 1,424 caption groups: train 6,072 / 999 groups, val
+1,254 / 207 groups, and test 1,326 / 218 groups. These are new caption-group
+splits of the original MS COCOAI train/validation images; the original transformed
+test set is excluded. The project overview in [`../README.md`](../README.md)
+summarizes the dataset and fixed split counts.
+
+The new CLI supports `audit` and `prepare`; the former Parquet download/verify
+commands and keyword-based filtering are retired. No original Parquet files,
+caption text, network access or PyArrow installation are needed. The supplied
+`caption_group` becomes `caption_id`; `midjourney` maps to the existing internal
+name `midjourney6`. Original shard/row references remain in the manifest.
+
+`audit` decodes every image and checks metadata, complete source/instance groups,
+256x256 RGB JPEG format, missing/unlisted files, and byte-identical images across
+splits. It ignores macOS `.DS_Store` metadata. Six duplicate image sets exist
+within splits (13 records, seven extra copies); none crosses splits. The audit
+cannot recompute caption hashes or repeat semantic indoor filtering because the
+CSV does not include caption text.
+
+`prepare` preserves one existing split (default `train`) and all instances. It
+copies the existing JPEG bytes without cropping, resizing or re-encoding, and
+runs the full dataset audit before exporting. Omitting `--groups` exports every
+group in the selected split. For example:
+
+```bash
+python -m plane_reprojection.dataset prepare --root "$DATASET_ROOT" --split train \
+  --no-contact-sheets --output results/plane_reprojection_indoor_train
+python -m plane_reprojection.dataset prepare --root "$DATASET_ROOT" --split val \
+  --no-contact-sheets --output results/plane_reprojection_indoor_val
+```
+
+Use train for fitting and val for choices; select `--split test` only for the
+final held-out workflow. Never repartition the hash buckets: duplicate-linked
+groups have intentional overrides. `--instances first` explicitly selects only
+instance 0 per source/group and records the omitted count; the default `all`
+retains the additional images in 15 multi-instance groups. Eight sampled groups
+therefore contain at least 48 images. Seeded group sampling is reproducible.
+Output directories must be empty to protect previous annotations and caches.
+Dataset and model files are not committed to Git.
 
 `prepare` emits images, a labeled manifest, a source-blind annotation template,
 and source-blind contact sheets. Do not inspect the labeled manifest while
@@ -79,22 +125,25 @@ infer physical adjacency automatically.
 
 Install inference dependencies and obtain the pinned model assets:
 
+Set `DEPTH_MODEL_DIR` to the local depth-model directory and `GEOCALIB_WEIGHTS`
+to the local GeoCalib v1.0 weight file.
+
 ```bash
 python -m pip install -r plane_reprojection/requirements-inference.txt
+: "${DEPTH_MODEL_DIR:?Set DEPTH_MODEL_DIR to your local depth-model directory}"
+: "${GEOCALIB_WEIGHTS:?Set GEOCALIB_WEIGHTS to your local GeoCalib weight file}"
 hf download depth-anything/Depth-Anything-V2-Metric-Indoor-Small-hf \
   --revision 8078d68a9c75a972131914f6afd0c1723be0da7f \
-  --local-dir ../models/depth-anything-v2-metric-indoor-small
-curl -L --fail https://github.com/cvg/GeoCalib/releases/download/v1.0/geocalib-pinhole.tar \
-  -o ../models/geocalib-pinhole.tar
-python -m plane_reprojection.infer --sample results/plane_reprojection_pilot \
-  --depth-model ../models/depth-anything-v2-metric-indoor-small \
-  --geocalib-weights ../models/geocalib-pinhole.tar
-python -m plane_reprojection.run --sample results/plane_reprojection_pilot \
-  --annotations results/plane_reprojection_pilot/annotations.json \
-  --output results/plane_reprojection_pilot/primary
+  --local-dir "$DEPTH_MODEL_DIR"
+python -m plane_reprojection.infer --sample results/plane_reprojection_indoor_train_sample \
+  --depth-model "$DEPTH_MODEL_DIR" \
+  --geocalib-weights "$GEOCALIB_WEIGHTS"
+python -m plane_reprojection.run --sample results/plane_reprojection_indoor_train_sample \
+  --annotations results/plane_reprojection_indoor_train_sample/annotations.json \
+  --output results/plane_reprojection_indoor_train_sample/primary
 python -m plane_reprojection.evaluate \
-  --scores results/plane_reprojection_pilot/primary/scores.jsonl \
-  --output results/plane_reprojection_pilot/primary
+  --scores results/plane_reprojection_indoor_train_sample/primary/scores.jsonl \
+  --output results/plane_reprojection_indoor_train_sample/primary
 ```
 
 Inference is resumable and source-label independent. The optional `--intrinsics`
@@ -107,18 +156,21 @@ to tune using detection labels.
 
 ## Interpretation
 
-The completed 48-image pilot produced 15 RGB-eligible images and 13 valid scores.
-Only one real image passed the geometry checks, leaving one matched caption for
-each of four generators and none for DALL-E 3. The resulting singleton AUROC
-values are not evidence of detection performance. See
-[`EXPERIMENT_REPORT_ZH.md`](../results/plane_reprojection_pilot/EXPERIMENT_REPORT_ZH.md)
-for the outcome and limitations, and
-[`primary/REPORT.md`](../results/plane_reprojection_pilot/primary/REPORT.md) for tables.
+The retained results are the [full-dataset experiment](../results/EXPERIMENT_REPORT_ZH.md)
+and its [split-specific tables](../results/full/REPORT_ZH.md).
 
-`scores.jsonl` retains all sampled images, including missing structures and quality
-rejections. `metrics.json` and `REPORT.md` report each generator on matched captions
-with both real and generated scores. The image-only sharpness baseline uses the
-same pairs. Bootstrap resamples whole caption pairs; singleton groups have no CI.
+`scores.jsonl` retains all images, including records with no score. For the shared
+course protocol, `protocol_evaluate.py` compares each generator with all scored
+real images, averages the five AUROCs equally, and resamples caption groups 1,000
+times. It exports every test row to CSV; an undefined score stays blank. Run it
+with `python -m plane_reprojection.protocol_evaluate --scores
+results/full/test/scores.jsonl --output results/full/protocol_evaluation`.
+
+The earlier matched-caption analysis in `evaluate.py` is retained for historical
+pilot work only. The full-run report replaces those metrics. Because the original
+run exposed all splits and did not document val-based selection, its corrected
+test metrics are retrospective and cannot serve as an untouched confirmatory
+test. A future confirmatory result requires a new independent test set.
 
 The checkout initially contained only the project README and a collinearity spec;
 the older depth–normal pipeline and its score files were absent. Consequently this
@@ -126,12 +178,64 @@ implementation does not claim a comparison/fusion with those unavailable scores
 or held-out-generator improvement. Those require the independent score table and
 caption-disjoint development/test data. Small-sample pilot AUROC is exploratory.
 
+## General planar corners and full-dataset experiment
+
+The 2026-12-03 extension includes intersections of cabinet, counter and other
+furniture faces as well as room surfaces. It still scores a visible edge shared
+by two planar faces; arbitrary curved corners and isolated two-dimensional
+vertices are outside the method.
+
+For the full dataset, `candidates.py` uses RGB line segments and two narrow
+strips to propose edges without source-label or depth-based selection. Every
+candidate is saved before inference. The old geometric checks are retained,
+with an extra depth-discontinuity heuristic; image scores use the median of
+all accepted edges. **Automatic candidates are not verified physical corners.**
+Their computational coverage must not be described as corner-detection accuracy
+or directly compared with manual coverage as a pure change in structure scope.
+
+Run from the repository root with the inference dependencies installed:
+
+```bash
+python -m plane_reprojection.full_experiment --root "$DATASET_ROOT" \
+  --output results/full --prepare-only
+OPENBLAS_NUM_THREADS=1 python -m plane_reprojection.full_experiment \
+  --root "$DATASET_ROOT" --output results/full --resume-prepared \
+  --depth-model "$DEPTH_MODEL_DIR" \
+  --geocalib-weights "$GEOCALIB_WEIGHTS" --device cuda --threads 4
+python -m plane_reprojection.report_full \
+  --output results/full --root "$DATASET_ROOT" --verify-cache
+```
+
+The full runner references the original JPEGs without making another image
+copy. It preserves every source/instance and split, records rejected images,
+caches depth and intrinsics by image/model configuration, and resumes previously
+saved scores. Use the same dependencies and parameters when resuming; frozen
+candidate hashes and configuration are checked. `--limit` is for smoke testing
+only; `completion.json` marks such runs as incomplete full-dataset experiments.
+The inference environment and exact versions for the saved run are recorded in
+[`results/execution_provenance.json`](../results/execution_provenance.json).
+
+Each split stores `manifest.jsonl`, `candidates.jsonl`, `scores.jsonl`, `depth/`,
+`metrics.json`, `settings.json` and diagnostic overlays. The report command
+checks complete record coverage, image hashes, score aggregation, and optionally
+all caches before writing `validation.json` and `REPORT_ZH.md`. The random
+review IDs are fixed before looking at individual outcomes. Green overlays
+show RGB candidate edges, cyan shows sampled strips, and red shows intersections
+reprojected from fitted planes; green is not ground truth in this experiment.
+Each overlay shows only the first accepted candidate in RGB-length order for
+readability; all candidate coordinates and fitted lines remain in `scores.jsonl`.
+
+See the [experiment overview](../results/EXPERIMENT_REPORT_ZH.md)
+and [protocol audit and full tables](../results/full/REPORT_ZH.md). The original
+run reported all three splits and has no recorded val-based selection; test is
+already exposed. Its replacement metrics are retrospective, not confirmatory.
+
 ## Reuse and sources
 
 Project 4's `parta.py:compute_H` and `partb.py:RANSAC_homography` were reviewed.
 The sample/consensus/refit pattern was adapted for 3D planes; a 2D homography solver
 cannot directly replace a 3D plane fit. No unrelated panorama code was copied.
 
-- [MS COCOAI dataset](https://huggingface.co/datasets/Rajarshi-Roy-research/Defactify_Image_Dataset)
-- [Depth model](https://huggingface.co/depth-anything/Depth-Anything-V2-Metric-Indoor-Small-hf)
-- [GeoCalib](https://github.com/cvg/GeoCalib)
+- MS COCOAI dataset
+- Depth Anything V2 Metric Indoor Small model
+- GeoCalib

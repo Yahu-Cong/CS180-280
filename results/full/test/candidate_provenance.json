@@ -1,0 +1,22 @@
+{
+  "fingerprint": "0d5645619eeb24a8134ce2aec620477f530a00204b25b1fd63e06a6524672573",
+  "settings": {
+    "max_edges": 12,
+    "min_length": 32.0,
+    "trim_fraction": 0.1,
+    "inner_distance": 6.0,
+    "outer_distance": 18.0,
+    "min_region_pixels": 80,
+    "max_depth_jump": 0.1,
+    "opencv": "5.1.0",
+    "detector": "LSD_REFINE_STD",
+    "selection": "RGB length only, never score",
+    "semantic_verification": false
+  },
+  "images": 1326,
+  "manifest_sha256": "030225ade77cf86b4694ed65cf20d0fddcb1835c3fff55430965c5f3747eaacf",
+  "candidates_sha256": "83f46b93c707f4019645ec699ebb61a7f8875729d93b7c76df7369c6aa732f5c",
+  "frozen_at_utc": "2026-12-03T10:53:09.157757+00:00",
+  "semantic_verification": false,
+  "inputs": "RGB only; no depth, source labels or scores"
+}

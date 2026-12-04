@@ -1,10 +1,38 @@
+# Python bytecode and tool caches
 __pycache__/
 *.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local environments, runtimes, and download caches
 .venv/
+venv/
 .runtime/
 .cache/
+
+# Datasets and model weights
 data/
 models/
+
+# Large experiment caches and copied source images
+# Keep reports, scores, manifests, annotations, plots, and review overlays.
 results/**/depth/
 results/**/images/
+results/**/auxiliary_cache.zip
+
+# Keep results/run_logs.zip; do not ignore all ZIP archives.
+
+# Incomplete downloads and temporary files
 *.part
+*.tmp
+
+# Editor backups and operating-system metadata
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
