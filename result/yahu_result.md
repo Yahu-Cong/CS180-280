@@ -24,7 +24,7 @@ Rule for a fair comparison: any detector that needs training is trained on our t
 - **CNNSpot** (Wang et al., CVPR 2020). *Idea:* a standard ResNet-50 classifier on the RGB image, made robust by randomly blurring and JPEG-compressing training images so it does not rely on fragile fine details. *Here:* trained from scratch and also from ImageNet weights, on our train split, Adam, random crop and flip, blur and JPEG each with probability 0.5; tested on the full 256 × 256 image.
 - **NPR** (Tan et al., CVPR 2024). *Idea:* generators build images with up-sampling layers, which leave local pixel relationships that real photographs lack. The network looks only at the image minus a half-size nearest-neighbor resample of itself, which keeps these local traces and removes the content. *Here:* a small ResNet (stride-2 stem and two bottleneck stages), trained from scratch with the official learning rate 1e-4. Differences from the original: class-weighted loss, epoch chosen by val AUROC.
 - **UnivFD** (Ojha et al., CVPR 2023). *Idea:* features from a large frozen image model (CLIP) already separate real from generated images, so only a linear layer on top is trained. *Here:* frozen CLIP ViT-L/14 image features and a logistic-regression layer trained on our train split, regularization chosen on val. The CLIP backbone was pretrained on a very large image-text set, which is the same kind of component as our frozen depth and normal models.
-- **AEROBLADE** (Ricker et al., CVPR 2024). *Idea:* training-free. Images made by latent-diffusion models are reconstructed more accurately by those models' autoencoders than real photographs are. *Here:* encode and decode each image with the Stable Diffusion 1.5 and 2.1-base autoencoders, measure the error with an early-layer LPIPS distance, and use the lower of the two errors (lower error means more likely generated). Differences from the original: two of its three default autoencoders (Kandinsky 2.1 is missing), and the SD 2.1 autoencoder is taken from a community mirror because the original repository is gated.
+- **AEROBLADE** (Ricker et al., CVPR 2024). *Idea:* training-free. Images made by latent-diffusion models are reconstructed more accurately by those models' autoencoders than real photographs are. *Here:* follows the official code with its three default autoencoders (Stable Diffusion 1, Stable Diffusion 2, Kandinsky 2.1). Each image is encoded and decoded (latents sampled with seed 1, reconstruction saved as 8-bit as in the official code), the error is the second-layer LPIPS distance averaged over the image, and the lowest error over the three autoencoders is used (lower error means more likely generated). Differences from the original: our images are 256 × 256 JPEGs, and the SD 2 autoencoder is loaded from a community mirror of `stabilityai/stable-diffusion-2-base` because the original repository is gated.
 
 ## 4. Results (test split)
 AUROC of generated versus real; the last column gives the pooled value with its 95% bootstrap interval.
@@ -40,7 +40,7 @@ AUROC of generated versus real; the last column gives the pooled value with its 
 | CNNSpot, ImageNet-initialized | 0.995 | 0.998 | 0.994 | 0.999 | 0.996 | **0.996** [0.994, 0.998] |
 | NPR | 0.976 | 0.983 | 0.960 | 0.977 | 0.988 | **0.977** [0.967, 0.985] |
 | UnivFD (frozen CLIP + linear) | 0.997 | 0.999 | 0.993 | 0.999 | 0.999 | **0.997** [0.995, 0.999] |
-| AEROBLADE (training-free) | 0.808 | 0.818 | 0.894 | 0.365 | 0.708 | **0.719** [0.692, 0.747] |
+| AEROBLADE (training-free) | 0.810 | 0.824 | 0.897 | 0.362 | 0.723 | **0.723** [0.696, 0.750] |
 
 At the operating point (threshold set on val so that 5% of real images are flagged), on test: false-positive rate, and the share of generated images flagged per generator.
 
@@ -53,7 +53,7 @@ At the operating point (threshold set on val so that 5% of real images are flagg
 | CNNSpot, ImageNet-initialized | 6.3% | 98% | 100% | 97% | 100% | 99% |
 | NPR | 5.9% | 91% | 92% | 84% | 92% | 95% |
 | UnivFD | 5.4% | 99% | 100% | 97% | 100% | 100% |
-| AEROBLADE | 8.1% | 45% | 47% | 66% | 1% | 29% |
+| AEROBLADE | 5.4% | 41% | 45% | 64% | 1% | 31% |
 
 ## 5. Findings
 - **Averaged disagreement is not a detector.** Pooled AUROC is 0.52 for both averages, with the interval containing 0.5. DALL·E 3 (0.68) and Midjourney (0.58) go in the expected direction, higher disagreement for generated images, while SD3 (0.39) goes the opposite way, so the effects cancel.
