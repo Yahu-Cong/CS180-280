@@ -17,6 +17,15 @@ Data and evaluation: the fixed COCOAI split and `../EvaluationProtocol.md`; code
 | D | DINOv2 ViT-L/14 on the RGB image |
 | S | six depth statistics of the point map |
 
+## Trained classifiers
+The only trained part is the logistic-regression head on top of each frozen embedding. The trained heads are saved in `results/r3d_<setting>_head.npz` (A, A_rgb, B, R, D, S): coefficients, intercept, the regularization C chosen on val, and for S the standardization statistics. They were fitted on the train split, with C chosen on val.
+
+To score new images (for example from an unseen generator), first compute their embeddings with the same setting (stages 1 and 2 above), then apply the head:
+```
+python scripts/04_predict.py --embed A_embed.npy --ids A_ids.csv --head results/r3d_A_head.npz
+```
+This needs no GPU and no scikit-learn. With `--check results/r3d_A_test_scores.csv` it compares against the saved test scores of the existing split (the difference should be about 1e-9). The embeddings of the existing 8,652 images are on the team Google Drive, not in the repo.
+
 ## Run (Modal)
 ```
 modal volume put prelim-3d ../dataset/cocoai_indoor_train_val_test /split    # once, if not already there
