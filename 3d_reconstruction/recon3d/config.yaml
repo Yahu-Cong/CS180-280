@@ -1,0 +1,21 @@
+# Settings of the 3D-reconstruction-embedding experiment (see ../3d_reconstruction/Recon3D_ResearchPlan_v2.md).
+# Items marked "smoke" are fixed during the 24-image smoke test and written here before the full run.
+models:
+  reconstruction: Ruicheng/moge-2-vitl-normal   # MoGe-2, metric point map + normals (checkpoint license: confirm on model card)
+  dino: facebook/dinov2-large                   # control: 2D embedding of the RGB image
+  seed: 0                                       # one seed per image so repeated runs give identical outputs
+encoder:
+  max_dist_m: 20                                # points farther than this from the camera are dropped (same for every image and for S)
+  min_points: 1000                              # a cloud with fewer points inside the cap is not embedded (zero vector = no evidence); count is reported
+  grid_size: 0.02                               # metres; GridSample size used by the Concerto / Sonata pipelines
+  concerto: Pointcept/Concerto                  # weights: concerto_base (smoke: confirm name)
+  sonata: facebook/sonata
+  pool_level: all_levels                        # smoke: the package's embed() concatenates the features of every encoder level
+  feature_dim: 1232                             # smoke: D (Concerto and Sonata both give 1232); embedding = 2 * D = 2464 numbers (mean || max)
+  random_weights_seed: 0                        # experiment R: same architecture, untrained weights
+heads:
+  C_grid: [0.01, 0.1, 1.0, 10.0, 100.0]         # inverse regularization of the logistic regression; chosen on val
+evaluation:
+  bootstrap_resamples: 1000
+  target_fpr: 0.05
+  seed: 0
