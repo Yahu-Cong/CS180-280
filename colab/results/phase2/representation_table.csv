@@ -1,0 +1,5 @@
+3D representation,"test AUROC, pooled [95% CI]",Flux AUROC [95% CI]
+"Point cloud: MoGe-2 + Concerto (Yahu, setting A)","0.888 [0.861, 0.912]","0.773 [0.728, 0.816]"
+Point cloud: Depth Anything V2 + Concerto (new),"0.884 [0.858, 0.909]","0.796 [0.759, 0.834]"
+"Depth + normal maps, small CNN (Yahu)","0.867 [0.842, 0.893]","0.806 (Alex, no interval)"
+"Six depth statistics (Yahu, setting S)","0.618 [0.580, 0.658]","0.512 (Alex, no interval)"

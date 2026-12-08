@@ -21,16 +21,32 @@ We use only its training and validation splits, because the test split contains 
 
 **Fixed split.** Caption groups are assigned by a hash of the caption (70 / 15 / 15), with a few groups merged because some Midjourney images are identical under different captions. Train has 999 caption groups (6,072 images), val 207 (1,254) and test 218 (1,326). Each group is one folder holding the real photograph and its five generated images. The images are not stored in this repository.
 
-## Dataset confounds
+## Results at a glance
 
-All four 3D-consistency cues tried so far (collinearity, metrology, the
-specular-highlight proxy, and — in the companion `cs180-aigc-detection`
-repo — vanishing-point orthogonality and depth-normal disagreement) came
-back chance-level or significantly reversed. Two independent,
-dataset-construction confounds (resize ratio to 256×256, and real photos'
-center-crop vs. every generator's native square output) explain a
-meaningful share of this, quantified in
-[DATASET_CONFOUNDS.md](DATASET_CONFOUNDS.md).
+Pooled test AUROC (mean of the five generators, 95% bootstrap interval over caption groups) and AUROC on 220 held-out FLUX.1 [schnell] images. Full account: [writeup.md](writeup.md).
+
+| Method | Test AUROC | FLUX AUROC |
+|---|---|---|
+| Hand-written 3D rules (object height, wall corner, collinearity, mean depth–normal disagreement) | 0.45–0.52 | 0.38–0.51 |
+| Six depth statistics | 0.618 [0.580, 0.658] | 0.512 |
+| Point cloud (MoGe-2) + Concerto, random weights | 0.771 [0.737, 0.805] | 0.685 |
+| CNN on depth and normal maps | 0.867 [0.842, 0.893] | 0.806 |
+| Point cloud (MoGe-2) + Sonata, geometry only | 0.870 [0.845, 0.896] | 0.748 |
+| **Point cloud (MoGe-2) + Concerto, geometry only** | **0.888 [0.861, 0.912]** | **0.773 [0.728, 0.816]** |
+| **Point cloud (Depth Anything V2) + Concerto, geometry only** | **0.884 [0.858, 0.909]** | **0.796 [0.759, 0.834]** |
+| AEROBLADE (baseline) | 0.723 [0.696, 0.750] | 0.910 |
+| NPR / CNNSpot (ImageNet) / UnivFD (baselines) | 0.977 / 0.996 / 0.997 | 0.977 / 0.963 / 0.994 |
+
+Where things are:
+- Hand-written cues: [stage4/](stage4/), [stage5/](stage5/), [results/](results/); depth–normal: [depth_normal/](depth_normal/).
+- 3D reconstruction + pretrained 3D encoder: [3d_reconstruction/recon3d/](3d_reconstruction/recon3d/), summary in [result/yahu_recon3d_result.md](result/yahu_recon3d_result.md).
+- Appearance baselines: [baselines/](baselines/), summary in [result/yahu_result.md](result/yahu_result.md).
+- FLUX and AbstractEdit evaluation: [result/abstractedit_flux_results.md](result/abstractedit_flux_results.md), generation script in [unseen_generators/](unseen_generators/).
+- Second depth model and probing of the 3D classifier (Colab): [colab/](colab/), outputs in [colab/results/](colab/results/).
+
+## Dataset caveat
+
+Sources are resized from different native resolutions (about 270 to 1024 px), and real photos are center-cropped while generated images are natively square. Simple density features (for example the raw number of detected lines) pick this up; see [DATASET_CONFOUNDS.md](DATASET_CONFOUNDS.md). The 3D classifier's score does not track the resize ratio ([confound_check/](confound_check/)), but a common-resolution rerun has not been done.
 
 ## Limitations
 Indoor scenes are dominated by bathrooms and kitchens; the generators are from 2023–24; the scale is small; and the pretrained models that estimate 3D cues make their own mistakes.
