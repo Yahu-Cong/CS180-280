@@ -179,7 +179,9 @@ Source: [result/abstractedit_flux_results.csv](result/abstractedit_flux_results.
 
 ## 7. Probing: what does the 3D model look at?
 
-Colab notebook A, 7–8 Dec 2026, on the MoGe-2 + Concerto model (setting A, Yahu's saved head). The Depth Anything V2 model was not probed.
+**In one sentence:** we split each test image's score exactly across the 3D points of its reconstructed scene and grouped the points by surface type (floor, walls, tables, ceiling, object edges), then deleted parts of the scene one at a time and re-scored it to see which parts the decision depends on.
+
+Colab notebook A, 7–8 Dec 2026, on the MoGe-2 + Concerto model (setting A, Yahu's saved head; nothing retrained). The Depth Anything V2 model was not probed.
 
 ### 7.1 Exact per-point attribution (all 1,326 test images)
 The classifier's score is linear in the pooled embedding, so it can be split exactly over points:
@@ -188,7 +190,7 @@ score − intercept = c · e / ‖e‖, with e = [mean of point features, max of
 
 - The **mean** half is shared by all N points: point i gets c_mean · f_i / (N‖e‖).
 - The **max** half goes to the point that achieved each feature's maximum (ties split equally).
-- The per-point contributions sum exactly to the score (checked in [colab/test_colab_lib.py](colab/test_colab_lib.py)).
+- The per-point contributions sum exactly to the score (checked in [colab/test_colab_lib.py](colab/test_colab_lib.py)). The norm ‖e‖ is the image's own value, held fixed, so this is an exact split of that image's score, not a linear approximation such as a gradient.
 
 Each point is labelled by surface type using only geometry: after gravity alignment, **floor** = up-facing and within 15 cm of the lowest 2% of heights; **ceiling** = down-facing near the highest 2%; **raised horizontal** = other up-facing surfaces (tables, counters, beds); **vertical** = |n_z| < 0.3 (walls, furniture fronts); **slanted/curved** = everything else. A **depth edge** is a pixel whose distance to the camera jumps by more than 5% relative to a neighbour (an occlusion boundary). No object detector is involved.
 
@@ -205,7 +207,10 @@ Each point is labelled by surface type using only geometry: after gravity alignm
 Source: [colab/results/phase3/attribution_summary.csv](colab/results/phase3/attribution_summary.csv) (per image and category: [attribution_long.csv](colab/results/phase3/attribution_long.csv); chart: [attribution_by_structure.png](colab/results/phase3/attribution_by_structure.png)). Absolute values are mostly negative because the intercept is excluded; the gap column is what separates the classes.
 
 ### 7.2 Removal test (30 most confidently classified images)
-The 4 highest-scoring images of each generator and the 10 lowest-scoring real photos. For each, one surface type at a time is deleted from the point cloud, the reduced cloud is re-encoded, and the score change is recorded (positive = that surface was pushing toward "generated").
+The 4 highest-scoring images of each generator and the 10 lowest-scoring real photos. Two kinds of removal, each followed by re-encoding the reduced cloud with Concerto and re-scoring it with the same head; the recorded value is base score − new score (positive = the removed part was pushing toward "generated"):
+
+- **Patch by patch:** the 256 × 256 image is split into an 8 × 8 grid of 32 px cells; for each cell, the 3D points whose pixels fall in it are dropped. This gives a coarse map of where the decision depends on the scene.
+- **Surface by surface:** every point of one surface type (as labelled in 7.1) is dropped at once.
 
 | Removed | Mean score drop, generated | Mean score drop, real |
 |---|---|---|
@@ -218,11 +223,13 @@ The 4 highest-scoring images of each generator and the 10 lowest-scoring real ph
 
 Source: [colab/results/phase3/occlusion_summary.csv](colab/results/phase3/occlusion_summary.csv) (per image: [occlusion_regions.csv](colab/results/phase3/occlusion_regions.csv)); evidence maps for the top 5 + 5 images: [overview.png](colab/results/phase3/overview.png); all 30 per-image figures are in the team Drive under `cs180_colab/outputs/phase3/figs/`.
 
+**Two worked examples (slide 6).** A fake SD 3 shower (`c0788_sd3_0`, score +5.97): the patch map is red over the back wall, and removing all vertical surfaces drops the score by 4.29. A real bathroom (`c0945_real_0`, score −5.30): the walls are blue, and removing vertical surfaces moves the score by −4.40, toward "generated", meaning the walls were what made it look real. Both were picked from the 30 for clarity and for having no hot spots at the image border; they are illustrations, and the tables above are the results.
+
 ### 7.3 What the probing shows
 1. **Scene layout does not explain the score.** Real and generated images contain the same mix of surfaces (two thirds vertical in both). The model is not counting walls or floors; it reacts to how they are shaped.
 2. **Depth edges are not where the evidence is.** Points on occlusion boundaries separate the classes less than other points (+0.17 vs +0.53). The obvious worry, that the model catches reconstruction artefacts at object boundaries, is not supported.
 3. **Floors carry the most evidence per point; walls carry the most in total.** Floors have the largest per-point gap. Vertical surfaces are two thirds of all points, and removing them moves the score the most in both directions.
-4. **The evidence is spread out.** The per-patch maps are diffuse; there is no single tell-tale region.
+4. **The evidence is spread out.** The exact evidence maps are diffuse, with no single tell-tale spot; the coarser patch-removal maps show it concentrated on large surfaces such as walls.
 
 Caveats: the removal test covers 30 images and changes the context of the remaining points, so it measures something related to but different from the attribution; the ceiling row rests on few real images; some per-patch maps show strong contributions at image borders and corners, which may be a reconstruction artefact and is not interpreted. The probing says **where** the evidence lies, not **what property** of those surfaces (flatness, curvature, scale, noise) is unlike real rooms.
 
