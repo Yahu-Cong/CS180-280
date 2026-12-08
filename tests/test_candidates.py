@@ -1,9 +1,9 @@
 import unittest
 import numpy as np
 from PIL import Image, ImageDraw
-from plane_reprojection.candidates import propose, depth_jump, score_candidates
-from plane_reprojection.synthetic import scene
-from plane_reprojection.evaluate import auc
+from plane_reproj.candidates import propose, depth_jump, score_candidates
+from plane_reproj.synthetic import scene
+from plane_reproj.evaluate import auc
 
 
 class CandidateTests(unittest.TestCase):

@@ -11,8 +11,8 @@ import unittest
 
 from PIL import Image
 
-from plane_reprojection.dataset import COLUMNS, SOURCE_NAMES, audit, digest, metadata, prepare
-from plane_reprojection.evaluate import summarize
+from plane_reproj.dataset import COLUMNS, SOURCE_NAMES, audit, digest, metadata, prepare
+from plane_reproj.evaluate import summarize
 
 
 class DatasetTests(unittest.TestCase):
@@ -167,7 +167,7 @@ class DatasetTests(unittest.TestCase):
         (self.root / self.rows[0]["path"]).unlink()
         output = self.base / "audit.json"
         result = subprocess.run([
-            sys.executable, "-m", "plane_reprojection.dataset", "audit",
+            sys.executable, "-m", "plane_reproj.dataset", "audit",
             "--root", str(self.root), "--output", str(output),
         ], capture_output=True, text=True)
         self.assertEqual(result.returncode, 1)
@@ -179,7 +179,7 @@ class DatasetTests(unittest.TestCase):
         annotations = [{"id": r["id"], "status": "ineligible", "reason": "fixture", "edges": []} for r in selected]
         (output / "annotations.json").write_text(json.dumps(annotations))
         subprocess.run([
-            sys.executable, "-m", "plane_reprojection.run", "--sample", str(output),
+            sys.executable, "-m", "plane_reproj.run", "--sample", str(output),
             "--annotations", str(output / "annotations.json"), "--output", str(output / "scores"),
         ], check=True, capture_output=True)
         scores = [json.loads(line) for line in (output / "scores/scores.jsonl").read_text().splitlines()]

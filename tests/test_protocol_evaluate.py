@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from plane_reprojection.protocol_evaluate import evaluate_protocol, export_score_csv
+from plane_reproj.protocol_evaluate import evaluate_protocol, export_score_csv
 
 
 class ProtocolEvaluationTests(unittest.TestCase):

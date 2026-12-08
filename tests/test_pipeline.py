@@ -10,8 +10,8 @@ import unittest
 import numpy as np
 from PIL import Image
 
-from plane_reprojection.dataset import digest
-from plane_reprojection.synthetic import scene
+from plane_reproj.dataset import digest
+from plane_reproj.synthetic import scene
 
 
 class PipelineTests(unittest.TestCase):
@@ -67,7 +67,7 @@ class PipelineTests(unittest.TestCase):
                 [
                     sys.executable,
                     "-m",
-                    "plane_reprojection.run",
+                    "plane_reproj.run",
                     "--sample",
                     str(root),
                     "--annotations",

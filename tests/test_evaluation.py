@@ -1,6 +1,6 @@
 import unittest
 
-from plane_reprojection.evaluate import auc, matched_metric, summarize
+from plane_reproj.evaluate import auc, matched_metric, summarize
 
 
 class EvaluationTests(unittest.TestCase):

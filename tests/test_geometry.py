@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from plane_reprojection.geometry import (
+from plane_reproj.geometry import (
     backproject,
     fit_plane,
     intersect_three_planes,
@@ -10,7 +10,7 @@ from plane_reprojection.geometry import (
     project_line,
     score_edge,
 )
-from plane_reprojection.synthetic import scene
+from plane_reproj.synthetic import scene
 
 
 class GeometryTests(unittest.TestCase):

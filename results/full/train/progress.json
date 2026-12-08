@@ -1,8 +1,0 @@
-{
-  "split": "train",
-  "processed": 6072,
-  "expected": 6072,
-  "scored": 6061,
-  "inference_failed": 0,
-  "elapsed_seconds_this_session": 985.1917396380013
-}

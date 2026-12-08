@@ -1,8 +1,0 @@
-{
-  "split": "val",
-  "processed": 1254,
-  "expected": 1254,
-  "scored": 1253,
-  "inference_failed": 0,
-  "elapsed_seconds_this_session": 204.48521889699987
-}

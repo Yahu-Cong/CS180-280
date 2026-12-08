@@ -13,7 +13,6 @@ Can 3D cues inferred from a single image tell real photographs from AI-generated
 - **Splits:** one fixed train / val / test split, grouped by caption so that a real photograph and the images generated from its caption never fall on different sides. Train fits models, val makes every choice (settings, thresholds, early stopping), and test is used once for the reported numbers.
 - **Metrics:** AUROC per generator against the real images, pooled AUROC as the mean of the five generator values, and 95% bootstrap intervals over caption groups.
 - Shared evaluation rules: [evaluation_protocol.md](../evaluation_protocol.md).
-- Current full-run result and protocol audit: [experiment report](results/full/REPORT_ZH.md).
 
 ## Dataset
 MS COCOAI: real MS COCO photographs and images from five generators (Stable Diffusion 2.1, SDXL, Stable Diffusion 3, DALL·E 3, Midjourney v6), all generated from the captions of the real photographs.

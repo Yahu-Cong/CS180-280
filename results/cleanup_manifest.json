@@ -1,0 +1,227 @@
+{
+  "format_version": 1,
+  "date_utc": "2026-12-08T19:46:01.523040+00:00",
+  "before": {
+    "files": 445,
+    "bytes": 2163635529
+  },
+  "removed": [
+    {
+      "path": "intersection_reproj/test/progress.json",
+      "sha256": "fd8b2fd3a977f273f71f53173762c0949611e9e2cbdaf7e211dfbc899e6ba0b4",
+      "reason": "Temporary progress/completion marker; final completion and validation retained"
+    },
+    {
+      "path": "intersection_reproj/train/progress.json",
+      "sha256": "02493d94985ab6b5f6ce0b1421dff21712006cb31d6b7e217b6e48421ce1d4e2",
+      "reason": "Temporary progress/completion marker; final completion and validation retained"
+    },
+    {
+      "path": "intersection_reproj/val/progress.json",
+      "sha256": "8e23d6c228609183eb13d59f7f2097c19117f772be8412a25a37444296100e4b",
+      "reason": "Temporary progress/completion marker; final completion and validation retained"
+    },
+    {
+      "path": "vertex_reproj/test/radius_32/complete.json",
+      "sha256": "c09a0d89b5404726094a0fdebd2f7a4bb6bf2fdd6abffd7eb44670e190aba1a9",
+      "reason": "Temporary progress/completion marker; final completion and validation retained"
+    },
+    {
+      "path": "vertex_reproj/train/radius_32/complete.json",
+      "sha256": "345c9950c0c0dacce69de76d5cff2957b993119c9e5aee5f99d7970aa43ebb3e",
+      "reason": "Temporary progress/completion marker; final completion and validation retained"
+    },
+    {
+      "path": "vertex_reproj/val/radius_32/complete.json",
+      "sha256": "6e654bef8cec0e09757a460b18a6fb5576a7103a0796640ef55e19d391ec4e51",
+      "reason": "Temporary progress/completion marker; final completion and validation retained"
+    },
+    {
+      "path": "vertex_reproj/val_comparison/L16_E16/val/radius_32/complete.json",
+      "sha256": "6e654bef8cec0e09757a460b18a6fb5576a7103a0796640ef55e19d391ec4e51",
+      "reason": "Temporary progress/completion marker; final completion and validation retained"
+    },
+    {
+      "path": "vertex_reproj/val_comparison/L16_E8/val/radius_32/complete.json",
+      "sha256": "da5b69be4c918e1558edf487a43416bd3777668bc5c498b4ee3612e0a21cd411",
+      "reason": "Temporary progress/completion marker; final completion and validation retained"
+    },
+    {
+      "path": "vertex_reproj/val_comparison/L32_E16/val/radius_32/complete.json",
+      "sha256": "0a9ac431efa2dd30da3aeb8830322bdc639c391b39b96efced422f5dd2a05716",
+      "reason": "Temporary progress/completion marker; final completion and validation retained"
+    },
+    {
+      "path": "vertex_reproj/val_comparison/L32_E8/val/radius_32/complete.json",
+      "sha256": "bab9ce74c70ef47ffdb5ee25496b4a7561abdfae23b3695f4afbaa7c722ded30",
+      "reason": "Temporary progress/completion marker; final completion and validation retained"
+    }
+  ],
+  "deduplicated": [
+    {
+      "method": "intersection_reproj",
+      "path": "train/settings.json",
+      "canonical": "test/settings.json"
+    },
+    {
+      "method": "intersection_reproj",
+      "path": "val/settings.json",
+      "canonical": "test/settings.json"
+    },
+    {
+      "method": "vertex_reproj",
+      "path": "test_scores.csv",
+      "canonical": "test/radius_32/test_scores.csv"
+    },
+    {
+      "method": "vertex_reproj",
+      "path": "val_comparison/L16_E16/val/candidate_provenance.json",
+      "canonical": "val/candidate_provenance.json"
+    },
+    {
+      "method": "vertex_reproj",
+      "path": "val_comparison/L16_E16/val/candidates.jsonl",
+      "canonical": "val/candidates.jsonl"
+    },
+    {
+      "method": "vertex_reproj",
+      "path": "val_comparison/L16_E16/val/radius_32/coverage.json",
+      "canonical": "val/radius_32/coverage.json"
+    },
+    {
+      "method": "vertex_reproj",
+      "path": "val_comparison/L16_E16/val/radius_32/metrics.json",
+      "canonical": "val/radius_32/metrics.json"
+    },
+    {
+      "method": "vertex_reproj",
+      "path": "val_comparison/L16_E16/val/radius_32/scores.jsonl",
+      "canonical": "val/radius_32/scores.jsonl"
+    },
+    {
+      "method": "vertex_reproj",
+      "path": "val_comparison/L16_E16/val/radius_32/val_scores.csv",
+      "canonical": "val/radius_32/val_scores.csv"
+    }
+  ],
+  "methods": {
+    "intersection_reproj": {
+      "retained_source_files": 123,
+      "consolidated_json_documents": 21,
+      "aliases": 2,
+      "coverage": {
+        "train": {
+          "images": 6072,
+          "scored": 6061
+        },
+        "val": {
+          "images": 1254,
+          "scored": 1253
+        },
+        "test": {
+          "images": 1326,
+          "scored": 1325
+        },
+        "flux": {
+          "images": 220,
+          "scored": 219
+        }
+      }
+    },
+    "vertex_reproj": {
+      "retained_source_files": 88,
+      "consolidated_json_documents": 36,
+      "aliases": 7,
+      "coverage": {
+        "train": {
+          "images": 6072,
+          "scored": 2279
+        },
+        "val": {
+          "images": 1254,
+          "scored": 429
+        },
+        "test": {
+          "images": 1326,
+          "scored": 492
+        },
+        "flux": {
+          "images": 220,
+          "scored": 80
+        }
+      }
+    }
+  },
+  "note": "No inference, scoring, metric selection or score-direction changes. Archive source hashes preserve original records; report hashes in historical validation documents describe the reports at the time of each experiment.",
+  "storage_layout": "Each method: REPORT_ZH.md, REPORT_EN.md, experiment.json, scores.csv, artifacts.zip, figures/. Shared NPZ caches: intersection_reproj/depth/{train,val,test,flux}.zip.",
+  "verification": {
+    "source_files_sha256_verified": 211,
+    "depth_npz_count_verified": 8872,
+    "depth_archives_crc_verified": 4,
+    "code_tests_passed": 53,
+    "report_builder_passed": true,
+    "presentation_builder_passed": true,
+    "score_tables": {
+      "intersection_reproj": {
+        "score_rows_exactly_preserved": 8872,
+        "missing_scores_preserved": 14,
+        "original_test_auroc": 0.49084256706827906,
+        "flux_auroc": 0.5029442757081758,
+        "flux_available_instance_auroc": 0.5044209215442093
+      },
+      "vertex_reproj": {
+        "score_rows_exactly_preserved": 8872,
+        "missing_scores_preserved": 5592,
+        "original_test_auroc": 0.41395756464446815,
+        "flux_auroc": 0.3871323529411764,
+        "flux_available_instance_auroc": 0.3871323529411764
+      }
+    },
+    "restoration": {
+      "vertex_original_audit_passed": true,
+      "restored_source_files": 211,
+      "derived_completion_markers": 7
+    },
+    "links": {
+      "local_links_checked": 68,
+      "missing": []
+    }
+  },
+  "consolidated_root_files": {
+    "execution_provenance.json": "intersection_reproj/experiment.json: documents._historical/execution_provenance.json",
+    "protocol_snapshot.md": "intersection_reproj/artifacts.zip: _historical/protocol_snapshot.md (historical snapshot; current method descriptions in REPORT_ZH/EN.md)",
+    "run_logs.zip": "intersection_reproj/artifacts.zip: _historical/run_logs/"
+  },
+  "current_file_sha256": {
+    "README.md": "ddd02010c07f342443c2320eb00cfb7f4e624741006a127c3ae61aa40d18e205",
+    "intersection_reproj/REPORT_EN.md": "472aa16ac1e50ae57d7b3f9afcf7804c1d7afed2e5e47a98ff7234c0b172c7f9",
+    "intersection_reproj/REPORT_ZH.md": "b4ce5dd466de5c5a103d4c3ea2d384cdb6159a325ed2c6d6ea374980dd234325",
+    "intersection_reproj/experiment.json": "a08cd0417de8207ad5d71c708f0a06b5d0af3b9880be76a2c3caf1393e3632a8",
+    "intersection_reproj/figures/test_scores_and_coverage.png": "05ff78024bc885c33945da3d4c87c53c3b4bef48cd4186cd4704801f85293ab8",
+    "intersection_reproj/figures/train_scores_and_coverage.png": "13ab4efe4587f0af7ddb3ca46c481d05a3c3d761164559d72af736a7c2d87f6e",
+    "intersection_reproj/figures/val_scores_and_coverage.png": "736f28e92ce0cfe8763fbfad894ae12ad25e16992c11af0b60e0b34a31b63548",
+    "intersection_reproj/scores.csv": "37fd7b9b9ec4049446cce14a4be86d2dd615c20c24fc1b0f73166b03ec33e77d",
+    "vertex_reproj/REPORT_EN.md": "6b561c0835402c62dba1c7259eff289962d6de21c6e6948ef5045e333798e5d9",
+    "vertex_reproj/REPORT_ZH.md": "09e194be79e4314d720f728826dfc9bb72ead9c351033a54d42d423fdef459e8",
+    "vertex_reproj/artifacts.zip": "fa91e63271ed72f82e46abc7edea074b7c51096062465a1b405444bb0dbaab50",
+    "vertex_reproj/experiment.json": "baa5dcb024dea80d27c0f8d6d40e3f51d1b191018f3f652b126ed9d2bb8fc5ab",
+    "vertex_reproj/figures/comparison.png": "5225a339e7c91a43302c47db509594095a1e938fe8e93fac4ddb49e5f9b5a5b3",
+    "vertex_reproj/figures/review_contact_sheet.png": "6832c5496a0427d568a359163a2272b55528c1d8df703eff40dbaff87adffbf9",
+    "vertex_reproj/figures/val_review_contact_sheet.png": "4022a4d970a79295d6f111c801b49f68564eb98f18e1893c5f1c8950bbc4a88f",
+    "vertex_reproj/scores.csv": "2163896a940f4bd6efb071df2b304b9b490bb4b20983d3e0ea4fb23e6dda3f34"
+  },
+  "large_artifacts_sha256": {
+    "intersection_reproj/artifacts.zip": "fd08bf5de0c5c1194769ef16419f12cb3e3124307033721d014f158bb258f8af",
+    "intersection_reproj/depth/train.zip": "fc3bd6daeaa7dbbb22695c0be857b416c4786cf65f405e2945145ced2340c008",
+    "intersection_reproj/depth/val.zip": "4ebf65c5449afc234431dd6654a9cdfe31d4d6a28e75ca76a220d20865e50143",
+    "intersection_reproj/depth/test.zip": "17510ea3efc653f1fe0b6017966be64247599fd2e4432dfc363e1e8ef52da806",
+    "intersection_reproj/depth/flux.zip": "092ebada1bf3e0a29e7734ab4f05f1c9ce3da2d6b462de1543e20cb377c86424",
+    "vertex_reproj/artifacts.zip": "fa91e63271ed72f82e46abc7edea074b7c51096062465a1b405444bb0dbaab50"
+  },
+  "after": {
+    "files": 22,
+    "bytes": 2022955761
+  },
+  "saved_bytes": 140679768,
+  "saved_percent": 6.502
+}
