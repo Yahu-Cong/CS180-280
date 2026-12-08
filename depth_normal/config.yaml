@@ -1,0 +1,22 @@
+# All constants of the depth-normal experiment in one place.
+models:
+  depth: depth-anything/Depth-Anything-V2-Metric-Indoor-Large-hf   # metric depth, indoor
+  normals: prs-eth/marigold-normals-v1-1                           # surface normals from the image
+  normals_steps: 4
+  normals_ensemble: 1
+  seed: 0                   # Marigold and GeoCalib use random numbers; a fixed seed per image makes the maps reproducible
+geometry:
+  min_depth_m: 0.1          # pixels with depth below this are invalid
+  marigold_to_camera: [1, -1, -1]   # Marigold axes -> camera axes (x right, y down, z forward)
+cnn:
+  epochs: 25
+  batch_size: 64
+  lr: 0.001
+  weight_decay: 0.0001
+  dropout: 0.3
+  seed: 0
+  shift_pixels: 32          # random crop shift used as augmentation
+evaluation:
+  bootstrap_resamples: 1000
+  target_fpr: 0.05
+  seed: 0
