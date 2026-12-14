@@ -1,0 +1,3402 @@
+{
+  "format_version": 1,
+  "method": "vertex_reproj",
+  "summary": {
+    "original_test": {
+      "split": "test",
+      "total_images": 1326,
+      "scored_images": 492,
+      "unscored_images": 834,
+      "score_coverage": 0.37104072398190047,
+      "caption_groups_in_split": 218,
+      "caption_groups_with_scores": 201,
+      "unscored_by_source": {
+        "real": 153,
+        "sd21": 133,
+        "sdxl": 128,
+        "sd3": 126,
+        "dalle3": 159,
+        "midjourney6": 135
+      },
+      "positive_class": "generated",
+      "score_direction": "higher predicts generated",
+      "comparison": "each generator against all scored real images in this split",
+      "bootstrap_unit": "caption group; all scored image instances in a sampled group are retained",
+      "bootstrap_iterations": 1000,
+      "bootstrap_seed": 180,
+      "per_generator": {
+        "sd21": {
+          "auroc": 0.420788770053476,
+          "real_images": 68,
+          "generated_images": 88,
+          "unscored_real_images": 153,
+          "unscored_generated_images": 133,
+          "ci95": [
+            0.34180846152824274,
+            0.5058299091396712
+          ],
+          "valid_bootstrap_resamples": 1000
+        },
+        "sdxl": {
+          "auroc": 0.37160025300442756,
+          "real_images": 68,
+          "generated_images": 93,
+          "unscored_real_images": 153,
+          "unscored_generated_images": 128,
+          "ci95": [
+            0.28827241084674915,
+            0.4587332747697847
+          ],
+          "valid_bootstrap_resamples": 1000
+        },
+        "sd3": {
+          "auroc": 0.44380804953560365,
+          "real_images": 68,
+          "generated_images": 95,
+          "unscored_real_images": 153,
+          "unscored_generated_images": 126,
+          "ci95": [
+            0.35846314589665657,
+            0.5308335307646848
+          ],
+          "valid_bootstrap_resamples": 1000
+        },
+        "dalle3": {
+          "auroc": 0.36693548387096786,
+          "real_images": 68,
+          "generated_images": 62,
+          "unscored_real_images": 153,
+          "unscored_generated_images": 159,
+          "ci95": [
+            0.2734752812415288,
+            0.4640855532786885
+          ],
+          "valid_bootstrap_resamples": 1000
+        },
+        "midjourney6": {
+          "auroc": 0.46665526675786584,
+          "real_images": 68,
+          "generated_images": 86,
+          "unscored_real_images": 153,
+          "unscored_generated_images": 135,
+          "ci95": [
+            0.37061512167055877,
+            0.5584709353349705
+          ],
+          "valid_bootstrap_resamples": 1000
+        }
+      },
+      "pooled": {
+        "auroc": 0.41395756464446815,
+        "definition": "arithmetic mean of the five per-generator AUROCs",
+        "ci95": [
+          0.3391182274247617,
+          0.48973101181285905
+        ],
+        "valid_bootstrap_resamples": 1000
+      }
+    },
+    "flux": {
+      "all_test_real": {
+        "auroc": 0.3871323529411764,
+        "ci95": [
+          0.2947283787600684,
+          0.47320738631812376
+        ],
+        "sources": {
+          "real": {
+            "total": 221,
+            "scored": 68
+          },
+          "flux": {
+            "total": 220,
+            "scored": 80
+          }
+        },
+        "caption_groups": 218,
+        "bootstrap_iterations": 1000,
+        "bootstrap_seed": 180,
+        "bootstrap_unit": "caption group",
+        "valid_bootstrap_resamples": 1000,
+        "score_direction": "higher predicts generated; unchanged from original method",
+        "positive_class": "flux",
+        "pooled_definition": "not pooled; one held-out generator"
+      },
+      "available_pairs": {
+        "auroc": 0.3871323529411764,
+        "ci95": [
+          0.2986783288755978,
+          0.4851388918545249
+        ],
+        "sources": {
+          "real": {
+            "total": 220,
+            "scored": 68
+          },
+          "flux": {
+            "total": 220,
+            "scored": 80
+          }
+        },
+        "caption_groups": 217,
+        "bootstrap_iterations": 1000,
+        "bootstrap_seed": 180,
+        "bootstrap_unit": "caption group",
+        "valid_bootstrap_resamples": 1000,
+        "score_direction": "higher predicts generated; unchanged from original method",
+        "positive_class": "flux",
+        "pooled_definition": "not pooled; one held-out generator"
+      }
+    },
+    "score_direction": "Higher predicts generated; no score changes during cleanup",
+    "scores_table": "scores.csv; cohort=original or flux; missing scores stay blank",
+    "historical_metadata": "documents retains original file names and run-time hashes; historical report/code hashes are not claims about current files",
+    "coverage": {
+      "train": {
+        "images": 6072,
+        "scored": 2279
+      },
+      "val": {
+        "images": 1254,
+        "scored": 429
+      },
+      "test": {
+        "images": 1326,
+        "scored": 492
+      },
+      "flux": {
+        "images": 220,
+        "scored": 80
+      }
+    }
+  },
+  "documents": {
+    "candidate_preflight.json": {
+      "split": "val",
+      "total_images": 1254,
+      "candidate_only": true,
+      "variants": {
+        "baseline_L32_E8": {
+          "settings": {
+            "min_length": 32.0,
+            "max_lines": 80,
+            "endpoint_tolerance": 8.0,
+            "line_tolerance": 3.0,
+            "min_sector_degrees": 35.0,
+            "max_sector_degrees": 170.0,
+            "nms_radius": 16.0,
+            "max_vertices": 12,
+            "inner_radius": 8.0,
+            "max_depth_jump": 0.1,
+            "max_condition": 100000.0
+          },
+          "images_with_candidate": 110,
+          "candidate_vertices": 122,
+          "images_by_source": {
+            "sdxl": 20,
+            "dalle3": 19,
+            "real": 8,
+            "midjourney6": 14,
+            "sd3": 27,
+            "sd21": 22
+          }
+        },
+        "short_L16_E8": {
+          "settings": {
+            "min_length": 16,
+            "max_lines": 80,
+            "endpoint_tolerance": 8.0,
+            "line_tolerance": 3.0,
+            "min_sector_degrees": 35.0,
+            "max_sector_degrees": 170.0,
+            "nms_radius": 16.0,
+            "max_vertices": 12,
+            "inner_radius": 8.0,
+            "max_depth_jump": 0.1,
+            "max_condition": 100000.0
+          },
+          "images_with_candidate": 518,
+          "candidate_vertices": 766,
+          "images_by_source": {
+            "dalle3": 63,
+            "real": 80,
+            "sd21": 90,
+            "sdxl": 98,
+            "sd3": 124,
+            "midjourney6": 63
+          }
+        },
+        "gap_L32_E16": {
+          "settings": {
+            "min_length": 32.0,
+            "max_lines": 80,
+            "endpoint_tolerance": 16,
+            "line_tolerance": 3.0,
+            "min_sector_degrees": 35.0,
+            "max_sector_degrees": 170.0,
+            "nms_radius": 16.0,
+            "max_vertices": 12,
+            "inner_radius": 8.0,
+            "max_depth_jump": 0.1,
+            "max_condition": 100000.0
+          },
+          "images_with_candidate": 209,
+          "candidate_vertices": 255,
+          "images_by_source": {
+            "sdxl": 34,
+            "dalle3": 36,
+            "real": 22,
+            "midjourney6": 29,
+            "sd3": 49,
+            "sd21": 39
+          }
+        },
+        "both_L16_E16": {
+          "settings": {
+            "min_length": 16,
+            "max_lines": 80,
+            "endpoint_tolerance": 16,
+            "line_tolerance": 3.0,
+            "min_sector_degrees": 35.0,
+            "max_sector_degrees": 170.0,
+            "nms_radius": 16.0,
+            "max_vertices": 12,
+            "inner_radius": 8.0,
+            "max_depth_jump": 0.1,
+            "max_condition": 100000.0
+          },
+          "images_with_candidate": 873,
+          "candidate_vertices": 1878,
+          "images_by_source": {
+            "dalle3": 122,
+            "midjourney6": 129,
+            "real": 144,
+            "sd21": 147,
+            "sdxl": 161,
+            "sd3": 170
+          }
+        }
+      },
+      "note": "Initial RGB-only diagnostic before adding the one-sided-ray check; not final configuration-selection results. Baseline candidates were checked equal to the previous saved validation candidates."
+    },
+    "completion.json": {
+      "completed_at_utc": "2026-12-08T11:26:55.357468+00:00",
+      "selected_variant": "L16_E16",
+      "total_images": 8652,
+      "output": "results/vertex_reproj",
+      "protocol_sha256": "75fb8767284b3515c3f2968ba5e18f87e0eea3e4a47f72092534848745c96ffe",
+      "source_scores_unchanged": true,
+      "all_checks_passed": true,
+      "status": "exploratory; previous test results were already observed"
+    },
+    "coverage_change.json": {
+      "train": {
+        "previous_scored": 352,
+        "current_scored": 2279,
+        "previous_sources": {
+          "real": {
+            "total": 1012,
+            "scored": 44
+          },
+          "sd21": {
+            "total": 1012,
+            "scored": 71
+          },
+          "sdxl": {
+            "total": 1012,
+            "scored": 72
+          },
+          "sd3": {
+            "total": 1012,
+            "scored": 65
+          },
+          "dalle3": {
+            "total": 1012,
+            "scored": 44
+          },
+          "midjourney6": {
+            "total": 1012,
+            "scored": 56
+          }
+        },
+        "current_sources": {
+          "real": {
+            "total": 1012,
+            "scored": 352
+          },
+          "sd21": {
+            "total": 1012,
+            "scored": 371
+          },
+          "sdxl": {
+            "total": 1012,
+            "scored": 448
+          },
+          "sd3": {
+            "total": 1012,
+            "scored": 436
+          },
+          "dalle3": {
+            "total": 1012,
+            "scored": 318
+          },
+          "midjourney6": {
+            "total": 1012,
+            "scored": 354
+          }
+        }
+      },
+      "val": {
+        "previous_scored": 78,
+        "current_scored": 429,
+        "previous_sources": {
+          "real": {
+            "total": 209,
+            "scored": 7
+          },
+          "sd21": {
+            "total": 209,
+            "scored": 15
+          },
+          "sdxl": {
+            "total": 209,
+            "scored": 15
+          },
+          "sd3": {
+            "total": 209,
+            "scored": 16
+          },
+          "dalle3": {
+            "total": 209,
+            "scored": 15
+          },
+          "midjourney6": {
+            "total": 209,
+            "scored": 10
+          }
+        },
+        "current_sources": {
+          "real": {
+            "total": 209,
+            "scored": 59
+          },
+          "sd21": {
+            "total": 209,
+            "scored": 76
+          },
+          "sdxl": {
+            "total": 209,
+            "scored": 80
+          },
+          "sd3": {
+            "total": 209,
+            "scored": 87
+          },
+          "dalle3": {
+            "total": 209,
+            "scored": 61
+          },
+          "midjourney6": {
+            "total": 209,
+            "scored": 66
+          }
+        }
+      },
+      "test": {
+        "previous_scored": 70,
+        "current_scored": 492,
+        "previous_sources": {
+          "real": {
+            "total": 221,
+            "scored": 5
+          },
+          "sd21": {
+            "total": 221,
+            "scored": 15
+          },
+          "sdxl": {
+            "total": 221,
+            "scored": 12
+          },
+          "sd3": {
+            "total": 221,
+            "scored": 11
+          },
+          "dalle3": {
+            "total": 221,
+            "scored": 12
+          },
+          "midjourney6": {
+            "total": 221,
+            "scored": 15
+          }
+        },
+        "current_sources": {
+          "real": {
+            "total": 221,
+            "scored": 68
+          },
+          "sd21": {
+            "total": 221,
+            "scored": 88
+          },
+          "sdxl": {
+            "total": 221,
+            "scored": 93
+          },
+          "sd3": {
+            "total": 221,
+            "scored": 95
+          },
+          "dalle3": {
+            "total": 221,
+            "scored": 62
+          },
+          "midjourney6": {
+            "total": 221,
+            "scored": 86
+          }
+        }
+      }
+    },
+    "flux/coverage.json": {
+      "images": 220,
+      "scored": 80,
+      "image_statuses": {
+        "no_RGB_Y_junction": 62,
+        "ok": 80,
+        "quality_rejected": 78
+      },
+      "candidate_rejections": {
+        "depth_discontinuity_possible_occlusion": 101,
+        "nearly_parallel_planes": 50,
+        "insufficient_surface_points": 17,
+        "poor_plane_consensus": 28,
+        "vertex_behind_camera": 7
+      }
+    },
+    "flux/metrics.json": {
+      "all_test_real": {
+        "auroc": 0.3871323529411764,
+        "ci95": [
+          0.2947283787600684,
+          0.47320738631812376
+        ],
+        "sources": {
+          "real": {
+            "total": 221,
+            "scored": 68
+          },
+          "flux": {
+            "total": 220,
+            "scored": 80
+          }
+        },
+        "caption_groups": 218,
+        "bootstrap_iterations": 1000,
+        "bootstrap_seed": 180,
+        "bootstrap_unit": "caption group",
+        "valid_bootstrap_resamples": 1000,
+        "score_direction": "higher predicts generated; unchanged from original method",
+        "positive_class": "flux",
+        "pooled_definition": "not pooled; one held-out generator"
+      },
+      "available_pairs": {
+        "auroc": 0.3871323529411764,
+        "ci95": [
+          0.2986783288755978,
+          0.4851388918545249
+        ],
+        "sources": {
+          "real": {
+            "total": 220,
+            "scored": 68
+          },
+          "flux": {
+            "total": 220,
+            "scored": 80
+          }
+        },
+        "caption_groups": 217,
+        "bootstrap_iterations": 1000,
+        "bootstrap_seed": 180,
+        "bootstrap_unit": "caption group",
+        "valid_bootstrap_resamples": 1000,
+        "score_direction": "higher predicts generated; unchanged from original method",
+        "positive_class": "flux",
+        "pooled_definition": "not pooled; one held-out generator"
+      }
+    },
+    "flux/protocol.json": {
+      "registered_at_utc": "2026-12-08T18:10:31.255886+00:00",
+      "method": "vertex",
+      "generated_images": 220,
+      "caption_groups": 217,
+      "missing_generation": [
+        "c1409_0"
+      ],
+      "primary_comparison": "all 221 original test real images",
+      "secondary_comparison": "220 real records whose caption instance has a supplied FLUX image",
+      "original_five_generator_pooled_unchanged": true,
+      "tuned_on_flux": false,
+      "candidates": {
+        "min_length": 16,
+        "max_lines": 80,
+        "endpoint_tolerance": 16,
+        "line_tolerance": 3.0,
+        "max_endpoint_overlap": 3.0,
+        "min_sector_degrees": 35.0,
+        "max_sector_degrees": 170.0,
+        "nms_radius": 16.0,
+        "max_vertices": 12,
+        "inner_radius": 8.0,
+        "max_depth_jump": 0.1,
+        "max_condition": 100000.0
+      },
+      "geometry": {
+        "seed": 180,
+        "iterations": 256,
+        "max_points": 2000,
+        "min_points": 80,
+        "distance_fraction": 0.015,
+        "min_inlier_fraction": 0.6,
+        "min_angle_degrees": 8.0,
+        "edge_gap_pixels": 5.0,
+        "edge_samples": 101
+      },
+      "radius": 32,
+      "manifest_sha256": "2ca28487cb1fafe9d8c5124d9e23bdb32359ac0d283eef7f6950cc4430208583",
+      "candidates_sha256": "1509a609326ccfe5d3182443053649b4d166b7c8540a778e885627c12d118a24",
+      "opencv": "5.0.0",
+      "numpy": "2.5.3",
+      "python": "3.12.14",
+      "candidate_input": "RGB only; frozen before FLUX depth/score calculation",
+      "original_real_scores_sha256": "3a0828eed9963cc71d8b1f91db1edf72259d1745e12592eee5fb4f715939c120"
+    },
+    "flux/validation.json": {
+      "all_checks_passed": true,
+      "images": 220,
+      "score_sha256": "5c903b1144aedaeb20ae2c6967c1d689aacde32cc78b08c205a9230a28de0eca",
+      "candidates_sha256": "1509a609326ccfe5d3182443053649b4d166b7c8540a778e885627c12d118a24",
+      "original_real_scores_sha256": "3a0828eed9963cc71d8b1f91db1edf72259d1745e12592eee5fb4f715939c120",
+      "shared_inference_fingerprint": "c9df36346b82f620967ec7c79dd080aa1363d9554d9f8eb5c4b5c23c23ac8123",
+      "code_sha256": {
+        "flux_experiment.py": "30f4ce82fd31d77d26572259c32904d93db55dbbef788be13d021baf3b6dc64e",
+        "candidates.py": "c79a05fbd65d7f2829f834df85e847d785bf7230edb95c034fecc17e83bc488f",
+        "vertex_faces.py": "d9ab23d98c91b86f4446e15e1611cd90f9e2629f305fe8823b280bc6d36534d9",
+        "geometry.py": "f4384287787d17f9cd2c6fd73750fb76b4b4e5763ce59850b47bed7981cff8b9"
+      },
+      "tests_passed": 50,
+      "reports": {
+        "ZH": "02240fb5feccc921056986bafefe80702253d9dc9d1fe29763ba11f222b3e6c4",
+        "EN": "29e42de1db61853efce272c11bac866062036b8fb657b2a5dfd0142ff41a71fb"
+      }
+    },
+    "paired_comparison.json": {
+      "images": 492,
+      "real_images": 68,
+      "source_counts": {
+        "real": 68,
+        "sd21": 88,
+        "sdxl": 93,
+        "sd3": 95,
+        "dalle3": 62,
+        "midjourney6": 86
+      },
+      "bootstrap_iterations": 1000,
+      "seed": 180,
+      "unit": "caption group",
+      "comparison": "both methods restricted to identical scored image IDs",
+      "per_generator": {
+        "sd21": {
+          "edge": {
+            "auroc": 0.48145053475935823,
+            "ci95": [
+              0.3807324093444039,
+              0.5767358160945039
+            ],
+            "valid_bootstrap_resamples": 1000
+          },
+          "vertex": {
+            "auroc": 0.420788770053476,
+            "ci95": [
+              0.34180846152824274,
+              0.5058299091396712
+            ],
+            "valid_bootstrap_resamples": 1000
+          },
+          "delta": {
+            "difference": -0.06066176470588225,
+            "ci95": [
+              -0.17927931754673426,
+              0.057147907805802485
+            ],
+            "valid_bootstrap_resamples": 1000
+          }
+        },
+        "sdxl": {
+          "edge": {
+            "auroc": 0.45256166982922197,
+            "ci95": [
+              0.36321276703452465,
+              0.5372314595768903
+            ],
+            "valid_bootstrap_resamples": 1000
+          },
+          "vertex": {
+            "auroc": 0.37160025300442756,
+            "ci95": [
+              0.28827241084674915,
+              0.4587332747697847
+            ],
+            "valid_bootstrap_resamples": 1000
+          },
+          "delta": {
+            "difference": -0.08096141682479441,
+            "ci95": [
+              -0.193550488432556,
+              0.04453258706228479
+            ],
+            "valid_bootstrap_resamples": 1000
+          }
+        },
+        "sd3": {
+          "edge": {
+            "auroc": 0.43482972136222914,
+            "ci95": [
+              0.3425964664304433,
+              0.5343670774647887
+            ],
+            "valid_bootstrap_resamples": 1000
+          },
+          "vertex": {
+            "auroc": 0.44380804953560365,
+            "ci95": [
+              0.35846314589665657,
+              0.5308335307646848
+            ],
+            "valid_bootstrap_resamples": 1000
+          },
+          "delta": {
+            "difference": 0.008978328173374517,
+            "ci95": [
+              -0.12226562300519499,
+              0.12728729279651943
+            ],
+            "valid_bootstrap_resamples": 1000
+          }
+        },
+        "dalle3": {
+          "edge": {
+            "auroc": 0.5531309297912714,
+            "ci95": [
+              0.455251914137271,
+              0.648174109666478
+            ],
+            "valid_bootstrap_resamples": 1000
+          },
+          "vertex": {
+            "auroc": 0.36693548387096786,
+            "ci95": [
+              0.2734752812415288,
+              0.46408555327868856
+            ],
+            "valid_bootstrap_resamples": 1000
+          },
+          "delta": {
+            "difference": -0.18619544592030357,
+            "ci95": [
+              -0.30736354509309755,
+              -0.06463866965705219
+            ],
+            "valid_bootstrap_resamples": 1000
+          }
+        },
+        "midjourney6": {
+          "edge": {
+            "auroc": 0.5401846785225718,
+            "ci95": [
+              0.4488647635524798,
+              0.626476916464182
+            ],
+            "valid_bootstrap_resamples": 1000
+          },
+          "vertex": {
+            "auroc": 0.46665526675786584,
+            "ci95": [
+              0.37061512167055877,
+              0.5584709353349705
+            ],
+            "valid_bootstrap_resamples": 1000
+          },
+          "delta": {
+            "difference": -0.07352941176470595,
+            "ci95": [
+              -0.19389978379108813,
+              0.050723540024226
+            ],
+            "valid_bootstrap_resamples": 1000
+          }
+        }
+      },
+      "pooled": {
+        "edge": {
+          "auroc": 0.49243150685293047,
+          "ci95": [
+            0.4186648442535194,
+            0.5677244520325911
+          ],
+          "valid_bootstrap_resamples": 1000
+        },
+        "vertex": {
+          "auroc": 0.41395756464446815,
+          "ci95": [
+            0.3391182274247617,
+            0.48973101181285905
+          ],
+          "valid_bootstrap_resamples": 1000
+        },
+        "delta": {
+          "difference": -0.07847394220846232,
+          "ci95": [
+            -0.17569909155675004,
+            0.02396176213341986
+          ],
+          "valid_bootstrap_resamples": 1000
+        }
+      }
+    },
+    "previous_run.json": {
+      "description": "Previous three-surface run, min line length 32 px and endpoint tolerance 8 px; no one-sided-ray check",
+      "protocol": {
+        "junction": {
+          "min_length": 32.0,
+          "max_lines": 80,
+          "endpoint_tolerance": 8.0,
+          "line_tolerance": 3.0,
+          "min_sector_degrees": 35.0,
+          "max_sector_degrees": 170.0,
+          "nms_radius": 16.0,
+          "max_vertices": 12,
+          "inner_radius": 8.0,
+          "max_depth_jump": 0.1,
+          "max_condition": 100000.0
+        },
+        "geometry": {
+          "seed": 180,
+          "iterations": 256,
+          "max_points": 2000,
+          "min_points": 80,
+          "distance_fraction": 0.015,
+          "min_inlier_fraction": 0.6,
+          "min_angle_degrees": 8.0,
+          "edge_gap_pixels": 5.0,
+          "edge_samples": 101
+        },
+        "opencv": "5.0.0",
+        "numpy": "2.5.3",
+        "python": "3.12.14",
+        "candidate_input": "RGB only; no labels, depth or fitted planes",
+        "radii_to_compare_on_val": [
+          32,
+          48
+        ],
+        "selection_rule": "highest val pooled AUROC among radii with >=20 scored images per source; if none, highest minimum per-source coverage then val pooled AUROC",
+        "direction": "higher error predicts generated; never reversed"
+      },
+      "validation": {
+        "train": {
+          "images": 6072,
+          "scored": 352,
+          "scores_sha256": "3c7cce0caf44e0fb816e06812c08e0c07d9b0b68594b43671cc0ec5c8df24d08",
+          "manifest_sha256": "0789c04884ec9d08b96e8c303ad65b5a4b8f2e920a0b01d3bc69019fc4245735"
+        },
+        "val": {
+          "images": 1254,
+          "scored": 78,
+          "scores_sha256": "18321c50f97615c5c659b982aab0f67b3677f3a2881a35b49c9e900133586b64",
+          "manifest_sha256": "b90031316dc05c703c399521e14efd0880bd980fbf1efcc3c6552d0e70685c25"
+        },
+        "test": {
+          "images": 1326,
+          "scored": 70,
+          "scores_sha256": "df8ad109ceb8e53dea43b03b3fc14d8fa021f41e0c835bf3b0bc6fb6d90c68cd",
+          "manifest_sha256": "030225ade77cf86b4694ed65cf20d0fddcb1835c3fff55430965c5f3747eaacf"
+        },
+        "all_checks_passed": true,
+        "code_sha256": {
+          "vertex_faces.py": "e64ec7d16f631991a81aab9b93c7b9170e20caca06cafa51c43e79932ee14a6f",
+          "report_vertex_faces.py": "fa9fd640455da0cc4a0c1ccf0737b18ca3ed5e5a0dd369cb2290eb52136eca74",
+          "geometry.py": "f4384287787d17f9cd2c6fd73750fb76b4b4e5763ce59850b47bed7981cff8b9",
+          "protocol_evaluate.py": "339025b1b176f7d228fd60b7678a4323374bdb8ba8e3301b4993accf7f39b232"
+        }
+      },
+      "test_metrics": {
+        "split": "test",
+        "total_images": 1326,
+        "scored_images": 70,
+        "unscored_images": 1256,
+        "score_coverage": 0.05279034690799397,
+        "caption_groups_in_split": 218,
+        "caption_groups_with_scores": 53,
+        "unscored_by_source": {
+          "real": 216,
+          "sd21": 206,
+          "sdxl": 209,
+          "sd3": 210,
+          "dalle3": 209,
+          "midjourney6": 206
+        },
+        "positive_class": "generated",
+        "score_direction": "higher predicts generated",
+        "comparison": "each generator against all scored real images in this split",
+        "bootstrap_unit": "caption group; all scored image instances in a sampled group are retained",
+        "bootstrap_iterations": 1000,
+        "bootstrap_seed": 180,
+        "per_generator": {
+          "sd21": {
+            "auroc": 0.4666666666666667,
+            "real_images": 5,
+            "generated_images": 15,
+            "unscored_real_images": 216,
+            "unscored_generated_images": 206,
+            "ci95": [
+              0.18385167464114832,
+              0.75
+            ],
+            "valid_bootstrap_resamples": 995
+          },
+          "sdxl": {
+            "auroc": 0.3666666666666667,
+            "real_images": 5,
+            "generated_images": 12,
+            "unscored_real_images": 216,
+            "unscored_generated_images": 209,
+            "ci95": [
+              0.09754385964912281,
+              0.6666666666666666
+            ],
+            "valid_bootstrap_resamples": 995
+          },
+          "sd3": {
+            "auroc": 0.6545454545454545,
+            "real_images": 5,
+            "generated_images": 11,
+            "unscored_real_images": 216,
+            "unscored_generated_images": 210,
+            "ci95": [
+              0.2777777777777778,
+              1.0
+            ],
+            "valid_bootstrap_resamples": 995
+          },
+          "dalle3": {
+            "auroc": 0.6,
+            "real_images": 5,
+            "generated_images": 12,
+            "unscored_real_images": 216,
+            "unscored_generated_images": 209,
+            "ci95": [
+              0.25,
+              0.9339583333333331
+            ],
+            "valid_bootstrap_resamples": 995
+          },
+          "midjourney6": {
+            "auroc": 0.6666666666666666,
+            "real_images": 5,
+            "generated_images": 15,
+            "unscored_real_images": 216,
+            "unscored_generated_images": 206,
+            "ci95": [
+              0.3333333333333333,
+              0.9416666666666665
+            ],
+            "valid_bootstrap_resamples": 995
+          }
+        },
+        "pooled": {
+          "auroc": 0.5509090909090909,
+          "definition": "arithmetic mean of the five per-generator AUROCs",
+          "ci95": [
+            0.2999410866910867,
+            0.7735360048448283
+          ],
+          "valid_bootstrap_resamples": 995
+        }
+      },
+      "coverage": {
+        "train": {
+          "sources": {
+            "real": {
+              "total": 1012,
+              "scored": 44
+            },
+            "sd21": {
+              "total": 1012,
+              "scored": 71
+            },
+            "sdxl": {
+              "total": 1012,
+              "scored": 72
+            },
+            "sd3": {
+              "total": 1012,
+              "scored": 65
+            },
+            "dalle3": {
+              "total": 1012,
+              "scored": 44
+            },
+            "midjourney6": {
+              "total": 1012,
+              "scored": 56
+            }
+          },
+          "image_statuses": {
+            "ok": 352,
+            "no_RGB_Y_junction": 5536,
+            "quality_rejected": 184
+          },
+          "vertex_rejections": {
+            "depth_discontinuity_possible_occlusion": 119,
+            "poor_plane_consensus": 30,
+            "nearly_parallel_planes": 49,
+            "insufficient_surface_points": 11,
+            "vertex_behind_camera": 3
+          }
+        },
+        "val": {
+          "sources": {
+            "real": {
+              "total": 209,
+              "scored": 7
+            },
+            "sd21": {
+              "total": 209,
+              "scored": 15
+            },
+            "sdxl": {
+              "total": 209,
+              "scored": 15
+            },
+            "sd3": {
+              "total": 209,
+              "scored": 16
+            },
+            "dalle3": {
+              "total": 209,
+              "scored": 15
+            },
+            "midjourney6": {
+              "total": 209,
+              "scored": 10
+            }
+          },
+          "image_statuses": {
+            "no_RGB_Y_junction": 1144,
+            "ok": 78,
+            "quality_rejected": 32
+          },
+          "vertex_rejections": {
+            "depth_discontinuity_possible_occlusion": 24,
+            "nearly_parallel_planes": 9,
+            "poor_plane_consensus": 4,
+            "insufficient_surface_points": 1
+          }
+        },
+        "test": {
+          "sources": {
+            "real": {
+              "total": 221,
+              "scored": 5
+            },
+            "sd21": {
+              "total": 221,
+              "scored": 15
+            },
+            "sdxl": {
+              "total": 221,
+              "scored": 12
+            },
+            "sd3": {
+              "total": 221,
+              "scored": 11
+            },
+            "dalle3": {
+              "total": 221,
+              "scored": 12
+            },
+            "midjourney6": {
+              "total": 221,
+              "scored": 15
+            }
+          },
+          "image_statuses": {
+            "no_RGB_Y_junction": 1205,
+            "ok": 70,
+            "quality_rejected": 51
+          },
+          "vertex_rejections": {
+            "nearly_parallel_planes": 11,
+            "poor_plane_consensus": 10,
+            "depth_discontinuity_possible_occlusion": 35,
+            "vertex_behind_camera": 1
+          }
+        }
+      },
+      "val_radius48_coverage": {
+        "sources": {
+          "real": {
+            "total": 209,
+            "scored": 6
+          },
+          "sd21": {
+            "total": 209,
+            "scored": 11
+          },
+          "sdxl": {
+            "total": 209,
+            "scored": 12
+          },
+          "sd3": {
+            "total": 209,
+            "scored": 11
+          },
+          "dalle3": {
+            "total": 209,
+            "scored": 9
+          },
+          "midjourney6": {
+            "total": 209,
+            "scored": 7
+          }
+        },
+        "image_statuses": {
+          "no_RGB_Y_junction": 1144,
+          "quality_rejected": 54,
+          "ok": 56
+        },
+        "vertex_rejections": {
+          "poor_plane_consensus": 33,
+          "nearly_parallel_planes": 9,
+          "depth_discontinuity_possible_occlusion": 20
+        }
+      }
+    },
+    "protocol.json": {
+      "version": 2,
+      "junction_variants": {
+        "L32_E8": {
+          "min_length": 32,
+          "max_lines": 80,
+          "endpoint_tolerance": 8,
+          "line_tolerance": 3.0,
+          "max_endpoint_overlap": 3.0,
+          "min_sector_degrees": 35.0,
+          "max_sector_degrees": 170.0,
+          "nms_radius": 16.0,
+          "max_vertices": 12,
+          "inner_radius": 8.0,
+          "max_depth_jump": 0.1,
+          "max_condition": 100000.0
+        },
+        "L16_E8": {
+          "min_length": 16,
+          "max_lines": 80,
+          "endpoint_tolerance": 8,
+          "line_tolerance": 3.0,
+          "max_endpoint_overlap": 3.0,
+          "min_sector_degrees": 35.0,
+          "max_sector_degrees": 170.0,
+          "nms_radius": 16.0,
+          "max_vertices": 12,
+          "inner_radius": 8.0,
+          "max_depth_jump": 0.1,
+          "max_condition": 100000.0
+        },
+        "L32_E16": {
+          "min_length": 32,
+          "max_lines": 80,
+          "endpoint_tolerance": 16,
+          "line_tolerance": 3.0,
+          "max_endpoint_overlap": 3.0,
+          "min_sector_degrees": 35.0,
+          "max_sector_degrees": 170.0,
+          "nms_radius": 16.0,
+          "max_vertices": 12,
+          "inner_radius": 8.0,
+          "max_depth_jump": 0.1,
+          "max_condition": 100000.0
+        },
+        "L16_E16": {
+          "min_length": 16,
+          "max_lines": 80,
+          "endpoint_tolerance": 16,
+          "line_tolerance": 3.0,
+          "max_endpoint_overlap": 3.0,
+          "min_sector_degrees": 35.0,
+          "max_sector_degrees": 170.0,
+          "nms_radius": 16.0,
+          "max_vertices": 12,
+          "inner_radius": 8.0,
+          "max_depth_jump": 0.1,
+          "max_condition": 100000.0
+        }
+      },
+      "geometry": {
+        "seed": 180,
+        "iterations": 256,
+        "max_points": 2000,
+        "min_points": 80,
+        "distance_fraction": 0.015,
+        "min_inlier_fraction": 0.6,
+        "min_angle_degrees": 8.0,
+        "edge_gap_pixels": 5.0,
+        "edge_samples": 101
+      },
+      "radius": 32,
+      "opencv": "5.0.0",
+      "numpy": "2.5.3",
+      "python": "3.12.14",
+      "candidate_input": "RGB only; no labels, depth or fitted planes",
+      "selection_rule": "maximize minimum per-source scored count on val, then total scored count; ties prefer smaller endpoint tolerance, then longer minimum line length; AUROC is reported but is not used for selection",
+      "direction": "higher error predicts generated; never reversed",
+      "status": "exploratory; previous test results already observed",
+      "registered_at_utc": "2026-12-08T11:01:54.721316+00:00"
+    },
+    "review_ids.json": {
+      "ids": [
+        "318cfc1bc2ce0b16",
+        "fa779fe4d624f5ac",
+        "7f3ae6ebfcb60f23",
+        "3852b99f97c757e0",
+        "88e9e6b66d0303b0",
+        "84e410ca3adf9fa9",
+        "ebdb3ee9f684c78c",
+        "876a77afd3b30232",
+        "297208648ea0ca7c",
+        "6a480948cd40eecb",
+        "9fd43af88b8a89f7",
+        "60efe36754672b87"
+      ],
+      "sampling": "seed 180, uniform over scored test images; first accepted vertex",
+      "not_used_for_selection": true
+    },
+    "selection.json": {
+      "selected_variant": "L16_E16",
+      "selected_junction": {
+        "min_length": 16,
+        "max_lines": 80,
+        "endpoint_tolerance": 16,
+        "line_tolerance": 3.0,
+        "max_endpoint_overlap": 3.0,
+        "min_sector_degrees": 35.0,
+        "max_sector_degrees": 170.0,
+        "nms_radius": 16.0,
+        "max_vertices": 12,
+        "inner_radius": 8.0,
+        "max_depth_jump": 0.1,
+        "max_condition": 100000.0
+      },
+      "selected_radius": 32,
+      "comparisons": {
+        "L32_E8": {
+          "metrics": {
+            "split": "val",
+            "total_images": 1254,
+            "scored_images": 67,
+            "unscored_images": 1187,
+            "score_coverage": 0.05342902711323764,
+            "caption_groups_in_split": 207,
+            "caption_groups_with_scores": 53,
+            "unscored_by_source": {
+              "real": 202,
+              "sd21": 196,
+              "sdxl": 197,
+              "sd3": 193,
+              "dalle3": 197,
+              "midjourney6": 202
+            },
+            "positive_class": "generated",
+            "score_direction": "higher predicts generated",
+            "comparison": "each generator against all scored real images in this split",
+            "bootstrap_unit": "caption group; all scored image instances in a sampled group are retained",
+            "bootstrap_iterations": 1000,
+            "bootstrap_seed": 180,
+            "per_generator": {
+              "sd21": {
+                "auroc": 0.4835164835164835,
+                "real_images": 7,
+                "generated_images": 13,
+                "unscored_real_images": 202,
+                "unscored_generated_images": 196,
+                "ci95": [
+                  0.15372960372960373,
+                  0.7890277777777777
+                ],
+                "valid_bootstrap_resamples": 999
+              },
+              "sdxl": {
+                "auroc": 0.5,
+                "real_images": 7,
+                "generated_images": 12,
+                "unscored_real_images": 202,
+                "unscored_generated_images": 197,
+                "ci95": [
+                  0.19634740259740258,
+                  0.8154317111459969
+                ],
+                "valid_bootstrap_resamples": 999
+              },
+              "sd3": {
+                "auroc": 0.5892857142857142,
+                "real_images": 7,
+                "generated_images": 16,
+                "unscored_real_images": 202,
+                "unscored_generated_images": 193,
+                "ci95": [
+                  0.25,
+                  0.8571428571428571
+                ],
+                "valid_bootstrap_resamples": 999
+              },
+              "dalle3": {
+                "auroc": 0.6904761904761904,
+                "real_images": 7,
+                "generated_images": 12,
+                "unscored_real_images": 202,
+                "unscored_generated_images": 197,
+                "ci95": [
+                  0.3563311688311689,
+                  0.9830357142857136
+                ],
+                "valid_bootstrap_resamples": 999
+              },
+              "midjourney6": {
+                "auroc": 0.5918367346938774,
+                "real_images": 7,
+                "generated_images": 7,
+                "unscored_real_images": 202,
+                "unscored_generated_images": 202,
+                "ci95": [
+                  0.2222222222222222,
+                  0.9285714285714285
+                ],
+                "valid_bootstrap_resamples": 997
+              }
+            },
+            "pooled": {
+              "auroc": 0.5710230245944532,
+              "definition": "arithmetic mean of the five per-generator AUROCs",
+              "ci95": [
+                0.2572929864253394,
+                0.8415769459298872
+              ],
+              "valid_bootstrap_resamples": 997
+            }
+          },
+          "min_scored_per_source": 7,
+          "junction": {
+            "min_length": 32,
+            "max_lines": 80,
+            "endpoint_tolerance": 8,
+            "line_tolerance": 3.0,
+            "max_endpoint_overlap": 3.0,
+            "min_sector_degrees": 35.0,
+            "max_sector_degrees": 170.0,
+            "nms_radius": 16.0,
+            "max_vertices": 12,
+            "inner_radius": 8.0,
+            "max_depth_jump": 0.1,
+            "max_condition": 100000.0
+          },
+          "images_with_candidates": 91,
+          "protocol_sha256": "53551e1cc538cff4315542b05b0daf579186b6941ebcde262654ef3904ddf43d",
+          "scores_sha256": "ffdc4caa7958cf671bd88269651f1701658309e9c426c10be66280cec7ab3afb"
+        },
+        "L16_E8": {
+          "metrics": {
+            "split": "val",
+            "total_images": 1254,
+            "scored_images": 216,
+            "unscored_images": 1038,
+            "score_coverage": 0.1722488038277512,
+            "caption_groups_in_split": 207,
+            "caption_groups_with_scores": 140,
+            "unscored_by_source": {
+              "real": 182,
+              "sd21": 162,
+              "sdxl": 168,
+              "sd3": 155,
+              "dalle3": 186,
+              "midjourney6": 185
+            },
+            "positive_class": "generated",
+            "score_direction": "higher predicts generated",
+            "comparison": "each generator against all scored real images in this split",
+            "bootstrap_unit": "caption group; all scored image instances in a sampled group are retained",
+            "bootstrap_iterations": 1000,
+            "bootstrap_seed": 180,
+            "per_generator": {
+              "sd21": {
+                "auroc": 0.4688731284475964,
+                "real_images": 27,
+                "generated_images": 47,
+                "unscored_real_images": 182,
+                "unscored_generated_images": 162,
+                "ci95": [
+                  0.33808047217525994,
+                  0.6145931603773584
+                ],
+                "valid_bootstrap_resamples": 1000
+              },
+              "sdxl": {
+                "auroc": 0.5374887082204156,
+                "real_images": 27,
+                "generated_images": 41,
+                "unscored_real_images": 182,
+                "unscored_generated_images": 168,
+                "ci95": [
+                  0.3974882196645972,
+                  0.6880295566502462
+                ],
+                "valid_bootstrap_resamples": 1000
+              },
+              "sd3": {
+                "auroc": 0.6207133058984909,
+                "real_images": 27,
+                "generated_images": 54,
+                "unscored_real_images": 182,
+                "unscored_generated_images": 155,
+                "ci95": [
+                  0.47997619047619045,
+                  0.7619110540622169
+                ],
+                "valid_bootstrap_resamples": 1000
+              },
+              "dalle3": {
+                "auroc": 0.5603864734299515,
+                "real_images": 27,
+                "generated_images": 23,
+                "unscored_real_images": 182,
+                "unscored_generated_images": 186,
+                "ci95": [
+                  0.3878484848484849,
+                  0.7242163009404389
+                ],
+                "valid_bootstrap_resamples": 1000
+              },
+              "midjourney6": {
+                "auroc": 0.5416666666666666,
+                "real_images": 27,
+                "generated_images": 24,
+                "unscored_real_images": 182,
+                "unscored_generated_images": 185,
+                "ci95": [
+                  0.3655243428069516,
+                  0.7148421717171718
+                ],
+                "valid_bootstrap_resamples": 1000
+              }
+            },
+            "pooled": {
+              "auroc": 0.5458256565326243,
+              "definition": "arithmetic mean of the five per-generator AUROCs",
+              "ci95": [
+                0.41365420997179914,
+                0.6840090471589795
+              ],
+              "valid_bootstrap_resamples": 1000
+            }
+          },
+          "min_scored_per_source": 23,
+          "junction": {
+            "min_length": 16,
+            "max_lines": 80,
+            "endpoint_tolerance": 8,
+            "line_tolerance": 3.0,
+            "max_endpoint_overlap": 3.0,
+            "min_sector_degrees": 35.0,
+            "max_sector_degrees": 170.0,
+            "nms_radius": 16.0,
+            "max_vertices": 12,
+            "inner_radius": 8.0,
+            "max_depth_jump": 0.1,
+            "max_condition": 100000.0
+          },
+          "images_with_candidates": 417,
+          "protocol_sha256": "b1a7973ad9cdd24191e6164a41ea3695a9f28b96f26ee7875036b656a1e0cf98",
+          "scores_sha256": "6dbf9643453a3f8f7029f855631df37c44294731a5ceaebf708bbd442f1a81fd"
+        },
+        "L32_E16": {
+          "metrics": {
+            "split": "val",
+            "total_images": 1254,
+            "scored_images": 107,
+            "unscored_images": 1147,
+            "score_coverage": 0.08532695374800638,
+            "caption_groups_in_split": 207,
+            "caption_groups_with_scores": 78,
+            "unscored_by_source": {
+              "real": 197,
+              "sd21": 188,
+              "sdxl": 189,
+              "sd3": 185,
+              "dalle3": 190,
+              "midjourney6": 198
+            },
+            "positive_class": "generated",
+            "score_direction": "higher predicts generated",
+            "comparison": "each generator against all scored real images in this split",
+            "bootstrap_unit": "caption group; all scored image instances in a sampled group are retained",
+            "bootstrap_iterations": 1000,
+            "bootstrap_seed": 180,
+            "per_generator": {
+              "sd21": {
+                "auroc": 0.5079365079365079,
+                "real_images": 12,
+                "generated_images": 21,
+                "unscored_real_images": 197,
+                "unscored_generated_images": 188,
+                "ci95": [
+                  0.2818039772727273,
+                  0.7206290849673201
+                ],
+                "valid_bootstrap_resamples": 1000
+              },
+              "sdxl": {
+                "auroc": 0.4708333333333333,
+                "real_images": 12,
+                "generated_images": 20,
+                "unscored_real_images": 197,
+                "unscored_generated_images": 189,
+                "ci95": [
+                  0.24117269984917047,
+                  0.6982272727272727
+                ],
+                "valid_bootstrap_resamples": 1000
+              },
+              "sd3": {
+                "auroc": 0.5902777777777777,
+                "real_images": 12,
+                "generated_images": 24,
+                "unscored_real_images": 197,
+                "unscored_generated_images": 185,
+                "ci95": [
+                  0.3618571428571429,
+                  0.7976390457368718
+                ],
+                "valid_bootstrap_resamples": 1000
+              },
+              "dalle3": {
+                "auroc": 0.6578947368421053,
+                "real_images": 12,
+                "generated_images": 19,
+                "unscored_real_images": 197,
+                "unscored_generated_images": 190,
+                "ci95": [
+                  0.4200805322128851,
+                  0.8655593487394957
+                ],
+                "valid_bootstrap_resamples": 1000
+              },
+              "midjourney6": {
+                "auroc": 0.5303030303030304,
+                "real_images": 12,
+                "generated_images": 11,
+                "unscored_real_images": 197,
+                "unscored_generated_images": 198,
+                "ci95": [
+                  0.25999038461538465,
+                  0.7955176767676767
+                ],
+                "valid_bootstrap_resamples": 1000
+              }
+            },
+            "pooled": {
+              "auroc": 0.5514490772385509,
+              "definition": "arithmetic mean of the five per-generator AUROCs",
+              "ci95": [
+                0.3400507746639326,
+                0.750908038198226
+              ],
+              "valid_bootstrap_resamples": 1000
+            }
+          },
+          "min_scored_per_source": 11,
+          "junction": {
+            "min_length": 32,
+            "max_lines": 80,
+            "endpoint_tolerance": 16,
+            "line_tolerance": 3.0,
+            "max_endpoint_overlap": 3.0,
+            "min_sector_degrees": 35.0,
+            "max_sector_degrees": 170.0,
+            "nms_radius": 16.0,
+            "max_vertices": 12,
+            "inner_radius": 8.0,
+            "max_depth_jump": 0.1,
+            "max_condition": 100000.0
+          },
+          "images_with_candidates": 162,
+          "protocol_sha256": "8467a6f7d9f815f4f1158cd375f4aa440dae16ce474c80ea91872876d91f6835",
+          "scores_sha256": "49ce73b2bf81f821ab127fbab9ba976ecc57d08508acf7c4f160b9fd6afb9a0e"
+        },
+        "L16_E16": {
+          "metrics": {
+            "split": "val",
+            "total_images": 1254,
+            "scored_images": 429,
+            "unscored_images": 825,
+            "score_coverage": 0.34210526315789475,
+            "caption_groups_in_split": 207,
+            "caption_groups_with_scores": 183,
+            "unscored_by_source": {
+              "real": 150,
+              "sd21": 133,
+              "sdxl": 129,
+              "sd3": 122,
+              "dalle3": 148,
+              "midjourney6": 143
+            },
+            "positive_class": "generated",
+            "score_direction": "higher predicts generated",
+            "comparison": "each generator against all scored real images in this split",
+            "bootstrap_unit": "caption group; all scored image instances in a sampled group are retained",
+            "bootstrap_iterations": 1000,
+            "bootstrap_seed": 180,
+            "per_generator": {
+              "sd21": {
+                "auroc": 0.40343443354148084,
+                "real_images": 59,
+                "generated_images": 76,
+                "unscored_real_images": 150,
+                "unscored_generated_images": 133,
+                "ci95": [
+                  0.311865716694004,
+                  0.5071927207558519
+                ],
+                "valid_bootstrap_resamples": 1000
+              },
+              "sdxl": {
+                "auroc": 0.41588983050847456,
+                "real_images": 59,
+                "generated_images": 80,
+                "unscored_real_images": 150,
+                "unscored_generated_images": 129,
+                "ci95": [
+                  0.3244319326135118,
+                  0.5172600600192527
+                ],
+                "valid_bootstrap_resamples": 1000
+              },
+              "sd3": {
+                "auroc": 0.5133450224040522,
+                "real_images": 59,
+                "generated_images": 87,
+                "unscored_real_images": 150,
+                "unscored_generated_images": 122,
+                "ci95": [
+                  0.42126359192147533,
+                  0.611301232025759
+                ],
+                "valid_bootstrap_resamples": 1000
+              },
+              "dalle3": {
+                "auroc": 0.4940261183662128,
+                "real_images": 59,
+                "generated_images": 61,
+                "unscored_real_images": 150,
+                "unscored_generated_images": 148,
+                "ci95": [
+                  0.39211673955296394,
+                  0.6052479516320867
+                ],
+                "valid_bootstrap_resamples": 1000
+              },
+              "midjourney6": {
+                "auroc": 0.49897277863379563,
+                "real_images": 59,
+                "generated_images": 66,
+                "unscored_real_images": 150,
+                "unscored_generated_images": 143,
+                "ci95": [
+                  0.39019784484252107,
+                  0.6158705494872774
+                ],
+                "valid_bootstrap_resamples": 1000
+              }
+            },
+            "pooled": {
+              "auroc": 0.46513363669080315,
+              "definition": "arithmetic mean of the five per-generator AUROCs",
+              "ci95": [
+                0.3822171229468872,
+                0.5540991394150108
+              ],
+              "valid_bootstrap_resamples": 1000
+            }
+          },
+          "min_scored_per_source": 59,
+          "junction": {
+            "min_length": 16,
+            "max_lines": 80,
+            "endpoint_tolerance": 16,
+            "line_tolerance": 3.0,
+            "max_endpoint_overlap": 3.0,
+            "min_sector_degrees": 35.0,
+            "max_sector_degrees": 170.0,
+            "nms_radius": 16.0,
+            "max_vertices": 12,
+            "inner_radius": 8.0,
+            "max_depth_jump": 0.1,
+            "max_condition": 100000.0
+          },
+          "images_with_candidates": 744,
+          "protocol_sha256": "c4117cbdf452084e9a5110c0967773a04f9164065c3b87413ddacfd97721bc6b",
+          "scores_sha256": "44747507ab9e55a01920832822f8215d7f9e5164dc61bf7e6c7d4878d8508dee"
+        }
+      },
+      "selection_rule": "maximize minimum per-source scored count on val, then total scored count; ties prefer smaller endpoint tolerance, then longer minimum line length; AUROC is reported but is not used for selection",
+      "protocol_sha256": "75fb8767284b3515c3f2968ba5e18f87e0eea3e4a47f72092534848745c96ffe",
+      "selected_protocol_sha256": "c4117cbdf452084e9a5110c0967773a04f9164065c3b87413ddacfd97721bc6b",
+      "selected_at_utc": "2026-12-08T11:05:22.061299+00:00",
+      "test_used_for_selection": false,
+      "historical_test_already_exposed": true,
+      "status": "exploratory: earlier sparse prototypes and baseline test were exposed"
+    },
+    "test/candidate_provenance.json": {
+      "frozen_at_utc": "2026-12-08T11:17:21.365693+00:00",
+      "images": 1326,
+      "manifest_sha256": "030225ade77cf86b4694ed65cf20d0fddcb1835c3fff55430965c5f3747eaacf",
+      "candidates_sha256": "11e2ff389c6988a350b44dcae01c24bbd8c251f2b1b3850e632992c770c7bf6f",
+      "protocol_sha256": "75fb8767284b3515c3f2968ba5e18f87e0eea3e4a47f72092534848745c96ffe",
+      "junction": {
+        "min_length": 16,
+        "max_lines": 80,
+        "endpoint_tolerance": 16,
+        "line_tolerance": 3.0,
+        "max_endpoint_overlap": 3.0,
+        "min_sector_degrees": 35.0,
+        "max_sector_degrees": 170.0,
+        "nms_radius": 16.0,
+        "max_vertices": 12,
+        "inner_radius": 8.0,
+        "max_depth_jump": 0.1,
+        "max_condition": 100000.0
+      }
+    },
+    "test/radius_32/coverage.json": {
+      "sources": {
+        "real": {
+          "total": 221,
+          "scored": 68
+        },
+        "sd21": {
+          "total": 221,
+          "scored": 88
+        },
+        "sdxl": {
+          "total": 221,
+          "scored": 93
+        },
+        "sd3": {
+          "total": 221,
+          "scored": 95
+        },
+        "dalle3": {
+          "total": 221,
+          "scored": 62
+        },
+        "midjourney6": {
+          "total": 221,
+          "scored": 86
+        }
+      },
+      "image_statuses": {
+        "quality_rejected": 324,
+        "no_RGB_Y_junction": 510,
+        "ok": 492
+      },
+      "vertex_rejections": {
+        "poor_plane_consensus": 100,
+        "nearly_parallel_planes": 191,
+        "depth_discontinuity_possible_occlusion": 466,
+        "insufficient_surface_points": 45,
+        "vertex_behind_camera": 9
+      }
+    },
+    "test/radius_32/metrics.json": {
+      "split": "test",
+      "total_images": 1326,
+      "scored_images": 492,
+      "unscored_images": 834,
+      "score_coverage": 0.37104072398190047,
+      "caption_groups_in_split": 218,
+      "caption_groups_with_scores": 201,
+      "unscored_by_source": {
+        "real": 153,
+        "sd21": 133,
+        "sdxl": 128,
+        "sd3": 126,
+        "dalle3": 159,
+        "midjourney6": 135
+      },
+      "positive_class": "generated",
+      "score_direction": "higher predicts generated",
+      "comparison": "each generator against all scored real images in this split",
+      "bootstrap_unit": "caption group; all scored image instances in a sampled group are retained",
+      "bootstrap_iterations": 1000,
+      "bootstrap_seed": 180,
+      "per_generator": {
+        "sd21": {
+          "auroc": 0.420788770053476,
+          "real_images": 68,
+          "generated_images": 88,
+          "unscored_real_images": 153,
+          "unscored_generated_images": 133,
+          "ci95": [
+            0.34180846152824274,
+            0.5058299091396712
+          ],
+          "valid_bootstrap_resamples": 1000
+        },
+        "sdxl": {
+          "auroc": 0.37160025300442756,
+          "real_images": 68,
+          "generated_images": 93,
+          "unscored_real_images": 153,
+          "unscored_generated_images": 128,
+          "ci95": [
+            0.28827241084674915,
+            0.4587332747697847
+          ],
+          "valid_bootstrap_resamples": 1000
+        },
+        "sd3": {
+          "auroc": 0.44380804953560365,
+          "real_images": 68,
+          "generated_images": 95,
+          "unscored_real_images": 153,
+          "unscored_generated_images": 126,
+          "ci95": [
+            0.35846314589665657,
+            0.5308335307646848
+          ],
+          "valid_bootstrap_resamples": 1000
+        },
+        "dalle3": {
+          "auroc": 0.36693548387096786,
+          "real_images": 68,
+          "generated_images": 62,
+          "unscored_real_images": 153,
+          "unscored_generated_images": 159,
+          "ci95": [
+            0.2734752812415288,
+            0.4640855532786885
+          ],
+          "valid_bootstrap_resamples": 1000
+        },
+        "midjourney6": {
+          "auroc": 0.46665526675786584,
+          "real_images": 68,
+          "generated_images": 86,
+          "unscored_real_images": 153,
+          "unscored_generated_images": 135,
+          "ci95": [
+            0.37061512167055877,
+            0.5584709353349705
+          ],
+          "valid_bootstrap_resamples": 1000
+        }
+      },
+      "pooled": {
+        "auroc": 0.41395756464446815,
+        "definition": "arithmetic mean of the five per-generator AUROCs",
+        "ci95": [
+          0.3391182274247617,
+          0.48973101181285905
+        ],
+        "valid_bootstrap_resamples": 1000
+      }
+    },
+    "test_validation.json": {
+      "tests_passed": 47,
+      "command": "OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -v",
+      "python_environment": "/home/bobby_2026/miniconda3/envs/CS180/bin/python",
+      "test_csv_rows": 1326,
+      "test_csv_scored_rows": 492,
+      "code_and_score_hashes_verified": true,
+      "active_code_directory": "plane_reproj",
+      "selection_before_new_train_test_candidates_verified": true
+    },
+    "train/candidate_provenance.json": {
+      "frozen_at_utc": "2026-12-08T11:15:12.578527+00:00",
+      "images": 6072,
+      "manifest_sha256": "0789c04884ec9d08b96e8c303ad65b5a4b8f2e920a0b01d3bc69019fc4245735",
+      "candidates_sha256": "16b0cb33ecb640320c8f4b211361ce5d953cf3cb1403aa96afe192263ce8b15c",
+      "protocol_sha256": "75fb8767284b3515c3f2968ba5e18f87e0eea3e4a47f72092534848745c96ffe",
+      "junction": {
+        "min_length": 16,
+        "max_lines": 80,
+        "endpoint_tolerance": 16,
+        "line_tolerance": 3.0,
+        "max_endpoint_overlap": 3.0,
+        "min_sector_degrees": 35.0,
+        "max_sector_degrees": 170.0,
+        "nms_radius": 16.0,
+        "max_vertices": 12,
+        "inner_radius": 8.0,
+        "max_depth_jump": 0.1,
+        "max_condition": 100000.0
+      }
+    },
+    "train/radius_32/coverage.json": {
+      "sources": {
+        "real": {
+          "total": 1012,
+          "scored": 352
+        },
+        "sd21": {
+          "total": 1012,
+          "scored": 371
+        },
+        "sdxl": {
+          "total": 1012,
+          "scored": 448
+        },
+        "sd3": {
+          "total": 1012,
+          "scored": 436
+        },
+        "dalle3": {
+          "total": 1012,
+          "scored": 318
+        },
+        "midjourney6": {
+          "total": 1012,
+          "scored": 354
+        }
+      },
+      "image_statuses": {
+        "ok": 2279,
+        "no_RGB_Y_junction": 2379,
+        "quality_rejected": 1414
+      },
+      "vertex_rejections": {
+        "depth_discontinuity_possible_occlusion": 2146,
+        "nearly_parallel_planes": 791,
+        "insufficient_surface_points": 260,
+        "poor_plane_consensus": 445,
+        "vertex_behind_camera": 43
+      }
+    },
+    "val/candidate_provenance.json": {
+      "frozen_at_utc": "2026-12-08T11:05:13.626968+00:00",
+      "images": 1254,
+      "manifest_sha256": "b90031316dc05c703c399521e14efd0880bd980fbf1efcc3c6552d0e70685c25",
+      "candidates_sha256": "d653c9d087c1be51eca28ec78c210e79d19393b67cadcd352dfe4c5e24c70d34",
+      "protocol_sha256": "c4117cbdf452084e9a5110c0967773a04f9164065c3b87413ddacfd97721bc6b",
+      "junction": {
+        "min_length": 16,
+        "max_lines": 80,
+        "endpoint_tolerance": 16,
+        "line_tolerance": 3.0,
+        "max_endpoint_overlap": 3.0,
+        "min_sector_degrees": 35.0,
+        "max_sector_degrees": 170.0,
+        "nms_radius": 16.0,
+        "max_vertices": 12,
+        "inner_radius": 8.0,
+        "max_depth_jump": 0.1,
+        "max_condition": 100000.0
+      }
+    },
+    "val/radius_32/coverage.json": {
+      "sources": {
+        "real": {
+          "total": 209,
+          "scored": 59
+        },
+        "sd21": {
+          "total": 209,
+          "scored": 76
+        },
+        "sdxl": {
+          "total": 209,
+          "scored": 80
+        },
+        "sd3": {
+          "total": 209,
+          "scored": 87
+        },
+        "dalle3": {
+          "total": 209,
+          "scored": 61
+        },
+        "midjourney6": {
+          "total": 209,
+          "scored": 66
+        }
+      },
+      "image_statuses": {
+        "no_RGB_Y_junction": 510,
+        "ok": 429,
+        "quality_rejected": 315
+      },
+      "vertex_rejections": {
+        "depth_discontinuity_possible_occlusion": 425,
+        "nearly_parallel_planes": 154,
+        "poor_plane_consensus": 78,
+        "insufficient_surface_points": 55,
+        "vertex_behind_camera": 11
+      }
+    },
+    "val/radius_32/metrics.json": {
+      "split": "val",
+      "total_images": 1254,
+      "scored_images": 429,
+      "unscored_images": 825,
+      "score_coverage": 0.34210526315789475,
+      "caption_groups_in_split": 207,
+      "caption_groups_with_scores": 183,
+      "unscored_by_source": {
+        "real": 150,
+        "sd21": 133,
+        "sdxl": 129,
+        "sd3": 122,
+        "dalle3": 148,
+        "midjourney6": 143
+      },
+      "positive_class": "generated",
+      "score_direction": "higher predicts generated",
+      "comparison": "each generator against all scored real images in this split",
+      "bootstrap_unit": "caption group; all scored image instances in a sampled group are retained",
+      "bootstrap_iterations": 1000,
+      "bootstrap_seed": 180,
+      "per_generator": {
+        "sd21": {
+          "auroc": 0.40343443354148084,
+          "real_images": 59,
+          "generated_images": 76,
+          "unscored_real_images": 150,
+          "unscored_generated_images": 133,
+          "ci95": [
+            0.311865716694004,
+            0.5071927207558519
+          ],
+          "valid_bootstrap_resamples": 1000
+        },
+        "sdxl": {
+          "auroc": 0.41588983050847456,
+          "real_images": 59,
+          "generated_images": 80,
+          "unscored_real_images": 150,
+          "unscored_generated_images": 129,
+          "ci95": [
+            0.3244319326135118,
+            0.5172600600192527
+          ],
+          "valid_bootstrap_resamples": 1000
+        },
+        "sd3": {
+          "auroc": 0.5133450224040522,
+          "real_images": 59,
+          "generated_images": 87,
+          "unscored_real_images": 150,
+          "unscored_generated_images": 122,
+          "ci95": [
+            0.42126359192147533,
+            0.611301232025759
+          ],
+          "valid_bootstrap_resamples": 1000
+        },
+        "dalle3": {
+          "auroc": 0.4940261183662128,
+          "real_images": 59,
+          "generated_images": 61,
+          "unscored_real_images": 150,
+          "unscored_generated_images": 148,
+          "ci95": [
+            0.39211673955296394,
+            0.6052479516320867
+          ],
+          "valid_bootstrap_resamples": 1000
+        },
+        "midjourney6": {
+          "auroc": 0.49897277863379563,
+          "real_images": 59,
+          "generated_images": 66,
+          "unscored_real_images": 150,
+          "unscored_generated_images": 143,
+          "ci95": [
+            0.39019784484252107,
+            0.6158705494872774
+          ],
+          "valid_bootstrap_resamples": 1000
+        }
+      },
+      "pooled": {
+        "auroc": 0.46513363669080315,
+        "definition": "arithmetic mean of the five per-generator AUROCs",
+        "ci95": [
+          0.3822171229468872,
+          0.5540991394150108
+        ],
+        "valid_bootstrap_resamples": 1000
+      }
+    },
+    "val_comparison/L16_E16/protocol.json": {
+      "version": 2,
+      "junction_variants": {
+        "L32_E8": {
+          "min_length": 32,
+          "max_lines": 80,
+          "endpoint_tolerance": 8,
+          "line_tolerance": 3.0,
+          "max_endpoint_overlap": 3.0,
+          "min_sector_degrees": 35.0,
+          "max_sector_degrees": 170.0,
+          "nms_radius": 16.0,
+          "max_vertices": 12,
+          "inner_radius": 8.0,
+          "max_depth_jump": 0.1,
+          "max_condition": 100000.0
+        },
+        "L16_E8": {
+          "min_length": 16,
+          "max_lines": 80,
+          "endpoint_tolerance": 8,
+          "line_tolerance": 3.0,
+          "max_endpoint_overlap": 3.0,
+          "min_sector_degrees": 35.0,
+          "max_sector_degrees": 170.0,
+          "nms_radius": 16.0,
+          "max_vertices": 12,
+          "inner_radius": 8.0,
+          "max_depth_jump": 0.1,
+          "max_condition": 100000.0
+        },
+        "L32_E16": {
+          "min_length": 32,
+          "max_lines": 80,
+          "endpoint_tolerance": 16,
+          "line_tolerance": 3.0,
+          "max_endpoint_overlap": 3.0,
+          "min_sector_degrees": 35.0,
+          "max_sector_degrees": 170.0,
+          "nms_radius": 16.0,
+          "max_vertices": 12,
+          "inner_radius": 8.0,
+          "max_depth_jump": 0.1,
+          "max_condition": 100000.0
+        },
+        "L16_E16": {
+          "min_length": 16,
+          "max_lines": 80,
+          "endpoint_tolerance": 16,
+          "line_tolerance": 3.0,
+          "max_endpoint_overlap": 3.0,
+          "min_sector_degrees": 35.0,
+          "max_sector_degrees": 170.0,
+          "nms_radius": 16.0,
+          "max_vertices": 12,
+          "inner_radius": 8.0,
+          "max_depth_jump": 0.1,
+          "max_condition": 100000.0
+        }
+      },
+      "geometry": {
+        "seed": 180,
+        "iterations": 256,
+        "max_points": 2000,
+        "min_points": 80,
+        "distance_fraction": 0.015,
+        "min_inlier_fraction": 0.6,
+        "min_angle_degrees": 8.0,
+        "edge_gap_pixels": 5.0,
+        "edge_samples": 101
+      },
+      "radius": 32,
+      "opencv": "5.0.0",
+      "numpy": "2.5.3",
+      "python": "3.12.14",
+      "candidate_input": "RGB only; no labels, depth or fitted planes",
+      "selection_rule": "maximize minimum per-source scored count on val, then total scored count; ties prefer smaller endpoint tolerance, then longer minimum line length; AUROC is reported but is not used for selection",
+      "direction": "higher error predicts generated; never reversed",
+      "status": "exploratory; previous test results already observed",
+      "registered_at_utc": "2026-12-08T11:03:36.264856+00:00"
+    },
+    "val_comparison/L16_E8/protocol.json": {
+      "version": 2,
+      "junction_variants": {
+        "L32_E8": {
+          "min_length": 32,
+          "max_lines": 80,
+          "endpoint_tolerance": 8,
+          "line_tolerance": 3.0,
+          "max_endpoint_overlap": 3.0,
+          "min_sector_degrees": 35.0,
+          "max_sector_degrees": 170.0,
+          "nms_radius": 16.0,
+          "max_vertices": 12,
+          "inner_radius": 8.0,
+          "max_depth_jump": 0.1,
+          "max_condition": 100000.0
+        },
+        "L16_E8": {
+          "min_length": 16,
+          "max_lines": 80,
+          "endpoint_tolerance": 8,
+          "line_tolerance": 3.0,
+          "max_endpoint_overlap": 3.0,
+          "min_sector_degrees": 35.0,
+          "max_sector_degrees": 170.0,
+          "nms_radius": 16.0,
+          "max_vertices": 12,
+          "inner_radius": 8.0,
+          "max_depth_jump": 0.1,
+          "max_condition": 100000.0
+        },
+        "L32_E16": {
+          "min_length": 32,
+          "max_lines": 80,
+          "endpoint_tolerance": 16,
+          "line_tolerance": 3.0,
+          "max_endpoint_overlap": 3.0,
+          "min_sector_degrees": 35.0,
+          "max_sector_degrees": 170.0,
+          "nms_radius": 16.0,
+          "max_vertices": 12,
+          "inner_radius": 8.0,
+          "max_depth_jump": 0.1,
+          "max_condition": 100000.0
+        },
+        "L16_E16": {
+          "min_length": 16,
+          "max_lines": 80,
+          "endpoint_tolerance": 16,
+          "line_tolerance": 3.0,
+          "max_endpoint_overlap": 3.0,
+          "min_sector_degrees": 35.0,
+          "max_sector_degrees": 170.0,
+          "nms_radius": 16.0,
+          "max_vertices": 12,
+          "inner_radius": 8.0,
+          "max_depth_jump": 0.1,
+          "max_condition": 100000.0
+        }
+      },
+      "geometry": {
+        "seed": 180,
+        "iterations": 256,
+        "max_points": 2000,
+        "min_points": 80,
+        "distance_fraction": 0.015,
+        "min_inlier_fraction": 0.6,
+        "min_angle_degrees": 8.0,
+        "edge_gap_pixels": 5.0,
+        "edge_samples": 101
+      },
+      "radius": 32,
+      "opencv": "5.0.0",
+      "numpy": "2.5.3",
+      "python": "3.12.14",
+      "candidate_input": "RGB only; no labels, depth or fitted planes",
+      "selection_rule": "maximize minimum per-source scored count on val, then total scored count; ties prefer smaller endpoint tolerance, then longer minimum line length; AUROC is reported but is not used for selection",
+      "direction": "higher error predicts generated; never reversed",
+      "status": "exploratory; previous test results already observed",
+      "registered_at_utc": "2026-12-08T11:02:19.570700+00:00"
+    },
+    "val_comparison/L16_E8/val/candidate_provenance.json": {
+      "frozen_at_utc": "2026-12-08T11:02:56.558640+00:00",
+      "images": 1254,
+      "manifest_sha256": "b90031316dc05c703c399521e14efd0880bd980fbf1efcc3c6552d0e70685c25",
+      "candidates_sha256": "95da6ef7ac0ef3135d67fc67f6a759331c0745f115226b94db6468e0b915fe7b",
+      "protocol_sha256": "b1a7973ad9cdd24191e6164a41ea3695a9f28b96f26ee7875036b656a1e0cf98",
+      "junction": {
+        "min_length": 16,
+        "max_lines": 80,
+        "endpoint_tolerance": 8,
+        "line_tolerance": 3.0,
+        "max_endpoint_overlap": 3.0,
+        "min_sector_degrees": 35.0,
+        "max_sector_degrees": 170.0,
+        "nms_radius": 16.0,
+        "max_vertices": 12,
+        "inner_radius": 8.0,
+        "max_depth_jump": 0.1,
+        "max_condition": 100000.0
+      }
+    },
+    "val_comparison/L16_E8/val/radius_32/coverage.json": {
+      "sources": {
+        "real": {
+          "total": 209,
+          "scored": 27
+        },
+        "sd21": {
+          "total": 209,
+          "scored": 47
+        },
+        "sdxl": {
+          "total": 209,
+          "scored": 41
+        },
+        "sd3": {
+          "total": 209,
+          "scored": 54
+        },
+        "dalle3": {
+          "total": 209,
+          "scored": 23
+        },
+        "midjourney6": {
+          "total": 209,
+          "scored": 24
+        }
+      },
+      "image_statuses": {
+        "no_RGB_Y_junction": 837,
+        "quality_rejected": 201,
+        "ok": 216
+      },
+      "vertex_rejections": {
+        "depth_discontinuity_possible_occlusion": 191,
+        "nearly_parallel_planes": 57,
+        "poor_plane_consensus": 32,
+        "insufficient_surface_points": 19,
+        "vertex_behind_camera": 3
+      }
+    },
+    "val_comparison/L16_E8/val/radius_32/metrics.json": {
+      "split": "val",
+      "total_images": 1254,
+      "scored_images": 216,
+      "unscored_images": 1038,
+      "score_coverage": 0.1722488038277512,
+      "caption_groups_in_split": 207,
+      "caption_groups_with_scores": 140,
+      "unscored_by_source": {
+        "real": 182,
+        "sd21": 162,
+        "sdxl": 168,
+        "sd3": 155,
+        "dalle3": 186,
+        "midjourney6": 185
+      },
+      "positive_class": "generated",
+      "score_direction": "higher predicts generated",
+      "comparison": "each generator against all scored real images in this split",
+      "bootstrap_unit": "caption group; all scored image instances in a sampled group are retained",
+      "bootstrap_iterations": 1000,
+      "bootstrap_seed": 180,
+      "per_generator": {
+        "sd21": {
+          "auroc": 0.4688731284475964,
+          "real_images": 27,
+          "generated_images": 47,
+          "unscored_real_images": 182,
+          "unscored_generated_images": 162,
+          "ci95": [
+            0.33808047217525994,
+            0.6145931603773584
+          ],
+          "valid_bootstrap_resamples": 1000
+        },
+        "sdxl": {
+          "auroc": 0.5374887082204156,
+          "real_images": 27,
+          "generated_images": 41,
+          "unscored_real_images": 182,
+          "unscored_generated_images": 168,
+          "ci95": [
+            0.3974882196645972,
+            0.6880295566502462
+          ],
+          "valid_bootstrap_resamples": 1000
+        },
+        "sd3": {
+          "auroc": 0.6207133058984909,
+          "real_images": 27,
+          "generated_images": 54,
+          "unscored_real_images": 182,
+          "unscored_generated_images": 155,
+          "ci95": [
+            0.47997619047619045,
+            0.7619110540622169
+          ],
+          "valid_bootstrap_resamples": 1000
+        },
+        "dalle3": {
+          "auroc": 0.5603864734299515,
+          "real_images": 27,
+          "generated_images": 23,
+          "unscored_real_images": 182,
+          "unscored_generated_images": 186,
+          "ci95": [
+            0.3878484848484849,
+            0.7242163009404389
+          ],
+          "valid_bootstrap_resamples": 1000
+        },
+        "midjourney6": {
+          "auroc": 0.5416666666666666,
+          "real_images": 27,
+          "generated_images": 24,
+          "unscored_real_images": 182,
+          "unscored_generated_images": 185,
+          "ci95": [
+            0.3655243428069516,
+            0.7148421717171718
+          ],
+          "valid_bootstrap_resamples": 1000
+        }
+      },
+      "pooled": {
+        "auroc": 0.5458256565326243,
+        "definition": "arithmetic mean of the five per-generator AUROCs",
+        "ci95": [
+          0.41365420997179914,
+          0.6840090471589795
+        ],
+        "valid_bootstrap_resamples": 1000
+      }
+    },
+    "val_comparison/L32_E16/protocol.json": {
+      "version": 2,
+      "junction_variants": {
+        "L32_E8": {
+          "min_length": 32,
+          "max_lines": 80,
+          "endpoint_tolerance": 8,
+          "line_tolerance": 3.0,
+          "max_endpoint_overlap": 3.0,
+          "min_sector_degrees": 35.0,
+          "max_sector_degrees": 170.0,
+          "nms_radius": 16.0,
+          "max_vertices": 12,
+          "inner_radius": 8.0,
+          "max_depth_jump": 0.1,
+          "max_condition": 100000.0
+        },
+        "L16_E8": {
+          "min_length": 16,
+          "max_lines": 80,
+          "endpoint_tolerance": 8,
+          "line_tolerance": 3.0,
+          "max_endpoint_overlap": 3.0,
+          "min_sector_degrees": 35.0,
+          "max_sector_degrees": 170.0,
+          "nms_radius": 16.0,
+          "max_vertices": 12,
+          "inner_radius": 8.0,
+          "max_depth_jump": 0.1,
+          "max_condition": 100000.0
+        },
+        "L32_E16": {
+          "min_length": 32,
+          "max_lines": 80,
+          "endpoint_tolerance": 16,
+          "line_tolerance": 3.0,
+          "max_endpoint_overlap": 3.0,
+          "min_sector_degrees": 35.0,
+          "max_sector_degrees": 170.0,
+          "nms_radius": 16.0,
+          "max_vertices": 12,
+          "inner_radius": 8.0,
+          "max_depth_jump": 0.1,
+          "max_condition": 100000.0
+        },
+        "L16_E16": {
+          "min_length": 16,
+          "max_lines": 80,
+          "endpoint_tolerance": 16,
+          "line_tolerance": 3.0,
+          "max_endpoint_overlap": 3.0,
+          "min_sector_degrees": 35.0,
+          "max_sector_degrees": 170.0,
+          "nms_radius": 16.0,
+          "max_vertices": 12,
+          "inner_radius": 8.0,
+          "max_depth_jump": 0.1,
+          "max_condition": 100000.0
+        }
+      },
+      "geometry": {
+        "seed": 180,
+        "iterations": 256,
+        "max_points": 2000,
+        "min_points": 80,
+        "distance_fraction": 0.015,
+        "min_inlier_fraction": 0.6,
+        "min_angle_degrees": 8.0,
+        "edge_gap_pixels": 5.0,
+        "edge_samples": 101
+      },
+      "radius": 32,
+      "opencv": "5.0.0",
+      "numpy": "2.5.3",
+      "python": "3.12.14",
+      "candidate_input": "RGB only; no labels, depth or fitted planes",
+      "selection_rule": "maximize minimum per-source scored count on val, then total scored count; ties prefer smaller endpoint tolerance, then longer minimum line length; AUROC is reported but is not used for selection",
+      "direction": "higher error predicts generated; never reversed",
+      "status": "exploratory; previous test results already observed",
+      "registered_at_utc": "2026-12-08T11:02:59.660967+00:00"
+    },
+    "val_comparison/L32_E16/val/candidate_provenance.json": {
+      "frozen_at_utc": "2026-12-08T11:03:35.040387+00:00",
+      "images": 1254,
+      "manifest_sha256": "b90031316dc05c703c399521e14efd0880bd980fbf1efcc3c6552d0e70685c25",
+      "candidates_sha256": "fe25d5fc8c29d260f641336b39c782b066cfc6c1978e42954eacbc15e5b66551",
+      "protocol_sha256": "8467a6f7d9f815f4f1158cd375f4aa440dae16ce474c80ea91872876d91f6835",
+      "junction": {
+        "min_length": 32,
+        "max_lines": 80,
+        "endpoint_tolerance": 16,
+        "line_tolerance": 3.0,
+        "max_endpoint_overlap": 3.0,
+        "min_sector_degrees": 35.0,
+        "max_sector_degrees": 170.0,
+        "nms_radius": 16.0,
+        "max_vertices": 12,
+        "inner_radius": 8.0,
+        "max_depth_jump": 0.1,
+        "max_condition": 100000.0
+      }
+    },
+    "val_comparison/L32_E16/val/radius_32/coverage.json": {
+      "sources": {
+        "real": {
+          "total": 209,
+          "scored": 12
+        },
+        "sd21": {
+          "total": 209,
+          "scored": 21
+        },
+        "sdxl": {
+          "total": 209,
+          "scored": 20
+        },
+        "sd3": {
+          "total": 209,
+          "scored": 24
+        },
+        "dalle3": {
+          "total": 209,
+          "scored": 19
+        },
+        "midjourney6": {
+          "total": 209,
+          "scored": 11
+        }
+      },
+      "image_statuses": {
+        "no_RGB_Y_junction": 1092,
+        "ok": 107,
+        "quality_rejected": 55
+      },
+      "vertex_rejections": {
+        "depth_discontinuity_possible_occlusion": 40,
+        "nearly_parallel_planes": 17,
+        "poor_plane_consensus": 8,
+        "vertex_behind_camera": 2
+      }
+    },
+    "val_comparison/L32_E16/val/radius_32/metrics.json": {
+      "split": "val",
+      "total_images": 1254,
+      "scored_images": 107,
+      "unscored_images": 1147,
+      "score_coverage": 0.08532695374800638,
+      "caption_groups_in_split": 207,
+      "caption_groups_with_scores": 78,
+      "unscored_by_source": {
+        "real": 197,
+        "sd21": 188,
+        "sdxl": 189,
+        "sd3": 185,
+        "dalle3": 190,
+        "midjourney6": 198
+      },
+      "positive_class": "generated",
+      "score_direction": "higher predicts generated",
+      "comparison": "each generator against all scored real images in this split",
+      "bootstrap_unit": "caption group; all scored image instances in a sampled group are retained",
+      "bootstrap_iterations": 1000,
+      "bootstrap_seed": 180,
+      "per_generator": {
+        "sd21": {
+          "auroc": 0.5079365079365079,
+          "real_images": 12,
+          "generated_images": 21,
+          "unscored_real_images": 197,
+          "unscored_generated_images": 188,
+          "ci95": [
+            0.2818039772727273,
+            0.7206290849673201
+          ],
+          "valid_bootstrap_resamples": 1000
+        },
+        "sdxl": {
+          "auroc": 0.4708333333333333,
+          "real_images": 12,
+          "generated_images": 20,
+          "unscored_real_images": 197,
+          "unscored_generated_images": 189,
+          "ci95": [
+            0.24117269984917047,
+            0.6982272727272727
+          ],
+          "valid_bootstrap_resamples": 1000
+        },
+        "sd3": {
+          "auroc": 0.5902777777777777,
+          "real_images": 12,
+          "generated_images": 24,
+          "unscored_real_images": 197,
+          "unscored_generated_images": 185,
+          "ci95": [
+            0.3618571428571429,
+            0.7976390457368718
+          ],
+          "valid_bootstrap_resamples": 1000
+        },
+        "dalle3": {
+          "auroc": 0.6578947368421053,
+          "real_images": 12,
+          "generated_images": 19,
+          "unscored_real_images": 197,
+          "unscored_generated_images": 190,
+          "ci95": [
+            0.4200805322128851,
+            0.8655593487394957
+          ],
+          "valid_bootstrap_resamples": 1000
+        },
+        "midjourney6": {
+          "auroc": 0.5303030303030304,
+          "real_images": 12,
+          "generated_images": 11,
+          "unscored_real_images": 197,
+          "unscored_generated_images": 198,
+          "ci95": [
+            0.25999038461538465,
+            0.7955176767676767
+          ],
+          "valid_bootstrap_resamples": 1000
+        }
+      },
+      "pooled": {
+        "auroc": 0.5514490772385509,
+        "definition": "arithmetic mean of the five per-generator AUROCs",
+        "ci95": [
+          0.3400507746639326,
+          0.750908038198226
+        ],
+        "valid_bootstrap_resamples": 1000
+      }
+    },
+    "val_comparison/L32_E8/protocol.json": {
+      "version": 2,
+      "junction_variants": {
+        "L32_E8": {
+          "min_length": 32,
+          "max_lines": 80,
+          "endpoint_tolerance": 8,
+          "line_tolerance": 3.0,
+          "max_endpoint_overlap": 3.0,
+          "min_sector_degrees": 35.0,
+          "max_sector_degrees": 170.0,
+          "nms_radius": 16.0,
+          "max_vertices": 12,
+          "inner_radius": 8.0,
+          "max_depth_jump": 0.1,
+          "max_condition": 100000.0
+        },
+        "L16_E8": {
+          "min_length": 16,
+          "max_lines": 80,
+          "endpoint_tolerance": 8,
+          "line_tolerance": 3.0,
+          "max_endpoint_overlap": 3.0,
+          "min_sector_degrees": 35.0,
+          "max_sector_degrees": 170.0,
+          "nms_radius": 16.0,
+          "max_vertices": 12,
+          "inner_radius": 8.0,
+          "max_depth_jump": 0.1,
+          "max_condition": 100000.0
+        },
+        "L32_E16": {
+          "min_length": 32,
+          "max_lines": 80,
+          "endpoint_tolerance": 16,
+          "line_tolerance": 3.0,
+          "max_endpoint_overlap": 3.0,
+          "min_sector_degrees": 35.0,
+          "max_sector_degrees": 170.0,
+          "nms_radius": 16.0,
+          "max_vertices": 12,
+          "inner_radius": 8.0,
+          "max_depth_jump": 0.1,
+          "max_condition": 100000.0
+        },
+        "L16_E16": {
+          "min_length": 16,
+          "max_lines": 80,
+          "endpoint_tolerance": 16,
+          "line_tolerance": 3.0,
+          "max_endpoint_overlap": 3.0,
+          "min_sector_degrees": 35.0,
+          "max_sector_degrees": 170.0,
+          "nms_radius": 16.0,
+          "max_vertices": 12,
+          "inner_radius": 8.0,
+          "max_depth_jump": 0.1,
+          "max_condition": 100000.0
+        }
+      },
+      "geometry": {
+        "seed": 180,
+        "iterations": 256,
+        "max_points": 2000,
+        "min_points": 80,
+        "distance_fraction": 0.015,
+        "min_inlier_fraction": 0.6,
+        "min_angle_degrees": 8.0,
+        "edge_gap_pixels": 5.0,
+        "edge_samples": 101
+      },
+      "radius": 32,
+      "opencv": "5.0.0",
+      "numpy": "2.5.3",
+      "python": "3.12.14",
+      "candidate_input": "RGB only; no labels, depth or fitted planes",
+      "selection_rule": "maximize minimum per-source scored count on val, then total scored count; ties prefer smaller endpoint tolerance, then longer minimum line length; AUROC is reported but is not used for selection",
+      "direction": "higher error predicts generated; never reversed",
+      "status": "exploratory; previous test results already observed",
+      "registered_at_utc": "2026-12-08T11:01:54.721995+00:00"
+    },
+    "val_comparison/L32_E8/val/candidate_provenance.json": {
+      "frozen_at_utc": "2026-12-08T11:02:18.870066+00:00",
+      "images": 1254,
+      "manifest_sha256": "b90031316dc05c703c399521e14efd0880bd980fbf1efcc3c6552d0e70685c25",
+      "candidates_sha256": "cc248d13753095a5b236741af2a8d4c5c157a4957a9075c1f519e3c481fa38b1",
+      "protocol_sha256": "53551e1cc538cff4315542b05b0daf579186b6941ebcde262654ef3904ddf43d",
+      "junction": {
+        "min_length": 32,
+        "max_lines": 80,
+        "endpoint_tolerance": 8,
+        "line_tolerance": 3.0,
+        "max_endpoint_overlap": 3.0,
+        "min_sector_degrees": 35.0,
+        "max_sector_degrees": 170.0,
+        "nms_radius": 16.0,
+        "max_vertices": 12,
+        "inner_radius": 8.0,
+        "max_depth_jump": 0.1,
+        "max_condition": 100000.0
+      }
+    },
+    "val_comparison/L32_E8/val/radius_32/coverage.json": {
+      "sources": {
+        "real": {
+          "total": 209,
+          "scored": 7
+        },
+        "sd21": {
+          "total": 209,
+          "scored": 13
+        },
+        "sdxl": {
+          "total": 209,
+          "scored": 12
+        },
+        "sd3": {
+          "total": 209,
+          "scored": 16
+        },
+        "dalle3": {
+          "total": 209,
+          "scored": 12
+        },
+        "midjourney6": {
+          "total": 209,
+          "scored": 7
+        }
+      },
+      "image_statuses": {
+        "no_RGB_Y_junction": 1163,
+        "ok": 67,
+        "quality_rejected": 24
+      },
+      "vertex_rejections": {
+        "depth_discontinuity_possible_occlusion": 17,
+        "nearly_parallel_planes": 6,
+        "poor_plane_consensus": 4
+      }
+    },
+    "val_comparison/L32_E8/val/radius_32/metrics.json": {
+      "split": "val",
+      "total_images": 1254,
+      "scored_images": 67,
+      "unscored_images": 1187,
+      "score_coverage": 0.05342902711323764,
+      "caption_groups_in_split": 207,
+      "caption_groups_with_scores": 53,
+      "unscored_by_source": {
+        "real": 202,
+        "sd21": 196,
+        "sdxl": 197,
+        "sd3": 193,
+        "dalle3": 197,
+        "midjourney6": 202
+      },
+      "positive_class": "generated",
+      "score_direction": "higher predicts generated",
+      "comparison": "each generator against all scored real images in this split",
+      "bootstrap_unit": "caption group; all scored image instances in a sampled group are retained",
+      "bootstrap_iterations": 1000,
+      "bootstrap_seed": 180,
+      "per_generator": {
+        "sd21": {
+          "auroc": 0.4835164835164835,
+          "real_images": 7,
+          "generated_images": 13,
+          "unscored_real_images": 202,
+          "unscored_generated_images": 196,
+          "ci95": [
+            0.15372960372960373,
+            0.7890277777777777
+          ],
+          "valid_bootstrap_resamples": 999
+        },
+        "sdxl": {
+          "auroc": 0.5,
+          "real_images": 7,
+          "generated_images": 12,
+          "unscored_real_images": 202,
+          "unscored_generated_images": 197,
+          "ci95": [
+            0.19634740259740258,
+            0.8154317111459969
+          ],
+          "valid_bootstrap_resamples": 999
+        },
+        "sd3": {
+          "auroc": 0.5892857142857142,
+          "real_images": 7,
+          "generated_images": 16,
+          "unscored_real_images": 202,
+          "unscored_generated_images": 193,
+          "ci95": [
+            0.25,
+            0.8571428571428571
+          ],
+          "valid_bootstrap_resamples": 999
+        },
+        "dalle3": {
+          "auroc": 0.6904761904761904,
+          "real_images": 7,
+          "generated_images": 12,
+          "unscored_real_images": 202,
+          "unscored_generated_images": 197,
+          "ci95": [
+            0.3563311688311689,
+            0.9830357142857136
+          ],
+          "valid_bootstrap_resamples": 999
+        },
+        "midjourney6": {
+          "auroc": 0.5918367346938774,
+          "real_images": 7,
+          "generated_images": 7,
+          "unscored_real_images": 202,
+          "unscored_generated_images": 202,
+          "ci95": [
+            0.2222222222222222,
+            0.9285714285714285
+          ],
+          "valid_bootstrap_resamples": 997
+        }
+      },
+      "pooled": {
+        "auroc": 0.5710230245944532,
+        "definition": "arithmetic mean of the five per-generator AUROCs",
+        "ci95": [
+          0.2572929864253394,
+          0.8415769459298872
+        ],
+        "valid_bootstrap_resamples": 997
+      }
+    },
+    "val_review_notes.json": {
+      "split": "val",
+      "seed": 180,
+      "sampling": "12 uniformly sampled scored validation images, sorted by ID before sampling; first accepted vertex; original and overlay side by side",
+      "ids": [
+        "375ce8b30fbd5529",
+        "f8738e7ac29ca74a",
+        "8b1b453eb4d85331",
+        "3d2909c98539249c",
+        "9291fc6ab3d4ac41",
+        "9032d2da71a6fa88",
+        "ec88a2dc808b9c6b",
+        "91f64a8981e486be",
+        "2f8e96d6d8f55184",
+        "730147fc4582c7d9",
+        "a7f2a9e8f14758ec",
+        "6bec9a5076dd9b8a"
+      ],
+      "purpose": "qualitative inspection after the coverage rule selected the configuration; no parameter changes made from inspection",
+      "observation": "Examples include candidates overlapping people, curved objects and occlusion boundaries. Numerical scoring does not establish three physical planar surfaces. No semantic precision estimate is claimed."
+    },
+    "validation.json": {
+      "train": {
+        "images": 6072,
+        "scored": 2279,
+        "scores_sha256": "a9b545fa035328c51bc2c953bd16bcf2f2ba80499adcb316dad9c622373c7280",
+        "manifest_sha256": "0789c04884ec9d08b96e8c303ad65b5a4b8f2e920a0b01d3bc69019fc4245735"
+      },
+      "val": {
+        "images": 1254,
+        "scored": 429,
+        "scores_sha256": "44747507ab9e55a01920832822f8215d7f9e5164dc61bf7e6c7d4878d8508dee",
+        "manifest_sha256": "b90031316dc05c703c399521e14efd0880bd980fbf1efcc3c6552d0e70685c25"
+      },
+      "test": {
+        "images": 1326,
+        "scored": 492,
+        "scores_sha256": "3a0828eed9963cc71d8b1f91db1edf72259d1745e12592eee5fb4f715939c120",
+        "manifest_sha256": "030225ade77cf86b4694ed65cf20d0fddcb1835c3fff55430965c5f3747eaacf"
+      },
+      "all_checks_passed": true,
+      "code_sha256": {
+        "vertex_faces.py": "d9ab23d98c91b86f4446e15e1611cd90f9e2629f305fe8823b280bc6d36534d9",
+        "report_vertex_faces.py": "613757aa0e79ec685d35dcc5bd897e79f0794e3f857b5792222e4795cf478d0c",
+        "geometry.py": "f4384287787d17f9cd2c6fd73750fb76b4b4e5763ce59850b47bed7981cff8b9",
+        "protocol_evaluate.py": "339025b1b176f7d228fd60b7678a4323374bdb8ba8e3301b4993accf7f39b232"
+      }
+    }
+  },
+  "document_serialization": {
+    "candidate_preflight.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "completion.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "coverage_change.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "flux/coverage.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "flux/metrics.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "flux/protocol.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "flux/validation.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "paired_comparison.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "previous_run.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "protocol.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "review_ids.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "selection.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "test/candidate_provenance.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "test/radius_32/coverage.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "test/radius_32/metrics.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "test_validation.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "train/candidate_provenance.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "train/radius_32/coverage.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "val/candidate_provenance.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "val/radius_32/coverage.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "val/radius_32/metrics.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "val_comparison/L16_E16/protocol.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "val_comparison/L16_E8/protocol.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "val_comparison/L16_E8/val/candidate_provenance.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "val_comparison/L16_E8/val/radius_32/coverage.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "val_comparison/L16_E8/val/radius_32/metrics.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "val_comparison/L32_E16/protocol.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "val_comparison/L32_E16/val/candidate_provenance.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "val_comparison/L32_E16/val/radius_32/coverage.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "val_comparison/L32_E16/val/radius_32/metrics.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "val_comparison/L32_E8/protocol.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "val_comparison/L32_E8/val/candidate_provenance.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "val_comparison/L32_E8/val/radius_32/coverage.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "val_comparison/L32_E8/val/radius_32/metrics.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "val_review_notes.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "validation.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    }
+  },
+  "aliases": {
+    "test_scores.csv": "test/radius_32/test_scores.csv",
+    "val_comparison/L16_E16/val/candidate_provenance.json": "val/candidate_provenance.json",
+    "val_comparison/L16_E16/val/candidates.jsonl": "val/candidates.jsonl",
+    "val_comparison/L16_E16/val/radius_32/coverage.json": "val/radius_32/coverage.json",
+    "val_comparison/L16_E16/val/radius_32/metrics.json": "val/radius_32/metrics.json",
+    "val_comparison/L16_E16/val/radius_32/scores.jsonl": "val/radius_32/scores.jsonl",
+    "val_comparison/L16_E16/val/radius_32/val_scores.csv": "val/radius_32/val_scores.csv"
+  },
+  "external_files": {
+    "comparison.png": "figures/comparison.png",
+    "review_contact_sheet.png": "figures/review_contact_sheet.png",
+    "val_review_contact_sheet.png": "figures/val_review_contact_sheet.png"
+  },
+  "source_files": {
+    "candidate_preflight.json": {
+      "sha256": "accb489d063f5bc694d6734f310da35dde40ca8df8ceb0c92e174b6a5d087f9a",
+      "bytes": 2829
+    },
+    "comparison.png": {
+      "sha256": "5225a339e7c91a43302c47db509594095a1e938fe8e93fac4ddb49e5f9b5a5b3",
+      "bytes": 83007
+    },
+    "completion.json": {
+      "sha256": "cc019f8b6b629f2461ca026d062ddb4ee12306109543fde7fc4ef9b2fd392a74",
+      "bytes": 380
+    },
+    "coverage_change.json": {
+      "sha256": "40eb4ef1969066d4ea0983f1082df651087fd309a0cd4c7d2fb6535f42535928",
+      "bytes": 2916
+    },
+    "flux/candidates.jsonl": {
+      "sha256": "1509a609326ccfe5d3182443053649b4d166b7c8540a778e885627c12d118a24",
+      "bytes": 171906
+    },
+    "flux/coverage.json": {
+      "sha256": "ee59ff6ff874c1975e94b0009048e150c38a4802affd2aa246914ab5881f79da",
+      "bytes": 352
+    },
+    "flux/flux_scores.csv": {
+      "sha256": "d8c969debdebf2321b92ebc0cc3e3285c091ce13718fdec27370d17d5fc53fcf",
+      "bytes": 4927
+    },
+    "flux/manifest.jsonl": {
+      "sha256": "2ca28487cb1fafe9d8c5124d9e23bdb32359ac0d283eef7f6950cc4430208583",
+      "bytes": 57200
+    },
+    "flux/matched_test_scores.csv": {
+      "sha256": "3fe07db71365055cfbed201a73251fba8f999c270ff0d5201220b9b4c6c12325",
+      "bytes": 9553
+    },
+    "flux/metrics.json": {
+      "sha256": "5a55378fe0d70447f2cd9c581aabed2e0546e1c08b8eb7037773457b9e481c72",
+      "bytes": 1270
+    },
+    "flux/protocol.json": {
+      "sha256": "02b58ad7fd0252241ec8c4441bf4c88373b9d8d7e31bc5879300b13fd59be84c",
+      "bytes": 1457
+    },
+    "flux/run_logs/inference.log": {
+      "sha256": "299c248e44477199860fd0e5eda1ca5358d1826d3450f9172260cb527b93a6fb",
+      "bytes": 453
+    },
+    "flux/run_logs/score.log": {
+      "sha256": "a33f39a27afb894df5b3b06179a3d693f4aa4cd26f6493041395625a5a0315e8",
+      "bytes": 1443
+    },
+    "flux/run_logs/tests.log": {
+      "sha256": "bbe7f683b9442dcdc237dbaeced1c26c7f65a49b47ac7b7a0255b909dbb723e1",
+      "bytes": 6665
+    },
+    "flux/scores.jsonl": {
+      "sha256": "5c903b1144aedaeb20ae2c6967c1d689aacde32cc78b08c205a9230a28de0eca",
+      "bytes": 357254
+    },
+    "flux/test_scores.csv": {
+      "sha256": "17152939771ae80807da7c5f3b2813b132a6f4f08f86de256edb6eff33f59e56",
+      "bytes": 9568
+    },
+    "flux/validation.json": {
+      "sha256": "5a4ac1312445e05bf822a6be6d384cdc5714d86d57d0a798428604afabf6c0e5",
+      "bytes": 1010
+    },
+    "paired_comparison.json": {
+      "sha256": "0cee724748ce1b9d5b3a8a3c5594751d8dc75ad9b6024f604cb5ba94e5a595a8",
+      "bytes": 3964
+    },
+    "previous_run.json": {
+      "sha256": "31687cf422a7c45cdc489a528cf2c2cc7835a6ac7b037e288e27375bf9a60b48",
+      "bytes": 8289
+    },
+    "protocol.json": {
+      "sha256": "75fb8767284b3515c3f2968ba5e18f87e0eea3e4a47f72092534848745c96ffe",
+      "bytes": 2359
+    },
+    "review_contact_sheet.png": {
+      "sha256": "6832c5496a0427d568a359163a2272b55528c1d8df703eff40dbaff87adffbf9",
+      "bytes": 1002935
+    },
+    "review_ids.json": {
+      "sha256": "acf0d1ff350fb086d51d31c085f786f4d654ff9699f12f0f2d4fd5f1a4350ff7",
+      "bytes": 422
+    },
+    "review_overlays/297208648ea0ca7c.png": {
+      "sha256": "26c402c4e71e8b287a42d9635686ca3808706db1698e13f8472a0df79b5b4d0e",
+      "bytes": 89921
+    },
+    "review_overlays/318cfc1bc2ce0b16.png": {
+      "sha256": "80f73f13eb4a7abbd8136786a9658a6fbbaecd4ce8975a9c0eb700d0b5052fd6",
+      "bytes": 95602
+    },
+    "review_overlays/3852b99f97c757e0.png": {
+      "sha256": "630cc25cb6c1f6d079520d85b312cc712eafa7daf9da55fd44348d3133d9dbbe",
+      "bytes": 105174
+    },
+    "review_overlays/60efe36754672b87.png": {
+      "sha256": "35665bdb776363cf223ce32f3035a800885413b39e55979f83b4639578c5611e",
+      "bytes": 77721
+    },
+    "review_overlays/6a480948cd40eecb.png": {
+      "sha256": "1a0dabc20585806b17397f5343953fd76a55bbd7959bbd7e1dc2555529db8f34",
+      "bytes": 51940
+    },
+    "review_overlays/7f3ae6ebfcb60f23.png": {
+      "sha256": "b446ac408e3e063c8a06c61727b892925ab70d5990492947badc26a7b77b62ab",
+      "bytes": 89974
+    },
+    "review_overlays/84e410ca3adf9fa9.png": {
+      "sha256": "ee323fa95e61e35a94c8151b43c172d1f201cdb96ca79914be4969918d7f7986",
+      "bytes": 71648
+    },
+    "review_overlays/876a77afd3b30232.png": {
+      "sha256": "2fbcb433c3d61b5032b2451342154d89747664e4e0882c25f245a1399d2cd356",
+      "bytes": 81717
+    },
+    "review_overlays/88e9e6b66d0303b0.png": {
+      "sha256": "2251e944f0e7fc6813e7019f22d510b4f0901ec0648963be7153e86c12204e6f",
+      "bytes": 56010
+    },
+    "review_overlays/9fd43af88b8a89f7.png": {
+      "sha256": "703737574a591e8ea7b54f1e091c894998bdb838560805000aa2e646b165bb4c",
+      "bytes": 105406
+    },
+    "review_overlays/ebdb3ee9f684c78c.png": {
+      "sha256": "8e328a614ad247f86cd93f969263af2a75867bef1c54f588bfeab3d75c9c098f",
+      "bytes": 92254
+    },
+    "review_overlays/fa779fe4d624f5ac.png": {
+      "sha256": "bc5e4ec683b200d036413e8e02072e142b278d1b90e8d70ad329988aed8d54eb",
+      "bytes": 77423
+    },
+    "run_logs/remaining.log": {
+      "sha256": "9cc6bcc31c728e4b6c8d411429be5eb79f94a595af4be310b9c7bd77dee5e254",
+      "bytes": 4440
+    },
+    "run_logs/tests.log": {
+      "sha256": "f9ad0060be4044295ce9ee94222355c468d1145deb6e424cac1023fdab21f231",
+      "bytes": 6229
+    },
+    "run_logs/val.log": {
+      "sha256": "a6b4ce52ec8cb45d0ab3aa11edda7c773b36f95a8976fa4f7e94f33828a1e1e4",
+      "bytes": 2929
+    },
+    "selection.json": {
+      "sha256": "c6e238b6b76bec7cd63c353af934be78499e108a593745f4a58c48cf563f7816",
+      "bytes": 15903
+    },
+    "test/candidate_provenance.json": {
+      "sha256": "9369b49cde6cda5108d7a5b83d1a9f9e15db276bff3d1b6f366032a451fd2ebb",
+      "bytes": 694
+    },
+    "test/candidates.jsonl": {
+      "sha256": "11e2ff389c6988a350b44dcae01c24bbd8c251f2b1b3850e632992c770c7bf6f",
+      "bytes": 835970
+    },
+    "test/radius_32/coverage.json": {
+      "sha256": "af0dea7f01005ac1f195792a972b52082b5c57f69026e81339574f9cd19bfdb0",
+      "bytes": 708
+    },
+    "test/radius_32/metrics.json": {
+      "sha256": "d5aefc1eb4968714b5c68aaae8fb57faa073eaa9ee3e11ad3cc2b78736f23d48",
+      "bytes": 2468
+    },
+    "test/radius_32/scores.jsonl": {
+      "sha256": "3a0828eed9963cc71d8b1f91db1edf72259d1745e12592eee5fb4f715939c120",
+      "bytes": 1958380
+    },
+    "test/radius_32/test_scores.csv": {
+      "sha256": "7b05d617d374d34a996ece1d6ec770c32109550bbb5ed1b0f5a5a34f89c8dd25",
+      "bytes": 31358
+    },
+    "test_scores.csv": {
+      "sha256": "7b05d617d374d34a996ece1d6ec770c32109550bbb5ed1b0f5a5a34f89c8dd25",
+      "bytes": 31358
+    },
+    "test_validation.json": {
+      "sha256": "3caded4c23115c95d1ae002b5b738bc7f225a0acd4916a0020d45a110ac8d1f7",
+      "bytes": 385
+    },
+    "train/candidate_provenance.json": {
+      "sha256": "81bff328d3a8e5bedd55e902c657626a3da6dbe471f1a86d51abbc1a23919328",
+      "bytes": 694
+    },
+    "train/candidates.jsonl": {
+      "sha256": "16b0cb33ecb640320c8f4b211361ce5d953cf3cb1403aa96afe192263ce8b15c",
+      "bytes": 3868032
+    },
+    "train/radius_32/coverage.json": {
+      "sha256": "7b60a25190a1f70085451c73923f8ea5755356f24a4baa699a129d483ac4b5ad",
+      "bytes": 726
+    },
+    "train/radius_32/scores.jsonl": {
+      "sha256": "a9b545fa035328c51bc2c953bd16bcf2f2ba80499adcb316dad9c622373c7280",
+      "bytes": 9116220
+    },
+    "train/radius_32/train_scores.csv": {
+      "sha256": "725b253b19fdc1ba873f73e8eb22861459771277933beecb84b3d4acf61cb774",
+      "bytes": 144120
+    },
+    "val/candidate_provenance.json": {
+      "sha256": "f54827bf721ace916af91bff282067db8e3110e4009f48518a8099f5616086f1",
+      "bytes": 694
+    },
+    "val/candidates.jsonl": {
+      "sha256": "d653c9d087c1be51eca28ec78c210e79d19393b67cadcd352dfe4c5e24c70d34",
+      "bytes": 740137
+    },
+    "val/radius_32/coverage.json": {
+      "sha256": "c7b72496cba0e62a5c2863b4f93475d043cb7fc743b18fb211b43f5dc27fac36",
+      "bytes": 708
+    },
+    "val/radius_32/metrics.json": {
+      "sha256": "68d5f9eb04c820972f022c58e7d166d6968016639a7498a91e8f9c4d6fd799c0",
+      "bytes": 2463
+    },
+    "val/radius_32/scores.jsonl": {
+      "sha256": "44747507ab9e55a01920832822f8215d7f9e5164dc61bf7e6c7d4878d8508dee",
+      "bytes": 1747484
+    },
+    "val/radius_32/val_scores.csv": {
+      "sha256": "c997e3b004f94c2590d57141863acd9e14425eb9b10599897a55141e723864ac",
+      "bytes": 28988
+    },
+    "val_comparison/L16_E16/protocol.json": {
+      "sha256": "c4117cbdf452084e9a5110c0967773a04f9164065c3b87413ddacfd97721bc6b",
+      "bytes": 2359
+    },
+    "val_comparison/L16_E16/val/candidate_provenance.json": {
+      "sha256": "f54827bf721ace916af91bff282067db8e3110e4009f48518a8099f5616086f1",
+      "bytes": 694
+    },
+    "val_comparison/L16_E16/val/candidates.jsonl": {
+      "sha256": "d653c9d087c1be51eca28ec78c210e79d19393b67cadcd352dfe4c5e24c70d34",
+      "bytes": 740137
+    },
+    "val_comparison/L16_E16/val/radius_32/coverage.json": {
+      "sha256": "c7b72496cba0e62a5c2863b4f93475d043cb7fc743b18fb211b43f5dc27fac36",
+      "bytes": 708
+    },
+    "val_comparison/L16_E16/val/radius_32/metrics.json": {
+      "sha256": "68d5f9eb04c820972f022c58e7d166d6968016639a7498a91e8f9c4d6fd799c0",
+      "bytes": 2463
+    },
+    "val_comparison/L16_E16/val/radius_32/scores.jsonl": {
+      "sha256": "44747507ab9e55a01920832822f8215d7f9e5164dc61bf7e6c7d4878d8508dee",
+      "bytes": 1747484
+    },
+    "val_comparison/L16_E16/val/radius_32/val_scores.csv": {
+      "sha256": "c997e3b004f94c2590d57141863acd9e14425eb9b10599897a55141e723864ac",
+      "bytes": 28988
+    },
+    "val_comparison/L16_E8/protocol.json": {
+      "sha256": "b1a7973ad9cdd24191e6164a41ea3695a9f28b96f26ee7875036b656a1e0cf98",
+      "bytes": 2359
+    },
+    "val_comparison/L16_E8/val/candidate_provenance.json": {
+      "sha256": "2423a1072a5feff187297499bf8034895433654bb23bb5b2a317709f151762df",
+      "bytes": 693
+    },
+    "val_comparison/L16_E8/val/candidates.jsonl": {
+      "sha256": "95da6ef7ac0ef3135d67fc67f6a759331c0745f115226b94db6468e0b915fe7b",
+      "bytes": 347588
+    },
+    "val_comparison/L16_E8/val/radius_32/coverage.json": {
+      "sha256": "e3324842003384abcd4503bf6cabe4246f0f41d45e554de7233e41a27b46e0fc",
+      "bytes": 706
+    },
+    "val_comparison/L16_E8/val/radius_32/metrics.json": {
+      "sha256": "4789bf473a61b54948e6de9507521410b8cce93945b1f1b7b2582b9ece500e19",
+      "bytes": 2461
+    },
+    "val_comparison/L16_E8/val/radius_32/scores.jsonl": {
+      "sha256": "6dbf9643453a3f8f7029f855631df37c44294731a5ceaebf708bbd442f1a81fd",
+      "bytes": 1015253
+    },
+    "val_comparison/L16_E8/val/radius_32/val_scores.csv": {
+      "sha256": "ce5d6c3ea6f1e78f04849f2a611af0946c004bee2a9e22168159a55e777e9ae1",
+      "bytes": 24814
+    },
+    "val_comparison/L32_E16/protocol.json": {
+      "sha256": "8467a6f7d9f815f4f1158cd375f4aa440dae16ce474c80ea91872876d91f6835",
+      "bytes": 2359
+    },
+    "val_comparison/L32_E16/val/candidate_provenance.json": {
+      "sha256": "e044670f82890a92fac5c332c7926b211c766edc7374471fbba5059aac65a4f3",
+      "bytes": 694
+    },
+    "val_comparison/L32_E16/val/candidates.jsonl": {
+      "sha256": "fe25d5fc8c29d260f641336b39c782b066cfc6c1978e42954eacbc15e5b66551",
+      "bytes": 153524
+    },
+    "val_comparison/L32_E16/val/radius_32/coverage.json": {
+      "sha256": "49addc529b5e2103da011abbac6a49f782119b0eb8262fc7368a465fb1741a0a",
+      "bytes": 665
+    },
+    "val_comparison/L32_E16/val/radius_32/metrics.json": {
+      "sha256": "947310a305bafb51f140e88ff575ca48aee74af3930fe5eb74a4d70cca95f486",
+      "bytes": 2459
+    },
+    "val_comparison/L32_E16/val/radius_32/scores.jsonl": {
+      "sha256": "49ce73b2bf81f821ab127fbab9ba976ecc57d08508acf7c4f160b9fd6afb9a0e",
+      "bytes": 676050
+    },
+    "val_comparison/L32_E16/val/radius_32/val_scores.csv": {
+      "sha256": "a02c6c7f570cc74e3bc33c9bf82bac2049ccedae60922f128eb0ee26488caf43",
+      "bytes": 22647
+    },
+    "val_comparison/L32_E8/protocol.json": {
+      "sha256": "53551e1cc538cff4315542b05b0daf579186b6941ebcde262654ef3904ddf43d",
+      "bytes": 2359
+    },
+    "val_comparison/L32_E8/val/candidate_provenance.json": {
+      "sha256": "48b6a1fd4bc3fb8e0bfe3e0d5acaa3dc26217112950fe643afad0023b0ad711b",
+      "bytes": 693
+    },
+    "val_comparison/L32_E8/val/candidates.jsonl": {
+      "sha256": "cc248d13753095a5b236741af2a8d4c5c157a4957a9075c1f519e3c481fa38b1",
+      "bytes": 107364
+    },
+    "val_comparison/L32_E8/val/radius_32/coverage.json": {
+      "sha256": "e0eb6eda624ef9515589489d2b795598b4e0e175e13769cac0e15d50d7f02953",
+      "bytes": 630
+    },
+    "val_comparison/L32_E8/val/radius_32/metrics.json": {
+      "sha256": "b4a05b344eb058bd9edbc3fd1abf09004289459ce28bd78db53a545cdacf10ef",
+      "bytes": 2418
+    },
+    "val_comparison/L32_E8/val/radius_32/scores.jsonl": {
+      "sha256": "ffdc4caa7958cf671bd88269651f1701658309e9c426c10be66280cec7ab3afb",
+      "bytes": 581688
+    },
+    "val_comparison/L32_E8/val/radius_32/val_scores.csv": {
+      "sha256": "1f02a2ae85a3c6d45acc8386bcb51dbf46a9b5330b64fe1f34e46abeb8fbb5a9",
+      "bytes": 21863
+    },
+    "val_review_contact_sheet.png": {
+      "sha256": "4022a4d970a79295d6f111c801b49f68564eb98f18e1893c5f1c8950bbc4a88f",
+      "bytes": 1114630
+    },
+    "val_review_notes.json": {
+      "sha256": "3b58e15b07a233c4fcf20fc32c3156ecc6d73eb17c5009c1afa6160bb172c75d",
+      "bytes": 844
+    },
+    "validation.json": {
+      "sha256": "914d2b88ab41f12748ee077685a2dca771f3cb30f3d2b4ad5758f708711bb679",
+      "bytes": 1133
+    }
+  },
+  "depth_archives": {},
+  "scores_csv_sha256": "2163896a940f4bd6efb071df2b304b9b490bb4b20983d3e0ea4fb23e6dda3f34",
+  "shared_depth": "../intersection_reproj/depth/"
+}
