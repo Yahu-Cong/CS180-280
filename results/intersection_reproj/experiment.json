@@ -1,0 +1,2413 @@
+{
+  "format_version": 1,
+  "method": "intersection_reproj",
+  "summary": {
+    "original_test": {
+      "split": "test",
+      "total_images": 1326,
+      "scored_images": 1325,
+      "unscored_images": 1,
+      "score_coverage": 0.9992458521870287,
+      "caption_groups_in_split": 218,
+      "caption_groups_with_scores": 218,
+      "unscored_by_source": {
+        "real": 0,
+        "sd21": 1,
+        "sdxl": 0,
+        "sd3": 0,
+        "dalle3": 0,
+        "midjourney6": 0
+      },
+      "positive_class": "generated",
+      "score_direction": "higher predicts generated",
+      "comparison": "each generator against all scored real images in this split",
+      "bootstrap_unit": "caption group; all scored image instances in a sampled group are retained",
+      "bootstrap_iterations": 1000,
+      "bootstrap_seed": 180,
+      "per_generator": {
+        "sd21": {
+          "auroc": 0.5032085561497326,
+          "real_images": 221,
+          "generated_images": 220,
+          "unscored_real_images": 0,
+          "unscored_generated_images": 1,
+          "ci95": [
+            0.44236854226790095,
+            0.5564186339031627
+          ],
+          "valid_bootstrap_resamples": 1000
+        },
+        "sdxl": {
+          "auroc": 0.47613685223480273,
+          "real_images": 221,
+          "generated_images": 221,
+          "unscored_real_images": 0,
+          "unscored_generated_images": 0,
+          "ci95": [
+            0.42419614309557796,
+            0.5290002858263229
+          ],
+          "valid_bootstrap_resamples": 1000
+        },
+        "sd3": {
+          "auroc": 0.4359452099670359,
+          "real_images": 221,
+          "generated_images": 221,
+          "unscored_real_images": 0,
+          "unscored_generated_images": 0,
+          "ci95": [
+            0.38263479735832145,
+            0.4921940438041956
+          ],
+          "valid_bootstrap_resamples": 1000
+        },
+        "dalle3": {
+          "auroc": 0.546569480559366,
+          "real_images": 221,
+          "generated_images": 221,
+          "unscored_real_images": 0,
+          "unscored_generated_images": 0,
+          "ci95": [
+            0.4934721188843532,
+            0.6018305084162805
+          ],
+          "valid_bootstrap_resamples": 1000
+        },
+        "midjourney6": {
+          "auroc": 0.49235273643045796,
+          "real_images": 221,
+          "generated_images": 221,
+          "unscored_real_images": 0,
+          "unscored_generated_images": 0,
+          "ci95": [
+            0.4411694214876033,
+            0.5442811445453767
+          ],
+          "valid_bootstrap_resamples": 1000
+        }
+      },
+      "pooled": {
+        "auroc": 0.49084256706827906,
+        "definition": "arithmetic mean of the five per-generator AUROCs",
+        "ci95": [
+          0.4503880010954357,
+          0.5324572887814351
+        ],
+        "valid_bootstrap_resamples": 1000
+      }
+    },
+    "flux": {
+      "all_test_real": {
+        "auroc": 0.5029442757081758,
+        "ci95": [
+          0.4500284102289202,
+          0.5566049812764783
+        ],
+        "sources": {
+          "real": {
+            "total": 221,
+            "scored": 221
+          },
+          "flux": {
+            "total": 220,
+            "scored": 219
+          }
+        },
+        "caption_groups": 218,
+        "bootstrap_iterations": 1000,
+        "bootstrap_seed": 180,
+        "bootstrap_unit": "caption group",
+        "valid_bootstrap_resamples": 1000,
+        "score_direction": "higher predicts generated; unchanged from original method",
+        "positive_class": "flux",
+        "pooled_definition": "not pooled; one held-out generator"
+      },
+      "available_pairs": {
+        "auroc": 0.5044209215442093,
+        "ci95": [
+          0.45321544268212943,
+          0.5571407748391216
+        ],
+        "sources": {
+          "real": {
+            "total": 220,
+            "scored": 220
+          },
+          "flux": {
+            "total": 220,
+            "scored": 219
+          }
+        },
+        "caption_groups": 217,
+        "bootstrap_iterations": 1000,
+        "bootstrap_seed": 180,
+        "bootstrap_unit": "caption group",
+        "valid_bootstrap_resamples": 1000,
+        "score_direction": "higher predicts generated; unchanged from original method",
+        "positive_class": "flux",
+        "pooled_definition": "not pooled; one held-out generator"
+      }
+    },
+    "score_direction": "Higher predicts generated; no score changes during cleanup",
+    "scores_table": "scores.csv; cohort=original or flux; missing scores stay blank",
+    "historical_metadata": "documents retains original file names and run-time hashes; historical report/code hashes are not claims about current files",
+    "coverage": {
+      "train": {
+        "images": 6072,
+        "scored": 6061
+      },
+      "val": {
+        "images": 1254,
+        "scored": 1253
+      },
+      "test": {
+        "images": 1326,
+        "scored": 1325
+      },
+      "flux": {
+        "images": 220,
+        "scored": 219
+      }
+    }
+  },
+  "documents": {
+    "_historical/execution_provenance.json": {
+      "python": "3.12.13",
+      "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "environment": "/tmp/cocoai-full-gpu-env (isolated venv; existing CUDA torch inherited, inference dependencies overridden locally)",
+      "packages": {
+        "torch": "2.12.0.dev20260407+cu128",
+        "torchvision": "0.27.0.dev20260407+cu128",
+        "transformers": "4.57.3",
+        "geocalib": "1.0",
+        "kornia": "0.7.4",
+        "numpy": "2.5.5",
+        "Pillow": "12.2.0",
+        "opencv-python": "5.1.0.95",
+        "matplotlib": "3.11.2"
+      },
+      "random_seed": 180,
+      "geometry_workers": 6,
+      "gpu_inference_threads": 4,
+      "OPENBLAS_NUM_THREADS": 1,
+      "precision": "float32",
+      "model_downloads_during_inference": false,
+      "full_command": "OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python -m plane_reprojection.full_experiment --resume-prepared --output results/general_corners/full --depth-model ../models/depth-anything-v2-metric-indoor-small --geocalib-weights ../models/geocalib-pinhole.tar --device cuda --threads 4",
+      "scoring_code_note": "Inference and scoring rules were frozen before full results. During inference only the plot title/legend was clarified. After inference the overlay display was limited to the first accepted RGB-length-ranked edge, and integrity/report code and comments were completed. No candidate, score, geometric threshold, model or metric was changed by those presentation edits.",
+      "code_sha256_during_full_run": {
+        "candidates.py": "c79a05fbd65d7f2829f834df85e847d785bf7230edb95c034fecc17e83bc488f",
+        "geometry.py": "f4384287787d17f9cd2c6fd73750fb76b4b4e5763ce59850b47bed7981cff8b9",
+        "full_experiment.py": "5db17e00d1bfa492ddbf154cb3f6da4c3e3c28faf911960aab74b79d22f92569",
+        "evaluate.py": "06bb42f04520df0c94d23c995ccae0349d047fa5ccfb86d948f98f9e9faddfbf",
+        "report_full.py": "7281e99d86176744f79d7467858df45170af1eed5b4a21585a1b90ece77e72f1",
+        "dataset.py": "bb0540071dec5a875c5ebc8b8a1d7f4be1d19cec62fcba1d7b05f035aef24bfe",
+        "GENERAL_CORNERS_PROTOCOL.md": "0037b84b8c03ec1bce2a5fbb5a9d4cbccb9cee2382a9f597958862036a069772"
+      },
+      "final_code_sha256": {
+        "candidates.py": "c79a05fbd65d7f2829f834df85e847d785bf7230edb95c034fecc17e83bc488f",
+        "geometry.py": "f4384287787d17f9cd2c6fd73750fb76b4b4e5763ce59850b47bed7981cff8b9",
+        "full_experiment.py": "106acb8854c58189288238b0e09105b3ca2e1408a43f17a0035d8f7a8d560922",
+        "evaluate.py": "06bb42f04520df0c94d23c995ccae0349d047fa5ccfb86d948f98f9e9faddfbf",
+        "report_full.py": "80279bf25c3b030757ecf95fef7910bf6ebca324aefc8acf5a6ce605f1906504",
+        "dataset.py": "bb0540071dec5a875c5ebc8b8a1d7f4be1d19cec62fcba1d7b05f035aef24bfe",
+        "GENERAL_CORNERS_PROTOCOL.md": "0037b84b8c03ec1bce2a5fbb5a9d4cbccb9cee2382a9f597958862036a069772"
+      },
+      "protocol_evaluation": {
+        "date": "2026-12-03",
+        "protocol": "../../evaluation_protocol.md",
+        "status": "exploratory; train, val and test were viewed, and val-based configuration selection is not documented",
+        "model_inference_rerun": false,
+        "basis": "Metrics are computed from the saved full-run image scores; all score files and archived depth/intrinsics caches passed integrity verification.",
+        "metrics": "per-generator AUROC against all scored real images; pooled arithmetic mean of five AUROCs; 1,000 caption-group bootstrap resamples; seed 180",
+        "evaluation_code_sha256": {
+          "evaluation_protocol.md": "225dd724950649b04fc2fd059ebcec9a7cc59aebaa813cdadd11af0ec04bfe57",
+          "protocol_evaluate.py": "babbb4460b2c4a3419833a7c86efb27ff722a4d79f7540b8247aeb298edbf69d",
+          "full_experiment.py": "c38cdd66d574b91378035001b3161c5a5b9c452d6f435fb0ea6dc5204620a55f",
+          "report_full.py": "34e3072acc65d233da67b9153803ba19a4909aebe8d7b936852a081a885942d6"
+        },
+        "current_document_sha256": {
+          "protocol_snapshot.md": "aaa1734782b93000709c2dbeee9964cf13c506ced3396df0b5969a03f57945c3",
+          "EXPERIMENT_REPORT_ZH.md": "7db6d17bb7472b47cd4a9e42229637f8885664c59df925117495a6b7c2c63ce4",
+          "REPORT_ZH.md": "1f2241d1aa36e3e79d64f2105dbb7ea3b9ab4627459a7d8878d3653f8697582e",
+          "README.md": "27b26fce2f8554edbf5e372fa3c6f7f63e558ec31f07180c2460aefcfc9f9583"
+        },
+        "current_report_sha256": "1f2241d1aa36e3e79d64f2105dbb7ea3b9ab4627459a7d8878d3653f8697582e",
+        "test_metrics_sha256": "3278c7ae4a9a69d82259bb3f723ba17130c3d0de04a91c0f1948b77390d79083",
+        "test_scores_csv_sha256": "52981975bdbf5b675f8d277c016f2b6a526b0c0a1cfcb9fb0043535350a34e96",
+        "validated_score_files_sha256": {
+          "train": "d0e28cbcbff570f5c8ec79d154487f883bf941f0652b10f1602bb1d110968b16",
+          "val": "6537a01cee6140fa4af14273f2cf84ac8eda4cc006aa660b6c25d71c1e639164",
+          "test": "e224b2c5c7a5f7f6e298b6b0f28c262f02644a6f8db410cedfd0514645fa8cc0"
+        },
+        "cache_validation": "train: verified; val: verified; test: verified"
+      }
+    },
+    "completion.json": {
+      "completed_at_utc": "2026-12-03T11:32:35.648294+00:00",
+      "full_dataset": true,
+      "image_count": 8652,
+      "split_scored": {
+        "train": 6061,
+        "val": 1253,
+        "test": 1325
+      },
+      "model_provenance": {
+        "depth_weights_sha256": "e990eb82fbf11b05b7813261196a2b841bdcf5a05f64396724a8987fa90504a3",
+        "calibration_sha256": "86d6aeacd8bbd974c59ce39f61854e00d36911c732ad89be471476fd708722ac",
+        "depth_model": "/mnt/d/学习/05.课程/2026秋/COMPSCI 180 - Intro to Computer Vision and Computational Photography/Project Final/models/depth-anything-v2-metric-indoor-small",
+        "model_config": {
+          "_commit_hash": null,
+          "architectures": [
+            "DepthAnythingForDepthEstimation"
+          ],
+          "backbone": null,
+          "backbone_config": {
+            "architectures": [
+              "Dinov2Model"
+            ],
+            "hidden_size": 384,
+            "image_size": 518,
+            "model_type": "dinov2",
+            "num_attention_heads": 6,
+            "out_features": [
+              "stage3",
+              "stage6",
+              "stage9",
+              "stage12"
+            ],
+            "out_indices": [
+              3,
+              6,
+              9,
+              12
+            ],
+            "patch_size": 14,
+            "reshape_hidden_states": false,
+            "torch_dtype": "float32"
+          },
+          "backbone_kwargs": null,
+          "depth_estimation_type": "metric",
+          "fusion_hidden_size": 64,
+          "head_hidden_size": 32,
+          "head_in_index": -1,
+          "initializer_range": 0.02,
+          "max_depth": 20,
+          "model_type": "depth_anything",
+          "neck_hidden_sizes": [
+            48,
+            96,
+            192,
+            384
+          ],
+          "patch_size": 14,
+          "reassemble_factors": [
+            4,
+            2,
+            1,
+            0.5
+          ],
+          "reassemble_hidden_size": 384,
+          "torch_dtype": "float32",
+          "transformers_version": null,
+          "use_pretrained_backbone": false,
+          "use_timm_backbone": false
+        },
+        "device": "cuda",
+        "device_name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+        "torch": "2.12.0.dev20260407+cu128",
+        "threads": 4,
+        "seed_per_image": 180,
+        "depth_convention": "optical-axis z; metric indoor model",
+        "dtype": "float32"
+      }
+    },
+    "dataset_audit.json": {
+      "dataset_format": "cocoai_indoor_split_v1",
+      "metadata_sha256": "fecd54c11119930b5576deae071e59a2402595acc8b9ee9c9e543be46191d751",
+      "records": 8652,
+      "caption_groups": 1424,
+      "by_split": {
+        "train": 6072,
+        "val": 1254,
+        "test": 1326
+      },
+      "by_split_source": {
+        "test/dalle3": 221,
+        "test/midjourney6": 221,
+        "test/real": 221,
+        "test/sd21": 221,
+        "test/sd3": 221,
+        "test/sdxl": 221,
+        "train/dalle3": 1012,
+        "train/midjourney6": 1012,
+        "train/real": 1012,
+        "train/sd21": 1012,
+        "train/sd3": 1012,
+        "train/sdxl": 1012,
+        "val/dalle3": 209,
+        "val/midjourney6": 209,
+        "val/real": 209,
+        "val/sd21": 209,
+        "val/sd3": 209,
+        "val/sdxl": 209
+      },
+      "caption_groups_by_split": {
+        "train": 999,
+        "val": 207,
+        "test": 218
+      },
+      "caption_group_size_counts": {
+        "6": 1409,
+        "12": 13,
+        "18": 1,
+        "24": 1
+      },
+      "instance_counts": {
+        "0": 8544,
+        "1": 90,
+        "2": 12,
+        "3": 6
+      },
+      "original_split_counts": {
+        "train": 7074,
+        "validation": 1578
+      },
+      "caption_text_available": false,
+      "hash_rule_verification": "bucket assignments checked; caption text absent, so SHA-1 and lexicographic exception choice cannot be recomputed",
+      "hash_split_exceptions": [
+        {
+          "caption_group": "c0522",
+          "caption_bucket": 49,
+          "hash_split": "train",
+          "actual_split": "test"
+        },
+        {
+          "caption_group": "c0593",
+          "caption_bucket": 31,
+          "hash_split": "train",
+          "actual_split": "test"
+        },
+        {
+          "caption_group": "c0783",
+          "caption_bucket": 91,
+          "hash_split": "test",
+          "actual_split": "train"
+        },
+        {
+          "caption_group": "c0987",
+          "caption_bucket": 44,
+          "hash_split": "train",
+          "actual_split": "val"
+        },
+        {
+          "caption_group": "c1006",
+          "caption_bucket": 71,
+          "hash_split": "val",
+          "actual_split": "train"
+        },
+        {
+          "caption_group": "c1243",
+          "caption_bucket": 61,
+          "hash_split": "train",
+          "actual_split": "test"
+        }
+      ],
+      "image_dimensions": {
+        "256x256": 8652
+      },
+      "image_formats": {
+        "JPEG": 8652
+      },
+      "image_modes": {
+        "RGB": 8652
+      },
+      "image_bytes": 220981046,
+      "unique_image_sha256": 8645,
+      "duplicate_image_sets": [
+        {
+          "sha256": "029ea9f0ad5e9345a1e92f2f1ac82abd1cdc29cc279e79027da6be72f1244081",
+          "paths": [
+            "train/c0975/midjourney_0.jpg",
+            "train/c1006/midjourney_0.jpg"
+          ],
+          "splits": [
+            "train"
+          ],
+          "caption_groups": [
+            "c0975",
+            "c1006"
+          ]
+        },
+        {
+          "sha256": "1caf7012a641fb23a9f69306583157d2b16896a69156e3c3b7dcd9635412da26",
+          "paths": [
+            "train/c0139/midjourney_0.jpg",
+            "train/c0783/midjourney_0.jpg"
+          ],
+          "splits": [
+            "train"
+          ],
+          "caption_groups": [
+            "c0139",
+            "c0783"
+          ]
+        },
+        {
+          "sha256": "43a6bd7827a06e51b257963dbe7b3aadaeb613f0129847729963bb9b2c9ccdd4",
+          "paths": [
+            "train/c0012/midjourney_0.jpg",
+            "train/c1144/midjourney_0.jpg"
+          ],
+          "splits": [
+            "train"
+          ],
+          "caption_groups": [
+            "c0012",
+            "c1144"
+          ]
+        },
+        {
+          "sha256": "62c750b97f69807ff7eb623c7f8fd441f2823bcd438e96cdf87e5db18d42204e",
+          "paths": [
+            "test/c0429/midjourney_0.jpg",
+            "test/c0522/midjourney_0.jpg",
+            "test/c0593/midjourney_0.jpg"
+          ],
+          "splits": [
+            "test"
+          ],
+          "caption_groups": [
+            "c0429",
+            "c0522",
+            "c0593"
+          ]
+        },
+        {
+          "sha256": "deba27c010f2c79196470cc50dba9086edad82e35f5ffa90e5e3db687bf0694b",
+          "paths": [
+            "test/c1211/midjourney_0.jpg",
+            "test/c1243/midjourney_0.jpg"
+          ],
+          "splits": [
+            "test"
+          ],
+          "caption_groups": [
+            "c1211",
+            "c1243"
+          ]
+        },
+        {
+          "sha256": "f46ac56782f0004c5bced2694482aa556535d5078286e1491b729ecc6dd079c3",
+          "paths": [
+            "val/c0152/midjourney_0.jpg",
+            "val/c0987/midjourney_0.jpg"
+          ],
+          "splits": [
+            "val"
+          ],
+          "caption_groups": [
+            "c0152",
+            "c0987"
+          ]
+        }
+      ],
+      "duplicate_image_records": 13,
+      "extra_duplicate_copies": 7,
+      "cross_split_duplicate_sets": [],
+      "caption_group_overlap": {
+        "train/val": 0,
+        "train/test": 0,
+        "val/test": 0
+      },
+      "missing_files": [],
+      "unlisted_files": [],
+      "image_errors": [],
+      "ignored_non_image_files": [],
+      "valid": true
+    },
+    "flux/coverage.json": {
+      "images": 220,
+      "scored": 219,
+      "image_statuses": {
+        "ok": 219,
+        "quality_rejected": 1
+      },
+      "candidate_rejections": {
+        "nearly_parallel_planes": 492,
+        "depth_discontinuity_possible_occlusion": 362,
+        "poor_plane_consensus": 30
+      }
+    },
+    "flux/inference.json": {
+      "inference": {
+        "depth_weights_sha256": "e990eb82fbf11b05b7813261196a2b841bdcf5a05f64396724a8987fa90504a3",
+        "calibration_sha256": "86d6aeacd8bbd974c59ce39f61854e00d36911c732ad89be471476fd708722ac",
+        "depth_model": "/mnt/d/学习/05.课程/2026秋/COMPSCI 180 - Intro to Computer Vision and Computational Photography/Project Final/models/depth-anything-v2-metric-indoor-small",
+        "model_config": {
+          "_commit_hash": null,
+          "architectures": [
+            "DepthAnythingForDepthEstimation"
+          ],
+          "backbone": null,
+          "backbone_config": {
+            "architectures": [
+              "Dinov2Model"
+            ],
+            "hidden_size": 384,
+            "image_size": 518,
+            "model_type": "dinov2",
+            "num_attention_heads": 6,
+            "out_features": [
+              "stage3",
+              "stage6",
+              "stage9",
+              "stage12"
+            ],
+            "out_indices": [
+              3,
+              6,
+              9,
+              12
+            ],
+            "patch_size": 14,
+            "reshape_hidden_states": false,
+            "torch_dtype": "float32"
+          },
+          "backbone_kwargs": null,
+          "depth_estimation_type": "metric",
+          "fusion_hidden_size": 64,
+          "head_hidden_size": 32,
+          "head_in_index": -1,
+          "initializer_range": 0.02,
+          "max_depth": 20,
+          "model_type": "depth_anything",
+          "neck_hidden_sizes": [
+            48,
+            96,
+            192,
+            384
+          ],
+          "patch_size": 14,
+          "reassemble_factors": [
+            4,
+            2,
+            1,
+            0.5
+          ],
+          "reassemble_hidden_size": 384,
+          "torch_dtype": "float32",
+          "transformers_version": null,
+          "use_pretrained_backbone": false,
+          "use_timm_backbone": false
+        },
+        "device": "cuda",
+        "device_name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+        "torch": "2.12.0.dev20260407+cu128",
+        "threads": 4,
+        "seed_per_image": 180,
+        "depth_convention": "optical-axis z; metric indoor model",
+        "dtype": "float32"
+      },
+      "fingerprint": "c9df36346b82f620967ec7c79dd080aa1363d9554d9f8eb5c4b5c23c23ac8123",
+      "completed_at_utc": "2026-12-08T18:12:21.775031+00:00",
+      "images": 220,
+      "shared_cache_for_both_methods": true
+    },
+    "flux/metrics.json": {
+      "all_test_real": {
+        "auroc": 0.5029442757081758,
+        "ci95": [
+          0.4500284102289202,
+          0.5566049812764783
+        ],
+        "sources": {
+          "real": {
+            "total": 221,
+            "scored": 221
+          },
+          "flux": {
+            "total": 220,
+            "scored": 219
+          }
+        },
+        "caption_groups": 218,
+        "bootstrap_iterations": 1000,
+        "bootstrap_seed": 180,
+        "bootstrap_unit": "caption group",
+        "valid_bootstrap_resamples": 1000,
+        "score_direction": "higher predicts generated; unchanged from original method",
+        "positive_class": "flux",
+        "pooled_definition": "not pooled; one held-out generator"
+      },
+      "available_pairs": {
+        "auroc": 0.5044209215442093,
+        "ci95": [
+          0.45321544268212943,
+          0.5571407748391216
+        ],
+        "sources": {
+          "real": {
+            "total": 220,
+            "scored": 220
+          },
+          "flux": {
+            "total": 220,
+            "scored": 219
+          }
+        },
+        "caption_groups": 217,
+        "bootstrap_iterations": 1000,
+        "bootstrap_seed": 180,
+        "bootstrap_unit": "caption group",
+        "valid_bootstrap_resamples": 1000,
+        "score_direction": "higher predicts generated; unchanged from original method",
+        "positive_class": "flux",
+        "pooled_definition": "not pooled; one held-out generator"
+      }
+    },
+    "flux/protocol.json": {
+      "registered_at_utc": "2026-12-08T18:10:15.370674+00:00",
+      "method": "edge",
+      "generated_images": 220,
+      "caption_groups": 217,
+      "missing_generation": [
+        "c1409_0"
+      ],
+      "primary_comparison": "all 221 original test real images",
+      "secondary_comparison": "220 real records whose caption instance has a supplied FLUX image",
+      "original_five_generator_pooled_unchanged": true,
+      "tuned_on_flux": false,
+      "candidates": {
+        "max_edges": 12,
+        "min_length": 32.0,
+        "trim_fraction": 0.1,
+        "inner_distance": 6.0,
+        "outer_distance": 18.0,
+        "min_region_pixels": 80,
+        "max_depth_jump": 0.1,
+        "opencv": "5.1.0",
+        "detector": "LSD_REFINE_STD",
+        "selection": "RGB length only, never score",
+        "semantic_verification": false
+      },
+      "geometry": {
+        "seed": 180,
+        "iterations": 256,
+        "max_points": 2000,
+        "min_points": 80,
+        "distance_fraction": 0.015,
+        "min_inlier_fraction": 0.6,
+        "min_angle_degrees": 8.0,
+        "edge_gap_pixels": 5.0,
+        "edge_samples": 101
+      },
+      "radius": null,
+      "manifest_sha256": "2ca28487cb1fafe9d8c5124d9e23bdb32359ac0d283eef7f6950cc4430208583",
+      "candidates_sha256": "2a9012b62b7937e4775735ce43b4299e61a08f426914231e2488af5699597621",
+      "opencv": "5.1.0",
+      "numpy": "2.5.5",
+      "python": "3.12.13",
+      "candidate_input": "RGB only; frozen before FLUX depth/score calculation",
+      "original_real_scores_sha256": "e224b2c5c7a5f7f6e298b6b0f28c262f02644a6f8db410cedfd0514645fa8cc0"
+    },
+    "flux/validation.json": {
+      "all_checks_passed": true,
+      "images": 220,
+      "score_sha256": "4f5d13b7ef49c43427828927db03665066a512cd22737b89fff0749c90eb6607",
+      "candidates_sha256": "2a9012b62b7937e4775735ce43b4299e61a08f426914231e2488af5699597621",
+      "original_real_scores_sha256": "e224b2c5c7a5f7f6e298b6b0f28c262f02644a6f8db410cedfd0514645fa8cc0",
+      "shared_inference_fingerprint": "c9df36346b82f620967ec7c79dd080aa1363d9554d9f8eb5c4b5c23c23ac8123",
+      "code_sha256": {
+        "flux_experiment.py": "30f4ce82fd31d77d26572259c32904d93db55dbbef788be13d021baf3b6dc64e",
+        "candidates.py": "c79a05fbd65d7f2829f834df85e847d785bf7230edb95c034fecc17e83bc488f",
+        "vertex_faces.py": "d9ab23d98c91b86f4446e15e1611cd90f9e2629f305fe8823b280bc6d36534d9",
+        "geometry.py": "f4384287787d17f9cd2c6fd73750fb76b4b4e5763ce59850b47bed7981cff8b9"
+      },
+      "tests_passed": 50,
+      "reports": {
+        "ZH": "545664a7e46228eb9d78c99d3e0732d9ef4f0d7705d860abbd4a7254e7ae8e3e",
+        "EN": "3e0a2075aa67da10b03e35ad097da8224c1b0913d0e074e0dfae65e3635eea7e"
+      }
+    },
+    "protocol_evaluation/metrics.json": {
+      "split": "test",
+      "total_images": 1326,
+      "scored_images": 1325,
+      "unscored_images": 1,
+      "score_coverage": 0.9992458521870287,
+      "caption_groups_in_split": 218,
+      "caption_groups_with_scores": 218,
+      "unscored_by_source": {
+        "real": 0,
+        "sd21": 1,
+        "sdxl": 0,
+        "sd3": 0,
+        "dalle3": 0,
+        "midjourney6": 0
+      },
+      "positive_class": "generated",
+      "score_direction": "higher predicts generated",
+      "comparison": "each generator against all scored real images in this split",
+      "bootstrap_unit": "caption group; all scored image instances in a sampled group are retained",
+      "bootstrap_iterations": 1000,
+      "bootstrap_seed": 180,
+      "per_generator": {
+        "sd21": {
+          "auroc": 0.5032085561497326,
+          "real_images": 221,
+          "generated_images": 220,
+          "unscored_real_images": 0,
+          "unscored_generated_images": 1,
+          "ci95": [
+            0.44236854226790095,
+            0.5564186339031627
+          ],
+          "valid_bootstrap_resamples": 1000
+        },
+        "sdxl": {
+          "auroc": 0.47613685223480273,
+          "real_images": 221,
+          "generated_images": 221,
+          "unscored_real_images": 0,
+          "unscored_generated_images": 0,
+          "ci95": [
+            0.42419614309557796,
+            0.5290002858263229
+          ],
+          "valid_bootstrap_resamples": 1000
+        },
+        "sd3": {
+          "auroc": 0.4359452099670359,
+          "real_images": 221,
+          "generated_images": 221,
+          "unscored_real_images": 0,
+          "unscored_generated_images": 0,
+          "ci95": [
+            0.38263479735832145,
+            0.4921940438041956
+          ],
+          "valid_bootstrap_resamples": 1000
+        },
+        "dalle3": {
+          "auroc": 0.546569480559366,
+          "real_images": 221,
+          "generated_images": 221,
+          "unscored_real_images": 0,
+          "unscored_generated_images": 0,
+          "ci95": [
+            0.4934721188843532,
+            0.6018305084162805
+          ],
+          "valid_bootstrap_resamples": 1000
+        },
+        "midjourney6": {
+          "auroc": 0.49235273643045796,
+          "real_images": 221,
+          "generated_images": 221,
+          "unscored_real_images": 0,
+          "unscored_generated_images": 0,
+          "ci95": [
+            0.4411694214876033,
+            0.5442811445453767
+          ],
+          "valid_bootstrap_resamples": 1000
+        }
+      },
+      "pooled": {
+        "auroc": 0.49084256706827906,
+        "definition": "arithmetic mean of the five per-generator AUROCs",
+        "ci95": [
+          0.4503880010954357,
+          0.5324572887814351
+        ],
+        "valid_bootstrap_resamples": 1000
+      }
+    },
+    "split_metrics.json": {
+      "train": {
+        "coverage": {
+          "real": {
+            "total": 1012,
+            "annotated_eligible": 1012,
+            "scored": 1012,
+            "coverage": 1.0,
+            "status_counts": {
+              "ok": 1012
+            }
+          },
+          "sd21": {
+            "total": 1012,
+            "annotated_eligible": 1010,
+            "scored": 1008,
+            "coverage": 0.9960474308300395,
+            "status_counts": {
+              "ok": 1008,
+              "quality_rejected": 2,
+              "no_rgb_candidates": 2
+            }
+          },
+          "sdxl": {
+            "total": 1012,
+            "annotated_eligible": 1012,
+            "scored": 1010,
+            "coverage": 0.9980237154150198,
+            "status_counts": {
+              "ok": 1010,
+              "quality_rejected": 2
+            }
+          },
+          "sd3": {
+            "total": 1012,
+            "annotated_eligible": 1012,
+            "scored": 1012,
+            "coverage": 1.0,
+            "status_counts": {
+              "ok": 1012
+            }
+          },
+          "dalle3": {
+            "total": 1012,
+            "annotated_eligible": 1012,
+            "scored": 1011,
+            "coverage": 0.9990118577075099,
+            "status_counts": {
+              "ok": 1011,
+              "quality_rejected": 1
+            }
+          },
+          "midjourney6": {
+            "total": 1012,
+            "annotated_eligible": 1010,
+            "scored": 1008,
+            "coverage": 0.9960474308300395,
+            "status_counts": {
+              "ok": 1008,
+              "no_rgb_candidates": 2,
+              "quality_rejected": 2
+            }
+          }
+        },
+        "annotation_semantics": "eligible means at least one automatic RGB candidate, not verified physical corner",
+        "candidate_settings": {
+          "max_edges": 12,
+          "min_length": 32.0,
+          "trim_fraction": 0.1,
+          "inner_distance": 6.0,
+          "outer_distance": 18.0,
+          "min_region_pixels": 80,
+          "max_depth_jump": 0.1,
+          "opencv": "5.1.0",
+          "detector": "LSD_REFINE_STD",
+          "selection": "RGB length only, never score",
+          "semantic_verification": false
+        },
+        "images_with_rgb_candidates": 6068,
+        "images_passing_geometry_before_continuity": 6065,
+        "edge_rejection_reasons": {
+          "nearly_parallel_planes": 13090,
+          "depth_discontinuity_possible_occlusion": 8920,
+          "poor_plane_consensus": 442,
+          "collinear_surface_samples": 3
+        }
+      },
+      "val": {
+        "coverage": {
+          "real": {
+            "total": 209,
+            "annotated_eligible": 209,
+            "scored": 209,
+            "coverage": 1.0,
+            "status_counts": {
+              "ok": 209
+            }
+          },
+          "sd21": {
+            "total": 209,
+            "annotated_eligible": 209,
+            "scored": 209,
+            "coverage": 1.0,
+            "status_counts": {
+              "ok": 209
+            }
+          },
+          "sdxl": {
+            "total": 209,
+            "annotated_eligible": 209,
+            "scored": 209,
+            "coverage": 1.0,
+            "status_counts": {
+              "ok": 209
+            }
+          },
+          "sd3": {
+            "total": 209,
+            "annotated_eligible": 209,
+            "scored": 209,
+            "coverage": 1.0,
+            "status_counts": {
+              "ok": 209
+            }
+          },
+          "dalle3": {
+            "total": 209,
+            "annotated_eligible": 209,
+            "scored": 209,
+            "coverage": 1.0,
+            "status_counts": {
+              "ok": 209
+            }
+          },
+          "midjourney6": {
+            "total": 209,
+            "annotated_eligible": 209,
+            "scored": 208,
+            "coverage": 0.9952153110047847,
+            "status_counts": {
+              "ok": 208,
+              "quality_rejected": 1
+            }
+          }
+        },
+        "annotation_semantics": "eligible means at least one automatic RGB candidate, not verified physical corner",
+        "candidate_settings": {
+          "max_edges": 12,
+          "min_length": 32.0,
+          "trim_fraction": 0.1,
+          "inner_distance": 6.0,
+          "outer_distance": 18.0,
+          "min_region_pixels": 80,
+          "max_depth_jump": 0.1,
+          "opencv": "5.1.0",
+          "detector": "LSD_REFINE_STD",
+          "selection": "RGB length only, never score",
+          "semantic_verification": false
+        },
+        "images_with_rgb_candidates": 1254,
+        "images_passing_geometry_before_continuity": 1254,
+        "edge_rejection_reasons": {
+          "nearly_parallel_planes": 2759,
+          "depth_discontinuity_possible_occlusion": 1809,
+          "poor_plane_consensus": 93
+        }
+      },
+      "test": {
+        "coverage": {
+          "real": {
+            "total": 221,
+            "annotated_eligible": 221,
+            "scored": 221,
+            "coverage": 1.0,
+            "status_counts": {
+              "ok": 221
+            }
+          },
+          "sd21": {
+            "total": 221,
+            "annotated_eligible": 221,
+            "scored": 220,
+            "coverage": 0.995475113122172,
+            "status_counts": {
+              "ok": 220,
+              "quality_rejected": 1
+            }
+          },
+          "sdxl": {
+            "total": 221,
+            "annotated_eligible": 221,
+            "scored": 221,
+            "coverage": 1.0,
+            "status_counts": {
+              "ok": 221
+            }
+          },
+          "sd3": {
+            "total": 221,
+            "annotated_eligible": 221,
+            "scored": 221,
+            "coverage": 1.0,
+            "status_counts": {
+              "ok": 221
+            }
+          },
+          "dalle3": {
+            "total": 221,
+            "annotated_eligible": 221,
+            "scored": 221,
+            "coverage": 1.0,
+            "status_counts": {
+              "ok": 221
+            }
+          },
+          "midjourney6": {
+            "total": 221,
+            "annotated_eligible": 221,
+            "scored": 221,
+            "coverage": 1.0,
+            "status_counts": {
+              "ok": 221
+            }
+          }
+        },
+        "protocol_evaluation": {
+          "split": "test",
+          "total_images": 1326,
+          "scored_images": 1325,
+          "unscored_images": 1,
+          "score_coverage": 0.9992458521870287,
+          "caption_groups_in_split": 218,
+          "caption_groups_with_scores": 218,
+          "unscored_by_source": {
+            "real": 0,
+            "sd21": 1,
+            "sdxl": 0,
+            "sd3": 0,
+            "dalle3": 0,
+            "midjourney6": 0
+          },
+          "positive_class": "generated",
+          "score_direction": "higher predicts generated",
+          "comparison": "each generator against all scored real images in this split",
+          "bootstrap_unit": "caption group; all scored image instances in a sampled group are retained",
+          "bootstrap_iterations": 1000,
+          "bootstrap_seed": 180,
+          "per_generator": {
+            "sd21": {
+              "auroc": 0.5032085561497326,
+              "real_images": 221,
+              "generated_images": 220,
+              "unscored_real_images": 0,
+              "unscored_generated_images": 1,
+              "ci95": [
+                0.44236854226790095,
+                0.5564186339031627
+              ],
+              "valid_bootstrap_resamples": 1000
+            },
+            "sdxl": {
+              "auroc": 0.47613685223480273,
+              "real_images": 221,
+              "generated_images": 221,
+              "unscored_real_images": 0,
+              "unscored_generated_images": 0,
+              "ci95": [
+                0.42419614309557796,
+                0.5290002858263229
+              ],
+              "valid_bootstrap_resamples": 1000
+            },
+            "sd3": {
+              "auroc": 0.4359452099670359,
+              "real_images": 221,
+              "generated_images": 221,
+              "unscored_real_images": 0,
+              "unscored_generated_images": 0,
+              "ci95": [
+                0.38263479735832145,
+                0.4921940438041956
+              ],
+              "valid_bootstrap_resamples": 1000
+            },
+            "dalle3": {
+              "auroc": 0.546569480559366,
+              "real_images": 221,
+              "generated_images": 221,
+              "unscored_real_images": 0,
+              "unscored_generated_images": 0,
+              "ci95": [
+                0.4934721188843532,
+                0.6018305084162805
+              ],
+              "valid_bootstrap_resamples": 1000
+            },
+            "midjourney6": {
+              "auroc": 0.49235273643045796,
+              "real_images": 221,
+              "generated_images": 221,
+              "unscored_real_images": 0,
+              "unscored_generated_images": 0,
+              "ci95": [
+                0.4411694214876033,
+                0.5442811445453767
+              ],
+              "valid_bootstrap_resamples": 1000
+            }
+          },
+          "pooled": {
+            "auroc": 0.49084256706827906,
+            "definition": "arithmetic mean of the five per-generator AUROCs",
+            "ci95": [
+              0.4503880010954357,
+              0.5324572887814351
+            ],
+            "valid_bootstrap_resamples": 1000
+          }
+        },
+        "annotation_semantics": "eligible means at least one automatic RGB candidate, not verified physical corner",
+        "candidate_settings": {
+          "max_edges": 12,
+          "min_length": 32.0,
+          "trim_fraction": 0.1,
+          "inner_distance": 6.0,
+          "outer_distance": 18.0,
+          "min_region_pixels": 80,
+          "max_depth_jump": 0.1,
+          "opencv": "5.1.0",
+          "detector": "LSD_REFINE_STD",
+          "selection": "RGB length only, never score",
+          "semantic_verification": false
+        },
+        "images_with_rgb_candidates": 1326,
+        "images_passing_geometry_before_continuity": 1326,
+        "edge_rejection_reasons": {
+          "nearly_parallel_planes": 3055,
+          "depth_discontinuity_possible_occlusion": 1927,
+          "poor_plane_consensus": 110,
+          "collinear_surface_samples": 1
+        }
+      }
+    },
+    "test/candidate_provenance.json": {
+      "fingerprint": "0d5645619eeb24a8134ce2aec620477f530a00204b25b1fd63e06a6524672573",
+      "settings": {
+        "max_edges": 12,
+        "min_length": 32.0,
+        "trim_fraction": 0.1,
+        "inner_distance": 6.0,
+        "outer_distance": 18.0,
+        "min_region_pixels": 80,
+        "max_depth_jump": 0.1,
+        "opencv": "5.1.0",
+        "detector": "LSD_REFINE_STD",
+        "selection": "RGB length only, never score",
+        "semantic_verification": false
+      },
+      "images": 1326,
+      "manifest_sha256": "030225ade77cf86b4694ed65cf20d0fddcb1835c3fff55430965c5f3747eaacf",
+      "candidates_sha256": "83f46b93c707f4019645ec699ebb61a7f8875729d93b7c76df7369c6aa732f5c",
+      "frozen_at_utc": "2026-12-03T10:53:09.157757+00:00",
+      "semantic_verification": false,
+      "inputs": "RGB only; no depth, source labels or scores"
+    },
+    "test/metrics.json": {
+      "coverage": {
+        "real": {
+          "total": 221,
+          "annotated_eligible": 221,
+          "scored": 221,
+          "coverage": 1.0,
+          "status_counts": {
+            "ok": 221
+          }
+        },
+        "sd21": {
+          "total": 221,
+          "annotated_eligible": 221,
+          "scored": 220,
+          "coverage": 0.995475113122172,
+          "status_counts": {
+            "ok": 220,
+            "quality_rejected": 1
+          }
+        },
+        "sdxl": {
+          "total": 221,
+          "annotated_eligible": 221,
+          "scored": 221,
+          "coverage": 1.0,
+          "status_counts": {
+            "ok": 221
+          }
+        },
+        "sd3": {
+          "total": 221,
+          "annotated_eligible": 221,
+          "scored": 221,
+          "coverage": 1.0,
+          "status_counts": {
+            "ok": 221
+          }
+        },
+        "dalle3": {
+          "total": 221,
+          "annotated_eligible": 221,
+          "scored": 221,
+          "coverage": 1.0,
+          "status_counts": {
+            "ok": 221
+          }
+        },
+        "midjourney6": {
+          "total": 221,
+          "annotated_eligible": 221,
+          "scored": 221,
+          "coverage": 1.0,
+          "status_counts": {
+            "ok": 221
+          }
+        }
+      },
+      "protocol_evaluation": {
+        "split": "test",
+        "total_images": 1326,
+        "scored_images": 1325,
+        "unscored_images": 1,
+        "score_coverage": 0.9992458521870287,
+        "caption_groups_in_split": 218,
+        "caption_groups_with_scores": 218,
+        "unscored_by_source": {
+          "real": 0,
+          "sd21": 1,
+          "sdxl": 0,
+          "sd3": 0,
+          "dalle3": 0,
+          "midjourney6": 0
+        },
+        "positive_class": "generated",
+        "score_direction": "higher predicts generated",
+        "comparison": "each generator against all scored real images in this split",
+        "bootstrap_unit": "caption group; all scored image instances in a sampled group are retained",
+        "bootstrap_iterations": 1000,
+        "bootstrap_seed": 180,
+        "per_generator": {
+          "sd21": {
+            "auroc": 0.5032085561497326,
+            "real_images": 221,
+            "generated_images": 220,
+            "unscored_real_images": 0,
+            "unscored_generated_images": 1,
+            "ci95": [
+              0.44236854226790095,
+              0.5564186339031627
+            ],
+            "valid_bootstrap_resamples": 1000
+          },
+          "sdxl": {
+            "auroc": 0.47613685223480273,
+            "real_images": 221,
+            "generated_images": 221,
+            "unscored_real_images": 0,
+            "unscored_generated_images": 0,
+            "ci95": [
+              0.42419614309557796,
+              0.5290002858263229
+            ],
+            "valid_bootstrap_resamples": 1000
+          },
+          "sd3": {
+            "auroc": 0.4359452099670359,
+            "real_images": 221,
+            "generated_images": 221,
+            "unscored_real_images": 0,
+            "unscored_generated_images": 0,
+            "ci95": [
+              0.38263479735832145,
+              0.4921940438041956
+            ],
+            "valid_bootstrap_resamples": 1000
+          },
+          "dalle3": {
+            "auroc": 0.546569480559366,
+            "real_images": 221,
+            "generated_images": 221,
+            "unscored_real_images": 0,
+            "unscored_generated_images": 0,
+            "ci95": [
+              0.4934721188843532,
+              0.6018305084162805
+            ],
+            "valid_bootstrap_resamples": 1000
+          },
+          "midjourney6": {
+            "auroc": 0.49235273643045796,
+            "real_images": 221,
+            "generated_images": 221,
+            "unscored_real_images": 0,
+            "unscored_generated_images": 0,
+            "ci95": [
+              0.4411694214876033,
+              0.5442811445453767
+            ],
+            "valid_bootstrap_resamples": 1000
+          }
+        },
+        "pooled": {
+          "auroc": 0.49084256706827906,
+          "definition": "arithmetic mean of the five per-generator AUROCs",
+          "ci95": [
+            0.4503880010954357,
+            0.5324572887814351
+          ],
+          "valid_bootstrap_resamples": 1000
+        }
+      },
+      "annotation_semantics": "eligible means at least one automatic RGB candidate, not verified physical corner",
+      "candidate_settings": {
+        "max_edges": 12,
+        "min_length": 32.0,
+        "trim_fraction": 0.1,
+        "inner_distance": 6.0,
+        "outer_distance": 18.0,
+        "min_region_pixels": 80,
+        "max_depth_jump": 0.1,
+        "opencv": "5.1.0",
+        "detector": "LSD_REFINE_STD",
+        "selection": "RGB length only, never score",
+        "semantic_verification": false
+      },
+      "images_with_rgb_candidates": 1326,
+      "images_passing_geometry_before_continuity": 1326,
+      "edge_rejection_reasons": {
+        "nearly_parallel_planes": 3055,
+        "depth_discontinuity_possible_occlusion": 1927,
+        "poor_plane_consensus": 110,
+        "collinear_surface_samples": 1
+      }
+    },
+    "test/review_ids.json": [
+      "09762badb823b084",
+      "0f2f45a928fe8358",
+      "297208648ea0ca7c",
+      "308da316af8c4f71",
+      "312a1c516da6a0c7",
+      "38ea22d009eabc66",
+      "43aea69fff138253",
+      "482801d79c826814",
+      "4f25532f3172dae4",
+      "56d0766f98149306",
+      "61bcbfa7dd9248d1",
+      "6a480948cd40eecb",
+      "8204b7c07c6b5238",
+      "85e1ad0be1f860fc",
+      "8a53042a3b410c4f",
+      "8b7d2dd9b45dd7e2",
+      "927b7fe1c7dff519",
+      "a184c1758dfe35df",
+      "d40fd8ff1abd922c",
+      "d578e3da23b701e2",
+      "e83482f591368478",
+      "f2109f785ed4e866",
+      "f2233f4705aafe87",
+      "f663f93e9472a4af"
+    ],
+    "test/settings.json": {
+      "inference": {
+        "depth_weights_sha256": "e990eb82fbf11b05b7813261196a2b841bdcf5a05f64396724a8987fa90504a3",
+        "calibration_sha256": "86d6aeacd8bbd974c59ce39f61854e00d36911c732ad89be471476fd708722ac",
+        "depth_model": "/mnt/d/学习/05.课程/2026秋/COMPSCI 180 - Intro to Computer Vision and Computational Photography/Project Final/models/depth-anything-v2-metric-indoor-small",
+        "model_config": {
+          "_commit_hash": null,
+          "architectures": [
+            "DepthAnythingForDepthEstimation"
+          ],
+          "backbone": null,
+          "backbone_config": {
+            "architectures": [
+              "Dinov2Model"
+            ],
+            "hidden_size": 384,
+            "image_size": 518,
+            "model_type": "dinov2",
+            "num_attention_heads": 6,
+            "out_features": [
+              "stage3",
+              "stage6",
+              "stage9",
+              "stage12"
+            ],
+            "out_indices": [
+              3,
+              6,
+              9,
+              12
+            ],
+            "patch_size": 14,
+            "reshape_hidden_states": false,
+            "torch_dtype": "float32"
+          },
+          "backbone_kwargs": null,
+          "depth_estimation_type": "metric",
+          "fusion_hidden_size": 64,
+          "head_hidden_size": 32,
+          "head_in_index": -1,
+          "initializer_range": 0.02,
+          "max_depth": 20,
+          "model_type": "depth_anything",
+          "neck_hidden_sizes": [
+            48,
+            96,
+            192,
+            384
+          ],
+          "patch_size": 14,
+          "reassemble_factors": [
+            4,
+            2,
+            1,
+            0.5
+          ],
+          "reassemble_hidden_size": 384,
+          "torch_dtype": "float32",
+          "transformers_version": null,
+          "use_pretrained_backbone": false,
+          "use_timm_backbone": false
+        },
+        "device": "cuda",
+        "device_name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+        "torch": "2.12.0.dev20260407+cu128",
+        "threads": 4,
+        "seed_per_image": 180,
+        "depth_convention": "optical-axis z; metric indoor model",
+        "dtype": "float32"
+      },
+      "candidates": {
+        "max_edges": 12,
+        "min_length": 32.0,
+        "trim_fraction": 0.1,
+        "inner_distance": 6.0,
+        "outer_distance": 18.0,
+        "min_region_pixels": 80,
+        "max_depth_jump": 0.1,
+        "opencv": "5.1.0",
+        "detector": "LSD_REFINE_STD",
+        "selection": "RGB length only, never score",
+        "semantic_verification": false
+      },
+      "geometry": {
+        "seed": 180,
+        "iterations": 256,
+        "max_points": 2000,
+        "min_points": 80,
+        "distance_fraction": 0.015,
+        "min_inlier_fraction": 0.6,
+        "min_angle_degrees": 8.0,
+        "edge_gap_pixels": 5.0,
+        "edge_samples": 101
+      },
+      "aggregation": "median of all accepted edges"
+    },
+    "train/candidate_provenance.json": {
+      "fingerprint": "0d5645619eeb24a8134ce2aec620477f530a00204b25b1fd63e06a6524672573",
+      "settings": {
+        "max_edges": 12,
+        "min_length": 32.0,
+        "trim_fraction": 0.1,
+        "inner_distance": 6.0,
+        "outer_distance": 18.0,
+        "min_region_pixels": 80,
+        "max_depth_jump": 0.1,
+        "opencv": "5.1.0",
+        "detector": "LSD_REFINE_STD",
+        "selection": "RGB length only, never score",
+        "semantic_verification": false
+      },
+      "images": 6072,
+      "manifest_sha256": "0789c04884ec9d08b96e8c303ad65b5a4b8f2e920a0b01d3bc69019fc4245735",
+      "candidates_sha256": "7f847d4d99551b740f7352b69a8d4092e6d2987955584d944116bed5f6adc87b",
+      "frozen_at_utc": "2026-12-03T10:52:18.954813+00:00",
+      "semantic_verification": false,
+      "inputs": "RGB only; no depth, source labels or scores"
+    },
+    "train/metrics.json": {
+      "coverage": {
+        "real": {
+          "total": 1012,
+          "annotated_eligible": 1012,
+          "scored": 1012,
+          "coverage": 1.0,
+          "status_counts": {
+            "ok": 1012
+          }
+        },
+        "sd21": {
+          "total": 1012,
+          "annotated_eligible": 1010,
+          "scored": 1008,
+          "coverage": 0.9960474308300395,
+          "status_counts": {
+            "ok": 1008,
+            "quality_rejected": 2,
+            "no_rgb_candidates": 2
+          }
+        },
+        "sdxl": {
+          "total": 1012,
+          "annotated_eligible": 1012,
+          "scored": 1010,
+          "coverage": 0.9980237154150198,
+          "status_counts": {
+            "ok": 1010,
+            "quality_rejected": 2
+          }
+        },
+        "sd3": {
+          "total": 1012,
+          "annotated_eligible": 1012,
+          "scored": 1012,
+          "coverage": 1.0,
+          "status_counts": {
+            "ok": 1012
+          }
+        },
+        "dalle3": {
+          "total": 1012,
+          "annotated_eligible": 1012,
+          "scored": 1011,
+          "coverage": 0.9990118577075099,
+          "status_counts": {
+            "ok": 1011,
+            "quality_rejected": 1
+          }
+        },
+        "midjourney6": {
+          "total": 1012,
+          "annotated_eligible": 1010,
+          "scored": 1008,
+          "coverage": 0.9960474308300395,
+          "status_counts": {
+            "ok": 1008,
+            "no_rgb_candidates": 2,
+            "quality_rejected": 2
+          }
+        }
+      },
+      "annotation_semantics": "eligible means at least one automatic RGB candidate, not verified physical corner",
+      "candidate_settings": {
+        "max_edges": 12,
+        "min_length": 32.0,
+        "trim_fraction": 0.1,
+        "inner_distance": 6.0,
+        "outer_distance": 18.0,
+        "min_region_pixels": 80,
+        "max_depth_jump": 0.1,
+        "opencv": "5.1.0",
+        "detector": "LSD_REFINE_STD",
+        "selection": "RGB length only, never score",
+        "semantic_verification": false
+      },
+      "images_with_rgb_candidates": 6068,
+      "images_passing_geometry_before_continuity": 6065,
+      "edge_rejection_reasons": {
+        "nearly_parallel_planes": 13090,
+        "depth_discontinuity_possible_occlusion": 8920,
+        "poor_plane_consensus": 442,
+        "collinear_surface_samples": 3
+      }
+    },
+    "train/review_ids.json": [
+      "0984dc37e6e67bab",
+      "11f61b090c78f0ae",
+      "308293d5ea8f5102",
+      "35fd42a95df74071",
+      "3784e651eb3af435",
+      "3ee6981ef2d38d33",
+      "48d6491919b743e7",
+      "4ccba0579585d5a7",
+      "545b7404cf14797f",
+      "5e09da5c6bae69ea",
+      "69a0faa2d8bf4753",
+      "705fee1a82e6ddb9",
+      "86aec9997ec04d1f",
+      "8c7f66d89b4eedd6",
+      "90f9f1a3942ff38a",
+      "9244d5baa536be1a",
+      "97e3f1d8922e4ed7",
+      "a8f96fef0e129c5a",
+      "daa620f7876242f5",
+      "dcfb00e0e66edf7b",
+      "edcee4be2a795486",
+      "f4be24076f2ad753",
+      "f5b62042f07f1e08",
+      "fae89704f69ff6cf"
+    ],
+    "val/candidate_provenance.json": {
+      "fingerprint": "0d5645619eeb24a8134ce2aec620477f530a00204b25b1fd63e06a6524672573",
+      "settings": {
+        "max_edges": 12,
+        "min_length": 32.0,
+        "trim_fraction": 0.1,
+        "inner_distance": 6.0,
+        "outer_distance": 18.0,
+        "min_region_pixels": 80,
+        "max_depth_jump": 0.1,
+        "opencv": "5.1.0",
+        "detector": "LSD_REFINE_STD",
+        "selection": "RGB length only, never score",
+        "semantic_verification": false
+      },
+      "images": 1254,
+      "manifest_sha256": "b90031316dc05c703c399521e14efd0880bd980fbf1efcc3c6552d0e70685c25",
+      "candidates_sha256": "070594cce59bccfe8b0013af8e675045108854daae2a2bb12839530b2b22ceba",
+      "frozen_at_utc": "2026-12-03T10:52:42.622036+00:00",
+      "semantic_verification": false,
+      "inputs": "RGB only; no depth, source labels or scores"
+    },
+    "val/metrics.json": {
+      "coverage": {
+        "real": {
+          "total": 209,
+          "annotated_eligible": 209,
+          "scored": 209,
+          "coverage": 1.0,
+          "status_counts": {
+            "ok": 209
+          }
+        },
+        "sd21": {
+          "total": 209,
+          "annotated_eligible": 209,
+          "scored": 209,
+          "coverage": 1.0,
+          "status_counts": {
+            "ok": 209
+          }
+        },
+        "sdxl": {
+          "total": 209,
+          "annotated_eligible": 209,
+          "scored": 209,
+          "coverage": 1.0,
+          "status_counts": {
+            "ok": 209
+          }
+        },
+        "sd3": {
+          "total": 209,
+          "annotated_eligible": 209,
+          "scored": 209,
+          "coverage": 1.0,
+          "status_counts": {
+            "ok": 209
+          }
+        },
+        "dalle3": {
+          "total": 209,
+          "annotated_eligible": 209,
+          "scored": 209,
+          "coverage": 1.0,
+          "status_counts": {
+            "ok": 209
+          }
+        },
+        "midjourney6": {
+          "total": 209,
+          "annotated_eligible": 209,
+          "scored": 208,
+          "coverage": 0.9952153110047847,
+          "status_counts": {
+            "ok": 208,
+            "quality_rejected": 1
+          }
+        }
+      },
+      "annotation_semantics": "eligible means at least one automatic RGB candidate, not verified physical corner",
+      "candidate_settings": {
+        "max_edges": 12,
+        "min_length": 32.0,
+        "trim_fraction": 0.1,
+        "inner_distance": 6.0,
+        "outer_distance": 18.0,
+        "min_region_pixels": 80,
+        "max_depth_jump": 0.1,
+        "opencv": "5.1.0",
+        "detector": "LSD_REFINE_STD",
+        "selection": "RGB length only, never score",
+        "semantic_verification": false
+      },
+      "images_with_rgb_candidates": 1254,
+      "images_passing_geometry_before_continuity": 1254,
+      "edge_rejection_reasons": {
+        "nearly_parallel_planes": 2759,
+        "depth_discontinuity_possible_occlusion": 1809,
+        "poor_plane_consensus": 93
+      }
+    },
+    "val/review_ids.json": [
+      "0a0cced909fb0dbf",
+      "0ff124547ff04c24",
+      "2e6ab599c6ce96af",
+      "3658d43582b3f78a",
+      "377e009bbb2a69b8",
+      "3e5034c888a798d0",
+      "48140abb9f9dc115",
+      "4bb42a67f99df2ae",
+      "53acd4136ca0ada8",
+      "5db74fb22ccc05b8",
+      "687f867cf517d0e4",
+      "70598ce6e30765f0",
+      "83e54b3153c35fce",
+      "89db636d927832fa",
+      "8df6f4b045eb2c00",
+      "905b040c140f1e3a",
+      "984d04076fcf59ea",
+      "a5e76d6fd6abd3bd",
+      "d4c99d39fb9f69cb",
+      "d85b990a291f2548",
+      "ec46bb57a2491884",
+      "f3a06511ef4e3005",
+      "f77d00874dcc5b37",
+      "fe57591a65634378"
+    ],
+    "validation.json": {
+      "valid": true,
+      "full_image_count": 8652,
+      "splits": {
+        "train": {
+          "images": 6072,
+          "caption_groups": 999,
+          "statuses": {
+            "ok": 6061,
+            "no_rgb_candidates": 4,
+            "quality_rejected": 7
+          },
+          "scores_sha256": "d0e28cbcbff570f5c8ec79d154487f883bf941f0652b10f1602bb1d110968b16",
+          "cache_verified": true,
+          "rgb_candidates": 70402,
+          "accepted_edges": 47947,
+          "geometry_passed_edges": 56867
+        },
+        "val": {
+          "images": 1254,
+          "caption_groups": 207,
+          "statuses": {
+            "ok": 1253,
+            "quality_rejected": 1
+          },
+          "scores_sha256": "6537a01cee6140fa4af14273f2cf84ac8eda4cc006aa660b6c25d71c1e639164",
+          "cache_verified": true,
+          "rgb_candidates": 14535,
+          "accepted_edges": 9874,
+          "geometry_passed_edges": 11683
+        },
+        "test": {
+          "images": 1326,
+          "caption_groups": 218,
+          "statuses": {
+            "ok": 1325,
+            "quality_rejected": 1
+          },
+          "scores_sha256": "e224b2c5c7a5f7f6e298b6b0f28c262f02644a6f8db410cedfd0514645fa8cc0",
+          "cache_verified": true,
+          "rgb_candidates": 15484,
+          "accepted_edges": 10391,
+          "geometry_passed_edges": 12318
+        }
+      }
+    }
+  },
+  "document_serialization": {
+    "_historical/execution_provenance.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "completion.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "dataset_audit.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "flux/coverage.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "flux/inference.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "flux/metrics.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "flux/protocol.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "flux/validation.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "protocol_evaluation/metrics.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "split_metrics.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "test/candidate_provenance.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "test/metrics.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "test/review_ids.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "test/settings.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "train/candidate_provenance.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "train/metrics.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "train/review_ids.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "val/candidate_provenance.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "val/metrics.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "val/review_ids.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    },
+    "validation.json": {
+      "ensure_ascii": false,
+      "final_newline": true
+    }
+  },
+  "aliases": {
+    "train/settings.json": "test/settings.json",
+    "val/settings.json": "test/settings.json"
+  },
+  "external_files": {
+    "test/scores_and_coverage.png": "figures/test_scores_and_coverage.png",
+    "train/scores_and_coverage.png": "figures/train_scores_and_coverage.png",
+    "val/scores_and_coverage.png": "figures/val_scores_and_coverage.png"
+  },
+  "source_files": {
+    "_historical/execution_provenance.json": {
+      "sha256": "045c46f3b3622638f7da21524dbf708c0ef952acbc82677345a8b7e6c0557898",
+      "bytes": 4836
+    },
+    "_historical/protocol_snapshot.md": {
+      "sha256": "aaa1734782b93000709c2dbeee9964cf13c506ced3396df0b5969a03f57945c3",
+      "bytes": 2939
+    },
+    "_historical/run_logs/full_run.log": {
+      "sha256": "667a381aba92ccb4020b0a469af6d072fc80b0d195ec7b1d20b9f2824468cc4e",
+      "bytes": 26123
+    },
+    "_historical/run_logs/gpu_smoke_run.log": {
+      "sha256": "97f7826e91cd5d338fff3995c3dab20ff8c3b30e91559d45af75726a9ea672d0",
+      "bytes": 464
+    },
+    "_historical/run_logs/prepare_run.log": {
+      "sha256": "9b9c60e85628d0735e76c4c8d18637cd8603862af6bad6820aafebebca05b336",
+      "bytes": 487
+    },
+    "_historical/run_logs/test_run.log": {
+      "sha256": "0b76dc2a22ef1a411ad782a28782a487a0fa23dc3b78f0d4ac992519ab9a36ad",
+      "bytes": 3699
+    },
+    "_historical/run_logs/validation_run.log": {
+      "sha256": "ade2c925267749dd3b22c7e7f31ed514745c904bd362b83b6e56f5b3016be0d3",
+      "bytes": 84
+    },
+    "completion.json": {
+      "sha256": "a7744f33633d648cbf3de2f562228617f525bdad0d97ae59276e87e1ff9f56de",
+      "bytes": 2146
+    },
+    "dataset_audit.json": {
+      "sha256": "b3415da6321f8962f030ad0f963905c17a3bdc9c9e6fb6a340d4bec95438444b",
+      "bytes": 4492
+    },
+    "flux/candidates.jsonl": {
+      "sha256": "2a9012b62b7937e4775735ce43b4299e61a08f426914231e2488af5699597621",
+      "bytes": 1311915
+    },
+    "flux/coverage.json": {
+      "sha256": "ce0690e8db6a44a896a5dddb348c1af5d6e0ed5fa8890e8b8c4b9f68cf6609dc",
+      "bytes": 255
+    },
+    "flux/flux_scores.csv": {
+      "sha256": "74e91ce1830c57ad3f37e8e5cabb133e12f74dbff09589f3bde4c9e5251de6d1",
+      "bytes": 7720
+    },
+    "flux/inference.json": {
+      "sha256": "c1312594fb69082158cfa95961dfdb8316a0817387014f7030a6dfe185125b2d",
+      "bytes": 2157
+    },
+    "flux/manifest.jsonl": {
+      "sha256": "2ca28487cb1fafe9d8c5124d9e23bdb32359ac0d283eef7f6950cc4430208583",
+      "bytes": 57200
+    },
+    "flux/matched_test_scores.csv": {
+      "sha256": "e0869b1799bb7eed45945a49ad0db9a17be80c70daa903b56a0eabf15879fc36",
+      "bytes": 15417
+    },
+    "flux/metrics.json": {
+      "sha256": "8bd73fddcd38094d1e71bc2502c2a368f4bb8d1ee010529618a843b65748e0d8",
+      "bytes": 1274
+    },
+    "flux/protocol.json": {
+      "sha256": "3672904837a116de91c7954dd864dbd822ff2360a6e7cb1cfd5f30538e70d9eb",
+      "bytes": 1452
+    },
+    "flux/run_logs/inference.log": {
+      "sha256": "299c248e44477199860fd0e5eda1ca5358d1826d3450f9172260cb527b93a6fb",
+      "bytes": 453
+    },
+    "flux/run_logs/score.log": {
+      "sha256": "c387c2370bdb66082fa0be1cbaeb933d8a8997738c2d13f146c36673dbd11108",
+      "bytes": 1431
+    },
+    "flux/run_logs/tests.log": {
+      "sha256": "bbe7f683b9442dcdc237dbaeced1c26c7f65a49b47ac7b7a0255b909dbb723e1",
+      "bytes": 6665
+    },
+    "flux/scores.jsonl": {
+      "sha256": "4f5d13b7ef49c43427828927db03665066a512cd22737b89fff0749c90eb6607",
+      "bytes": 3192847
+    },
+    "flux/test_scores.csv": {
+      "sha256": "1eacae7d4aaa27c0db0d6c8046ec15524ae38545bf3fc3b2a6580f8e4b2b1ff8",
+      "bytes": 15452
+    },
+    "flux/validation.json": {
+      "sha256": "946a61ce7afc227efdf1f956b9576e4ce72b5d47139d28abb193880c6e51a9aa",
+      "bytes": 1010
+    },
+    "protocol_evaluation/metrics.json": {
+      "sha256": "3278c7ae4a9a69d82259bb3f723ba17130c3d0de04a91c0f1948b77390d79083",
+      "bytes": 2440
+    },
+    "protocol_evaluation/test_scores.csv": {
+      "sha256": "52981975bdbf5b675f8d277c016f2b6a526b0c0a1cfcb9fb0043535350a34e96",
+      "bytes": 48187
+    },
+    "split_metrics.json": {
+      "sha256": "2a9e6a0a9c2d25303e1eb12c08dca2293411d1b24af4b10cd0096e873b264e98",
+      "bytes": 9067
+    },
+    "test/candidate_provenance.json": {
+      "sha256": "0e99f8a66f1a3633837eafd25ef348f14eff83fd35c4b28557f9dc27589af8b6",
+      "bytes": 778
+    },
+    "test/candidates.jsonl": {
+      "sha256": "83f46b93c707f4019645ec699ebb61a7f8875729d93b7c76df7369c6aa732f5c",
+      "bytes": 7980922
+    },
+    "test/manifest.jsonl": {
+      "sha256": "030225ade77cf86b4694ed65cf20d0fddcb1835c3fff55430965c5f3747eaacf",
+      "bytes": 581501
+    },
+    "test/metrics.json": {
+      "sha256": "86e13476ec1973af0030131fbc3760ff450bffbd283ca269c29bee63937e9149",
+      "bytes": 4489
+    },
+    "test/review_ids.json": {
+      "sha256": "ebc8ab7fc4be60c8645863ae2f88de3885111302a3f1e296dc5e4c7fc94ac3f5",
+      "bytes": 531
+    },
+    "test/review_overlays/09762badb823b084.jpg": {
+      "sha256": "98a265b4e97e9e2ef447cb04eda9b1701804cbf1b6ad6da16fa8450b7e16c25a",
+      "bytes": 26385
+    },
+    "test/review_overlays/0f2f45a928fe8358.jpg": {
+      "sha256": "1c1a4f583435b5feba75e8d1727f971b4be8c1bc648810f681b067161c4cabfe",
+      "bytes": 20105
+    },
+    "test/review_overlays/297208648ea0ca7c.jpg": {
+      "sha256": "59a3af18add568ef87cc685577edeb0342b90c7057a6b0ebfe63b2a7200d4e57",
+      "bytes": 25663
+    },
+    "test/review_overlays/308da316af8c4f71.jpg": {
+      "sha256": "bb514222cbd688775a345f636a7c9bc7126e27b9b937349c205c9af465599ade",
+      "bytes": 21076
+    },
+    "test/review_overlays/312a1c516da6a0c7.jpg": {
+      "sha256": "f06041597962148ab13621d56bf3ce2e0a514a749a16d40805ec5cd347dc5e70",
+      "bytes": 42673
+    },
+    "test/review_overlays/38ea22d009eabc66.jpg": {
+      "sha256": "037d0e72d33dcbfc1cabccfe8f3ec5c4cbd375e53ca3d36872de1febb11c5b36",
+      "bytes": 18962
+    },
+    "test/review_overlays/43aea69fff138253.jpg": {
+      "sha256": "f9e75830099be66acf708184128ba60d10ce5f633ee9eb97bfa48507a500f01f",
+      "bytes": 26916
+    },
+    "test/review_overlays/482801d79c826814.jpg": {
+      "sha256": "8292aef69f6ac1b8f4aec3474eb8a08c8409d1b73d94598300ad9f975eafc503",
+      "bytes": 22959
+    },
+    "test/review_overlays/4f25532f3172dae4.jpg": {
+      "sha256": "f58778b894df441e599df83bee489b1e9589a02af37e5de8c6891859e1a20d2b",
+      "bytes": 26454
+    },
+    "test/review_overlays/56d0766f98149306.jpg": {
+      "sha256": "6826d255852047a6dd508fff627d5c35605f93b39e9d517a60ec3edbc80e0268",
+      "bytes": 40243
+    },
+    "test/review_overlays/61bcbfa7dd9248d1.jpg": {
+      "sha256": "207563b649ccda0563097e9c8f497ddf9c904c9863c8c016d4be2540e58ba217",
+      "bytes": 24963
+    },
+    "test/review_overlays/6a480948cd40eecb.jpg": {
+      "sha256": "8f64264db577dcd54f46d4a64c80b646407170abb70f9aa2a3482e433661888e",
+      "bytes": 17756
+    },
+    "test/review_overlays/8204b7c07c6b5238.jpg": {
+      "sha256": "0b582a196898408806add020b6aa0783e661f141fd8ac86990d6dac1c7165032",
+      "bytes": 27607
+    },
+    "test/review_overlays/85e1ad0be1f860fc.jpg": {
+      "sha256": "62476f932ac2979a98de658e4ade68ba405f6fa1f136a8265e03c620f9faf944",
+      "bytes": 25700
+    },
+    "test/review_overlays/8a53042a3b410c4f.jpg": {
+      "sha256": "3c5a3ffc5207e0e6a49afe820591e1ae1909affa99a41e7a6e81d01e52004458",
+      "bytes": 34839
+    },
+    "test/review_overlays/8b7d2dd9b45dd7e2.jpg": {
+      "sha256": "99757041609a6367886532283aa755e5d90a10e76c1f9ff0faddfdf3410f8eef",
+      "bytes": 30865
+    },
+    "test/review_overlays/927b7fe1c7dff519.jpg": {
+      "sha256": "7ec4a5f1a291520b69f9334a56a602417f1639eda0c8fd03b5f670ad02fef4dc",
+      "bytes": 19574
+    },
+    "test/review_overlays/a184c1758dfe35df.jpg": {
+      "sha256": "79656b6e5334dacb0447274b89551b9c22ca05233a669c268203b81e82477643",
+      "bytes": 28127
+    },
+    "test/review_overlays/d40fd8ff1abd922c.jpg": {
+      "sha256": "a947b62c665db5e9b14ee51d97e6bc7a774398df48db377907d5674c5704a56b",
+      "bytes": 31326
+    },
+    "test/review_overlays/d578e3da23b701e2.jpg": {
+      "sha256": "ffde41a4a8443bbbb5ab127d587f60200a4168d943ab75905e5f9a0d27bb8974",
+      "bytes": 27181
+    },
+    "test/review_overlays/e83482f591368478.jpg": {
+      "sha256": "735769c2c682bfa2decb6aabecb9af0a5e9624b852defa8b52c7ad96ccdbc529",
+      "bytes": 18013
+    },
+    "test/review_overlays/f2109f785ed4e866.jpg": {
+      "sha256": "9d157ba71c99f38c88d492b3fb4bd0c054496fcf5090f477dd6f0701181d80d1",
+      "bytes": 35781
+    },
+    "test/review_overlays/f2233f4705aafe87.jpg": {
+      "sha256": "47589ba4a6e0d1149c2906d29e8a87b3e5f913849e1f3aba2a79b329f09b55dc",
+      "bytes": 23568
+    },
+    "test/review_overlays/f663f93e9472a4af.jpg": {
+      "sha256": "dee49617235f2906d59643e8dd7e803db0d9d9ba782d30ae58d46d5a4bc6a624",
+      "bytes": 34870
+    },
+    "test/scores.jsonl": {
+      "sha256": "e224b2c5c7a5f7f6e298b6b0f28c262f02644a6f8db410cedfd0514645fa8cc0",
+      "bytes": 19967380
+    },
+    "test/scores_and_coverage.png": {
+      "sha256": "05ff78024bc885c33945da3d4c87c53c3b4bef48cd4186cd4704801f85293ab8",
+      "bytes": 122309
+    },
+    "test/settings.json": {
+      "sha256": "f6efc618cf602c8f85ee358cabf3466c23d2ba09be4ed5fcd1427d85bc0bd329",
+      "bytes": 2604
+    },
+    "train/candidate_provenance.json": {
+      "sha256": "50c2c6098daf98e9d9d3e709129fb9cab6b031c7af6f2c53b712544c8477782c",
+      "bytes": 778
+    },
+    "train/candidates.jsonl": {
+      "sha256": "7f847d4d99551b740f7352b69a8d4092e6d2987955584d944116bed5f6adc87b",
+      "bytes": 36259722
+    },
+    "train/manifest.jsonl": {
+      "sha256": "0789c04884ec9d08b96e8c303ad65b5a4b8f2e920a0b01d3bc69019fc4245735",
+      "bytes": 2680107
+    },
+    "train/metrics.json": {
+      "sha256": "ba73550fa691e6a5e7d40e55c5d2c17a286b84aba1bab0574aa4f73e3b2f7347",
+      "bytes": 2065
+    },
+    "train/review_ids.json": {
+      "sha256": "f526dd0f9e8a6db7f1368ec337af0ae35a6f2fd0127c19f8ce604796662f466a",
+      "bytes": 531
+    },
+    "train/review_overlays/0984dc37e6e67bab.jpg": {
+      "sha256": "675ec7e176c95340fb4fdcc8c2006763bf00f35feb607b4bef644b48a416f6d9",
+      "bytes": 21196
+    },
+    "train/review_overlays/11f61b090c78f0ae.jpg": {
+      "sha256": "ecdd2a088703443e233077e0d34f7377996245e00e122f7952818fdcdae09f96",
+      "bytes": 22843
+    },
+    "train/review_overlays/308293d5ea8f5102.jpg": {
+      "sha256": "c7753ecc7a1999357505794ca21e1234197ffec4d486a164e3d03f4d347d29f0",
+      "bytes": 32297
+    },
+    "train/review_overlays/35fd42a95df74071.jpg": {
+      "sha256": "8c651e2d6e8b976b50ac4366362cd92cd728ea12e2f2e4b38707b2785d49014b",
+      "bytes": 27617
+    },
+    "train/review_overlays/3784e651eb3af435.jpg": {
+      "sha256": "e8366e0051a7c35ac9b97e909b51750adaffe8180085f9bab346ddd1da9affc4",
+      "bytes": 22547
+    },
+    "train/review_overlays/3ee6981ef2d38d33.jpg": {
+      "sha256": "4bdacc621e5259272c03f20d56cc73d038c8e1465bf5623e85b22185f7c99462",
+      "bytes": 25656
+    },
+    "train/review_overlays/48d6491919b743e7.jpg": {
+      "sha256": "561cec09f5b25476f3ca880118985e4ca610c74e661ec3f199b0087dbd16c8af",
+      "bytes": 32841
+    },
+    "train/review_overlays/4ccba0579585d5a7.jpg": {
+      "sha256": "d5f09f82c0c38600397600e4cb7991ea38f8d92f3f0a645d432e0e3e58c3dbb2",
+      "bytes": 23248
+    },
+    "train/review_overlays/545b7404cf14797f.jpg": {
+      "sha256": "cc8c49e1a74b1d870abe622d001e1a10b093dee52f625a711148fb8df56513a2",
+      "bytes": 18895
+    },
+    "train/review_overlays/5e09da5c6bae69ea.jpg": {
+      "sha256": "29c3e1275f7403388605ebc4742417d9350a529572b471af1bec70a72acabfbd",
+      "bytes": 24538
+    },
+    "train/review_overlays/69a0faa2d8bf4753.jpg": {
+      "sha256": "6c5b2ed1802402d00dabb837fcc2d8ffb81e368898e9d96b15a765ae8b1156dd",
+      "bytes": 21133
+    },
+    "train/review_overlays/705fee1a82e6ddb9.jpg": {
+      "sha256": "7a01fdcf557c07dcf369044547eeadb747280debe8d28868e7dd76dca860d422",
+      "bytes": 37788
+    },
+    "train/review_overlays/86aec9997ec04d1f.jpg": {
+      "sha256": "e42b70701ad340f444543d9727254ed650281a25dd883e6b0ef50c8d616bb36c",
+      "bytes": 36096
+    },
+    "train/review_overlays/8c7f66d89b4eedd6.jpg": {
+      "sha256": "ee89aaa794ca3eb3089379169890d78becc3b69f38f407d899fbeaef10ff0e60",
+      "bytes": 25837
+    },
+    "train/review_overlays/90f9f1a3942ff38a.jpg": {
+      "sha256": "e5e7ad59ad07cf69f3d48823c525cf3d1080bb111641f036d3c90cb6ece753fc",
+      "bytes": 33970
+    },
+    "train/review_overlays/9244d5baa536be1a.jpg": {
+      "sha256": "9825f9ccd26f99553c5e9bd1e3bc63a22ef908be6ea9196531d0b1c11f51dace",
+      "bytes": 28270
+    },
+    "train/review_overlays/97e3f1d8922e4ed7.jpg": {
+      "sha256": "96a196fc9837875f61263925c09e67c97a8ec62cb4dea5f8ff67a5dc186936c1",
+      "bytes": 31158
+    },
+    "train/review_overlays/a8f96fef0e129c5a.jpg": {
+      "sha256": "16a3b19be9f4e9cd387bfe5e13ddceea8f1ac4e50ebe6e2ea7f0b209985a2608",
+      "bytes": 32567
+    },
+    "train/review_overlays/daa620f7876242f5.jpg": {
+      "sha256": "1a81cf2b8ca3e8990749aa6b5984c693d2abaf7c4b248675b54535cbf27ef36f",
+      "bytes": 36923
+    },
+    "train/review_overlays/dcfb00e0e66edf7b.jpg": {
+      "sha256": "4f177ea08092cb217e10e2f1b883c8c7ac5be59fa6a30878232fa1802a3e5caa",
+      "bytes": 23518
+    },
+    "train/review_overlays/edcee4be2a795486.jpg": {
+      "sha256": "c38d490c935e96d71f5acca861bde50a798a4e94baedba31c13897b5faf16a71",
+      "bytes": 33177
+    },
+    "train/review_overlays/f4be24076f2ad753.jpg": {
+      "sha256": "878dd440239b5c970c77e3399645d2367cf547f397702ba1869f9a9e3f23fcad",
+      "bytes": 24004
+    },
+    "train/review_overlays/f5b62042f07f1e08.jpg": {
+      "sha256": "3ced20b39d141493a7faf892c7d8fd2b766f6340db1e935e67f8ce32c48dd80e",
+      "bytes": 33913
+    },
+    "train/review_overlays/fae89704f69ff6cf.jpg": {
+      "sha256": "1d1069d327bf2b9bd4b30a1545a5e82c3590ba9fbb91754615de3f093a3709bc",
+      "bytes": 18703
+    },
+    "train/scores.jsonl": {
+      "sha256": "d0e28cbcbff570f5c8ec79d154487f883bf941f0652b10f1602bb1d110968b16",
+      "bytes": 91445809
+    },
+    "train/scores_and_coverage.png": {
+      "sha256": "13ab4efe4587f0af7ddb3ca46c481d05a3c3d761164559d72af736a7c2d87f6e",
+      "bytes": 152027
+    },
+    "train/settings.json": {
+      "sha256": "f6efc618cf602c8f85ee358cabf3466c23d2ba09be4ed5fcd1427d85bc0bd329",
+      "bytes": 2604
+    },
+    "val/candidate_provenance.json": {
+      "sha256": "ab648feefd71ac2489a04c1da03d00c70b84f57bcfc0fc75251da8130c54d1bc",
+      "bytes": 778
+    },
+    "val/candidates.jsonl": {
+      "sha256": "070594cce59bccfe8b0013af8e675045108854daae2a2bb12839530b2b22ceba",
+      "bytes": 7481300
+    },
+    "val/manifest.jsonl": {
+      "sha256": "b90031316dc05c703c399521e14efd0880bd980fbf1efcc3c6552d0e70685c25",
+      "bytes": 546101
+    },
+    "val/metrics.json": {
+      "sha256": "6d27fed59367ef0433fba6580938246b11f01f785d74365f34b12ecd29d0e664",
+      "bytes": 1801
+    },
+    "val/review_ids.json": {
+      "sha256": "7dbcabb0e052d5407ee9f740ca3bfe9810a2184fc80f29f58dafd39f93d392cd",
+      "bytes": 531
+    },
+    "val/review_overlays/0a0cced909fb0dbf.jpg": {
+      "sha256": "1329b48d008f82b2bfd1aa8a551c871c4e990b7fa66d7122c7b7f6b6ce0d2a1e",
+      "bytes": 37771
+    },
+    "val/review_overlays/0ff124547ff04c24.jpg": {
+      "sha256": "1d85a34146c05eaaa72a3ef782f96cb5bd64f581b4e8dd0a954567695fe7d01e",
+      "bytes": 28805
+    },
+    "val/review_overlays/2e6ab599c6ce96af.jpg": {
+      "sha256": "363e6abf3ef8165ab157224103aa39883c84541cc520f20d66dcce2317965d2e",
+      "bytes": 21641
+    },
+    "val/review_overlays/3658d43582b3f78a.jpg": {
+      "sha256": "7fa4e0777295cf3605311e6c9248583d769a08df9e23c93538d6d3513ff7ffb6",
+      "bytes": 26501
+    },
+    "val/review_overlays/377e009bbb2a69b8.jpg": {
+      "sha256": "f42ce3bf834e275f422c62c8e0fb9d72a7aac544dbc2ad4a88defff064f1bf1f",
+      "bytes": 25111
+    },
+    "val/review_overlays/3e5034c888a798d0.jpg": {
+      "sha256": "c09e94188d441bd5870520b8f491c0df1c1cdd9290c2fa8088bf341cb9d35bd9",
+      "bytes": 33692
+    },
+    "val/review_overlays/48140abb9f9dc115.jpg": {
+      "sha256": "01f4b390abc96542a6882a26df9de28e55a2daa01926d77fc773297e5ba4acbe",
+      "bytes": 35589
+    },
+    "val/review_overlays/4bb42a67f99df2ae.jpg": {
+      "sha256": "86afaec3fec6e3a261fb5e48539f059b7e2496455d047fd721272937d9bb9f18",
+      "bytes": 21539
+    },
+    "val/review_overlays/53acd4136ca0ada8.jpg": {
+      "sha256": "6fb5926a7f83503824ab6cbc7a003dfebb7efe68f31c8143b6f4e5b67c573af4",
+      "bytes": 27251
+    },
+    "val/review_overlays/5db74fb22ccc05b8.jpg": {
+      "sha256": "d5b86cd9969ecf58f39ddabcf744990eb90b130d9452301a63899c87f84df5d5",
+      "bytes": 29756
+    },
+    "val/review_overlays/687f867cf517d0e4.jpg": {
+      "sha256": "a0f2cb2b78e0509f878ffe3f29338ddc4c5a6a7d8ec0b740483a5638a79733b0",
+      "bytes": 21766
+    },
+    "val/review_overlays/70598ce6e30765f0.jpg": {
+      "sha256": "d0ef8f830d1423bd206b8c02316ca3226922806df638f6a03e7613e9f0e19d23",
+      "bytes": 22548
+    },
+    "val/review_overlays/83e54b3153c35fce.jpg": {
+      "sha256": "39840eb9ace4d11509a2d5e78ee025fdf2104bc8e79f4c46b09bfa908390aeb1",
+      "bytes": 16077
+    },
+    "val/review_overlays/89db636d927832fa.jpg": {
+      "sha256": "70085daae0224b68b4e6ede9d815b2917a8036db1b224fbff6f98c9501872b90",
+      "bytes": 30558
+    },
+    "val/review_overlays/8df6f4b045eb2c00.jpg": {
+      "sha256": "8eaf5df668517c17a4343824a5b61291541db8e0870503c886e0a22e523c5e39",
+      "bytes": 29835
+    },
+    "val/review_overlays/905b040c140f1e3a.jpg": {
+      "sha256": "8ed9638db7079847cc55e3ac14d604a3be44aeb10e78dc8695444450cdf62a7b",
+      "bytes": 30152
+    },
+    "val/review_overlays/984d04076fcf59ea.jpg": {
+      "sha256": "21b6900f3f74493ede233e7f1c2b2c9c238b6a4d2509042589bc8246c35b9c14",
+      "bytes": 26480
+    },
+    "val/review_overlays/a5e76d6fd6abd3bd.jpg": {
+      "sha256": "26aa9748c2903d60d5d896e1e310cc602c454357a43d8535327edfccc3a442a9",
+      "bytes": 25550
+    },
+    "val/review_overlays/d4c99d39fb9f69cb.jpg": {
+      "sha256": "d5ea03899d4f764297bbfa0381d9248de5a85d9ed6712c2a173e4bf81f060723",
+      "bytes": 38744
+    },
+    "val/review_overlays/d85b990a291f2548.jpg": {
+      "sha256": "1e96781440110a2bbd619c52254848f76a8aff41c804955ebeaaa8b4791721d6",
+      "bytes": 29971
+    },
+    "val/review_overlays/ec46bb57a2491884.jpg": {
+      "sha256": "7cca98c6e0c2e3ef77746911ad450bf151abd103658efba723dbcacece3c027f",
+      "bytes": 26701
+    },
+    "val/review_overlays/f3a06511ef4e3005.jpg": {
+      "sha256": "1d52357dd57eadb54473bafb00dc69c45183161ddce85cfb36db9199beeafa55",
+      "bytes": 31166
+    },
+    "val/review_overlays/f77d00874dcc5b37.jpg": {
+      "sha256": "357ef9b5c2b00abec80ab92c9f2c8bf81e93437449d0e630aa17265d0656fbfc",
+      "bytes": 34005
+    },
+    "val/review_overlays/fe57591a65634378.jpg": {
+      "sha256": "9b68b7a1a1b95cdafa66b0e9439f72527d9825fa54cc3794e2f34b402588c310",
+      "bytes": 25857
+    },
+    "val/scores.jsonl": {
+      "sha256": "6537a01cee6140fa4af14273f2cf84ac8eda4cc006aa660b6c25d71c1e639164",
+      "bytes": 18827673
+    },
+    "val/scores_and_coverage.png": {
+      "sha256": "736f28e92ce0cfe8763fbfad894ae12ad25e16992c11af0b60e0b34a31b63548",
+      "bytes": 125029
+    },
+    "val/settings.json": {
+      "sha256": "f6efc618cf602c8f85ee358cabf3466c23d2ba09be4ed5fcd1427d85bc0bd329",
+      "bytes": 2604
+    },
+    "validation.json": {
+      "sha256": "e57a36524b6d366f0eb3a0b1c173fee052864dbb68d798c653469f38ccdf5144",
+      "bytes": 1210
+    }
+  },
+  "depth_archives": {
+    "train": {
+      "path": "depth/train.zip",
+      "sha256": "fc3bd6daeaa7dbbb22695c0be857b416c4786cf65f405e2945145ced2340c008",
+      "images": 6072,
+      "compression": "NPZ arrays use lossless DEFLATE; outer ZIP stores them without recompression"
+    },
+    "val": {
+      "path": "depth/val.zip",
+      "sha256": "4ebf65c5449afc234431dd6654a9cdfe31d4d6a28e75ca76a220d20865e50143",
+      "images": 1254,
+      "compression": "NPZ arrays use lossless DEFLATE; outer ZIP stores them without recompression"
+    },
+    "test": {
+      "path": "depth/test.zip",
+      "sha256": "17510ea3efc653f1fe0b6017966be64247599fd2e4432dfc363e1e8ef52da806",
+      "images": 1326,
+      "compression": "NPZ arrays use lossless DEFLATE; outer ZIP stores them without recompression"
+    },
+    "flux": {
+      "path": "depth/flux.zip",
+      "sha256": "092ebada1bf3e0a29e7734ab4f05f1c9ce3da2d6b462de1543e20cb377c86424",
+      "images": 220,
+      "compression": "NPZ arrays use lossless DEFLATE; original NPZ bytes are unchanged"
+    }
+  },
+  "scores_csv_sha256": "37fd7b9b9ec4049446cce14a4be86d2dd615c20c24fc1b0f73166b03ec33e77d"
+}
