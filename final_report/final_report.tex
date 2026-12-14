@@ -30,17 +30,17 @@
 }]
 
 \section*{Abstract}
-Most detectors of AI-generated images rely on traces in the pixels and do not ask whether the depicted scene could exist. Because generators are trained on two-dimensional images, nothing constrains the scenes they produce to be geometrically consistent in three dimensions. We therefore ask whether 3D structure can help distinguish real from generated indoor images, using 8,652 images from MS COCOAI (real photographs and five generators). Hand-written geometric rules, such as the continuation of an occluded edge, remain close to chance (AUROC 0.45 to 0.52 for four of five rules). We then replace them with a learned alternative: each image is reconstructed as a 3D point cloud, encoded by a frozen network pretrained on real 3D data, and classified by a linear classifier. This attains an AUROC of 0.888, and 0.774 on a hold-out set of FLUX.1 images that we generated ourselves. Controls indicate that neither scene size alone nor an untrained network accounts for this performance.
+Most detectors of AI-generated images rely on traces in the pixels and do not ask whether the depicted scene could exist. Because generators are trained on two-dimensional images, nothing constrains the scenes they produce to be geometrically consistent in three dimensions. We therefore ask whether 3D structure can help distinguish real from generated indoor images, using 8,652 images from MS COCOAI (real photographs and five generators). Five families of hand-written geometric rules yields six scores close to chance (AUROC 0.45 to 0.52 for 4/6 scores). We then evaluate a learned alternative: each image is reconstructed as a 3D point cloud, encoded by a frozen network pretrained on real 3D data, and classified by a linear classifier. This attains an AUROC of 0.888, and 0.774 on a hold-out set of FLUX.1 images. Controls indicate that neither scene size alone nor an untrained network accounts for this performance.
 
 \section{Introduction}
-Most detectors of AI-generated images search for low-level traces in the pixels (Section~\ref{sec:related}). They do not ask whether the depicted scene could exist. A photograph is the projection of a real 3D scene, whereas a generator learns from two-dimensional images and need not produce a scene that is consistent in three dimensions. The 3D structure recovered from a single image may therefore help distinguish real from generated images even when the pixels appear realistic. We ask whether it does.
+Most detectors of AI-generated images search for low-level traces in the pixels (Section~\ref{sec:related}). They do not ask whether the depicted scene could exist. A photograph is the projection of a real 3D scene, whereas a generator learns from two-dimensional images and need not produce a scene that is consistent in three dimensions. Intuitively, the 3D structure recovered from a single image may therefore help distinguish real from generated images even when the pixels appear realistic. We ask whether it does.
 
-We study indoor scenes from MS COCOAI, in which walls, floors and furniture provide strong geometric structure. We first test the direct approach: five hand-written rules, each checking one geometric property. Four of the five remain close to chance, so we replace the rules with a learned alternative. We reconstruct each image as a 3D point cloud with MoGe-2, encode it with a frozen Concerto network pretrained on real 3D data, and train only a linear classifier. To test the result beyond the dataset's own generators, we generate a hold-out set with a further generator, FLUX.1. Figure~\ref{fig:overview} summarizes the two approaches.
+We study indoor scenes from MS COCOAI, in which walls, floors and furniture provide strong geometric structure. We first evaluate six scores from five families of hand-written geometric rules. The plane-intersection family contributes two scores, one for the line where two planes meet and one for the point where three planes meet. We then evaluate a learned alternative. We reconstruct each image as a 3D point cloud with MoGe-2, encode it with a frozen Concerto network pretrained on real 3D data, and train only a linear classifier. To test the result beyond the dataset's own generators, we generate a hold-out set with a further generator, FLUX.1. Figure~\ref{fig:overview} summarizes the two approaches.
 
 \begin{figure}[!ht]
 \centering
 \includegraphics[width=\columnwidth]{figs/overview.pdf}
-\caption{Overview. Path 1 scores five hand-written geometric rules. Path 2 reconstructs the image as a 3D point cloud, encodes it with a frozen 3D network pretrained on real 3D data, and trains only a linear classifier. Ranges cover four of the five rules; texture is reported separately in Table~\ref{tab:rules}.}\label{fig:overview}
+\caption{Path 1 evaluates six scores from five geometric rule families. Its AUROC ranges cover the five scores evaluated on both COCOAI test images and the FLUX hold-out. Table~\ref{tab:rules} reports the sixth score, texture regularity, on a separate validation pilot. Path 2 reconstructs the image as a 3D point cloud, encodes it with a frozen 3D network pretrained on real 3D data, and trains only a linear classifier.}\label{fig:overview}
 \end{figure}
 
 \section{Related Work}\label{sec:related}
@@ -50,19 +50,19 @@ We study indoor scenes from MS COCOAI, in which walls, floors and furniture prov
 
 \textbf{Can a learned model test the scene without naming the property?} Three developments make this possible. Monocular models predict metric 3D points from a single image; we use MoGe-2~\cite{moge2}. Point Transformer V3 is an efficient backbone for point clouds~\cite{ptv3}. Sonata, which uses 3D data only~\cite{sonata}, and Concerto, which also uses 2D images~\cite{concerto}, pretrain it without labels on real 3D data. None of these was trained on generated images.
 
-\textbf{This paper.} We therefore repeat the geometric-forensics approach with five hand-written rules on one benchmark. We then replace the rules with a linear classifier trained on point embeddings, which a pretrained 3D network (kept frozen) computes from the reconstructed 3D point cloud, so that the property to be tested need not be specified in advance.
+\textbf{This paper.} We therefore repeat the geometric-forensics approach with six scores spanning five rule families. We then replace the rules with a linear classifier trained on point embeddings, which a pretrained 3D network (kept frozen) computes from the reconstructed 3D point cloud, so that the property to be tested need not be specified in advance.
 
 \section{Method}\label{sec:method}
-We compare two ways to test whether an image depicts a geometrically consistent scene. A hand-written rule checks one property that is chosen in advance. A classifier trained on the reconstructed 3D point cloud does not require this choice. We implement five rules and one such classifier (Figure~\ref{fig:overview}).
+We compare two ways to test whether an image depicts a geometrically consistent scene. A hand-written rule checks one property that is chosen in advance. A classifier trained on the reconstructed 3D point cloud does not require this choice. We evaluate five hand-written rule families, yielding six geometric scores, alongside one such classifier (Figure~\ref{fig:overview}).
 
-\textbf{Hand-written rules.} Each rule tests a property that a real photograph of a 3D room must satisfy and yields one score per image: whether a straight edge occluded by an object continues on the opposite side (collinearity), whether floor-standing objects imply the same camera height, whether two wall planes intersect where the corner appears, whether the normal implied by predicted depth agrees with the normal predicted from the image, and whether a regular texture forms a regular grid after its surface is rectified (Appendix~\ref{app:rules}). The rules have no trained parameters; thresholds and the sign of each score are selected on validation data.
+\textbf{Hand-written rules.} We test collinearity across occluders, consistency of camera height across objects, plane-intersection reprojection, depth--normal agreement and texture regularity after rectification (Appendix~\ref{app:rules}). The rules have no trained parameters; thresholds and the sign of each score are selected on validation data.
 
 \textbf{Classifier on a reconstructed 3D representation (Concerto-3D).} Path 2 of Figure~\ref{fig:overview} shows the pipeline. For an image $x$: (1) MoGe-2 predicts a metric point cloud of about 65,000 points; (2) GeoCalib estimates the gravity direction, and the cloud is rotated so that the $z$ axis points up; (3) points beyond 20\,m are discarded; (4) a frozen Concerto encoder produces 1,232 features per point, which are aggregated by mean and maximum pooling into one vector per image; (5) a logistic regression on this vector is the only trained component, with its regularization strength selected on validation data. The default input consists of point positions and MoGe-2 normals with the colour channels set to zero (Concerto-3D); Concerto-3D+RGB additionally provides the image colours. Details are in Appendix~\ref{app:pipe}.
 
 \section{Experimental Setup}\label{sec:data}
-\textbf{Data.} MS COCOAI~\cite{roy2026} contains real MS COCO photographs and images from Stable Diffusion 2.1, SDXL, Stable Diffusion 3, DALL$\cdot$E 3 and Midjourney v6, generated from the captions of the photographs. We retain indoor captions (8,652 images, 1,442 per source), center-crop each image to a square, resize it to $256\times256$ and re-encode it as JPEG at quality 95 (Appendix~\ref{app:data}). The perturbed copies (flip, noise, JPEG) in the released test split are not used. COCOAI supplies the training, validation and test splits. To test the classifiers on a generator that COCOAI does not contain, we generate a hold-out set of 220 images with FLUX.1 [schnell]~\cite{flux} from the test captions, using default settings, and pair each image with its test photograph. The images receive the same preprocessing as COCOAI. Classifiers, regularization and thresholds are fixed on the COCOAI training and validation splits, and no method is trained or tuned on the hold-out set.
+\textbf{Data.} MS COCOAI~\cite{roy2026} contains real MS COCO photographs and images from Stable Diffusion 2.1, SDXL, Stable Diffusion 3, DALL$\cdot$E 3 and Midjourney v6, generated from the captions of the photographs. We retain indoor captions (8,652 images, 1,442 per source), center-crop each image to a square, resize it to $256\times256$ and re-encode it as JPEG at quality 95 (Appendix~\ref{app:data}). The perturbed copies (flip, noise, JPEG) in the released test split are not used. To test the classifiers on a generator that COCOAI does not contain, we generate a hold-out set of 220 images with FLUX.1 [schnell]~\cite{flux} from the test captions, using default settings, and pair each image with its test photograph. The images receive the same preprocessing as COCOAI. Classifiers, regularization and thresholds are fixed on the COCOAI training and validation splits, and no method is trained or tuned on the hold-out set.
 
-\textbf{Split and metrics.} A caption group is a real photograph and its five generated images. Groups are assigned by a hash of the caption to train (999 groups, 6,072 images), validation (207, 1,254) and test (218, 1,326; 221 real, 1,105 generated), and the split is identical for all methods. The training split is used to fit parameters, the validation split for all selection decisions, and the test split is evaluated once. Generated images form the positive class. The metric is the area under the ROC curve (AUROC) of generated against real images, where 0.5 corresponds to chance and 1.0 to perfect separation. For each generator we compute the AUROC against all real test images, and the pooled AUROC is the mean over the five generators. Intervals are 95\% bootstrap intervals over caption groups (1,000 resamples).
+\textbf{Split and metrics.} A caption group is a real photograph and its five generated images. Groups are assigned by a hash of the caption to train (999 groups, 6,072 images), validation (207, 1,254) and test (218, 1,326; 221 real, 1,105 generated), and the split is identical for all methods. We fit the classifiers on training data and select their settings on validation data. Generated images form the positive class. The metric is the area under the ROC curve (AUROC) of generated against real images, where 0.5 corresponds to chance and 1.0 to perfect separation. For each generator we compute the AUROC against all real test images with defined scores, and the pooled AUROC is the mean over the five generators. Intervals are 95\% bootstrap intervals over caption groups (1,000 resamples).
 
 \textbf{Baselines.} To compare the 3D classifier with existing detectors of generated images, we train four of them on the same training images: CNNSpot (a CNN initialized on ImageNet), UnivFD (a linear layer on frozen CLIP features), NPR (up-sampling artifacts) and the training-free AEROBLADE (autoencoder reconstruction error). They represent the main families described in Section~\ref{sec:related}. These detectors differ from our classifier in architecture and training. To compare the input representation under the same classifier, we also train the same linear layer on DINOv2 features of the RGB image, so that the input changes from 3D point embeddings to 2D image features.
 
@@ -74,22 +74,23 @@ We compare two ways to test whether an image depicts a geometrically consistent 
 \centering\small
 \begin{tabular}{lc}
 \toprule
-Rule & Test AUROC [95\% CI] \\
+Rule & Pooled test AUROC [95\% CI] \\
 \midrule
 Collinearity & 0.504 [0.463, 0.543] \\
 Object height & 0.448 [0.328, 0.571] \\
-Wall corner & 0.491 [0.450, 0.532] \\
+Two-plane line & 0.491 [0.450, 0.532] \\
+Three-plane vertex & 0.414 [0.339, 0.490] \\
 Depth--normal & 0.521 [0.487, 0.554] \\
 Texture$^\dagger$ & 0.598 [0.527, 0.668] \\
 \bottomrule
 \end{tabular}
-\caption{Pooled test AUROC of the five rules, with 95\% bootstrap intervals over caption groups in brackets; chance is 0.5. The intervals of the first four rules contain 0.5. Per-generator values are in Table~\ref{tab:rulegen} (Appendix~\ref{app:rules}). $^\dagger$Texture comes from a pilot on 300 images (50 per source) drawn from the validation split, with a classifier trained on 600 other images, so it is not directly comparable; a classifier given only the number of detected planes and grids reaches 0.609.}
+\caption{Pooled test AUROC for six geometric scores from five rule families. Brackets show 95\% caption-group bootstrap intervals. Chance is 0.5. The intervals for collinearity, object height, two-plane reprojection and depth--normal agreement contain 0.5. Per-generator values are in Table~\ref{tab:rulegen} (Appendix~\ref{app:rules}). $^\dagger$Texture comes from a pilot on 300 images (50 per source) drawn from the validation split, with a classifier trained on 600 other images, so it is not directly comparable; a classifier given only the number of detected planes and grids reaches 0.609.}
 \label{tab:rules}
 \end{table}
-We first asked whether the hand-written rules separate real from generated images. Four of the five rules obtain an AUROC between 0.45 and 0.52 (Table~\ref{tab:rules}). The fifth, texture regularity, obtains 0.598 on a smaller pilot with a different split, and a classifier that sees only the number of detected planes and grids obtains 0.609. The interval for object height is wide because only 15.1\% of the images contain enough objects to be scored. Individual generators differ (DALL$\cdot$E 3 0.67, SD3 0.39 for depth--normal agreement; Table~\ref{tab:rulegen}), but the pooled score remains close to 0.5.
+We first asked whether the hand-written rules separate real from generated images well. Collinearity, object height, two-plane reprojection and depth--normal agreement obtain test AUROCs between 0.448 and 0.521 (Table~\ref{tab:rules}). Texture regularity obtains 0.598 on a smaller pilot with a different split, and a classifier that sees only the number of detected planes and grids obtains 0.609. The interval for object height is wide because only 15.1\% of the images contain enough objects to be scored. The two-plane rule scores 1,325 of 1,326 test images (99.9\%, 221 real), while the three-plane rule only scores 492 (37.1\%, 68 real). Individual generators differ (DALL$\cdot$E 3 0.67, SD3 0.39 for depth--normal agreement; Table~\ref{tab:rulegen}), but the pooled score remains close to 0.5.
 
 \subsection{Can a classifier on reconstructed 3D separate real from generated images?}\label{sec:recon}
-Because four of the five rules remained close to chance, we asked whether a classifier on a reconstructed 3D representation does better. Concerto-3D attains a pooled AUROC of 0.888 (95\% CI [0.861, 0.912]), and Concerto-3D+RGB, which adds the image colours, attains 0.935 [0.915, 0.953] (Table~\ref{tab:recon}).
+We next asked whether a classifier on a reconstructed 3D representation could separate real from generated images. Concerto-3D attains a pooled AUROC of 0.888 (95\% CI [0.861, 0.912]), and Concerto-3D+RGB, which adds the image colours, attains 0.935 [0.915, 0.953] (Table~\ref{tab:recon}).
 
 \begin{table}[t]
 \centering\small
@@ -148,19 +149,20 @@ Depth edge & 3.5 / 3.6 & +0.17 & +0.56 / $-1.27$ \\
 To place these numbers in context, we compared the 3D approach with pixel-based detectors trained on the same data (Table~\ref{tab:compare}, Section~\ref{sec:flux}). NPR, CNNSpot and UnivFD attain 0.977 to 0.997. DINOv2 features of the RGB image, with the same linear classifier, attain 0.987. AEROBLADE attains 0.723.
 
 \subsection{Performance partially transfers to the hold-out set}\label{sec:flux}
-To test a further generator, we evaluated the 220-image FLUX hold-out set with the classifiers trained on the COCOAI training split, without retraining (Table~\ref{tab:compare}). The captions and real photographs are those of the test split, so this evaluation measures a change of generator only, not a change of scene distribution or data source. Concerto-3D attains 0.774, against 0.888 on the test split. Random weights attain 0.685 and depth statistics 0.512, which is chance level; Sonata attains 0.748, and Concerto on Depth Anything V2 reconstructions attains 0.796. The hand-written rules obtain 0.38 to 0.51, and the texture classifiers 0.52 to 0.55. NPR, CNNSpot and UnivFD attain 0.963 to 0.994 and DINOv2 on RGB attains 0.959; AEROBLADE attains 0.910, above its test value of 0.723. \TODO{add hold-out confidence intervals for all methods}
+To test a further generator, we evaluated the 220-image FLUX hold-out set with the classifiers trained on the COCOAI training split, without retraining (Table~\ref{tab:compare}). The captions and real photographs are those of the test split, so this evaluation measures a change of generator only, not a change of scene distribution or data source. The hand-written rules obtain 0.38 to 0.51, and the texture classifiers attain 0.52 to 0.55. Concerto-3D attains 0.774, against 0.888 on the test split. Random weights attain 0.685 and depth statistics 0.512, which is chance level; Sonata attains 0.748, and Concerto on Depth Anything V2 reconstructions attains 0.796. NPR, CNNSpot and UnivFD attain 0.963 to 0.994 and DINOv2 on RGB attains 0.959; AEROBLADE attains 0.910, above its test value of 0.723. \TODO{add remaining hold-out confidence intervals}
 
 \begin{table}[t]
 \centering\small
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lcc@{}}
 \toprule
-Method & Test [95\% CI] & Hold-out \\
+Method & Test [95\% CI] & Hold-out [95\% CI] \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Hand-written rules}}\\
 Collinearity & 0.504 [0.463, 0.543] & 0.428 \\
 Object height & 0.448 [0.328, 0.571] & 0.444 \\
-Wall corner & 0.491 [0.450, 0.532] & 0.506 \\
+Two-plane line & 0.491 [0.450, 0.532] & 0.503 [0.450, 0.557] \\
+Three-plane vertex & 0.414 [0.339, 0.490] & 0.387 [0.295, 0.473] \\
 Depth--normal & 0.521 [0.487, 0.554] & 0.381 \\
 Texture$^\dagger$ & 0.598 [0.527, 0.668] & 0.52--0.55$^\ddagger$ \\
 \midrule
@@ -183,7 +185,7 @@ DINOv2 (RGB, 2D) & 0.987 [0.977, 0.994] & 0.959 \\
 \end{table}
 
 \section{Discussion and Limitations}\label{sec:limits}
-We asked whether 3D structure can help distinguish real from generated indoor images. A classifier on a reconstructed 3D representation attains 0.888 on the test split and 0.774 on the hold-out set, whereas four of five hand-written rules remain close to chance. NPR, CNNSpot, UnivFD and DINOv2 attain higher AUROC on both.
+We asked whether 3D structure can help distinguish real from generated indoor images. A classifier on a reconstructed 3D representation attains 0.888 on the test split and 0.774 on the hold-out set, while four of the six geometric scores evaluated on the test split remain close to chance. NPR, CNNSpot, UnivFD and DINOv2 attain higher AUROC on both.
 
 The main limitation is that real and generated images are produced differently, so these results do not establish that the signal originates only in 3D structure. Real photographs are $640\times480$ and 97.6\% of them are center-cropped, whereas generated images are square, with native sizes from about $270^2$ to $1024^2$. A raw line count, which uses no geometry, attains an AUROC of 0.912 on DALL$\cdot$E 3, and 0.826 when the real class is restricted to the 35 natively square photographs (Appendix~\ref{app:conf}). The same difference may affect every method evaluated here, including the pixel-based detectors and the hold-out set. Separating the two explanations requires a rerun at a common resolution, which we did not perform.
 
@@ -203,12 +205,34 @@ The results are further limited to indoor scenes, 94\% of which are bathrooms an
 
 \textbf{Split.} A caption group is the real photograph plus the five images generated from its caption. Groups are assigned to train, validation and test (70/15/15) by a hash of the lowercased caption, so no group crosses splits; a few groups linked by identical images are merged, and a few captions are shared by more than one photograph, so a group can hold more than one real photograph and the image counts are not six times the group counts. The split is fixed for all methods.
 
-\section{The five rules}\label{app:rules}
+\section{Five geometric rule families and their six scores}\label{app:rules}
 \textbf{Collinearity across occluders.} A straight edge such as a baseboard or a door frame that is hidden by an object must reappear on the same 2D line on the other side. We detect line segments, find pairs of segments on opposite sides of an occluder, extrapolate them, and measure the angular and offset residual between them. The image score is the mean residual. The rule needs no depth, normal or camera estimate.
 
 \textbf{Object-height consistency.} Floor-standing objects of known typical height (chairs, toilets, counters) each imply a camera height, given the horizon and vertical vanishing point from GeoCalib~\cite{veicht2024} and a single-view metrology (cross-ratio) construction. In a real photo these camera heights should agree. The score is their dispersion, relative to the dispersion expected from object-height priors and pixel noise. It needs at least two such objects, so it scores only a small part of the images (15.1\% of all images).
 
-\textbf{Wall-corner reprojection.} Planes fitted to the interiors of two walls, from predicted depth and camera intrinsics, should meet where the corner appears in the image. The score is the distance between the predicted line and the visible corner, divided by the image diagonal.
+% Source: results/intersection_reproj/artifacts.zip, test/scores.jsonl, 88e9e6b66d0303b0, candidate_index 0; detail of test/c0108/real_0.jpg.
+\noindent\begin{minipage}{\linewidth}
+\begin{minipage}[c]{0.65\linewidth}
+\textbf{2-plane intersection (line) reprojection.} We detect straight edges in the image. For each edge, we use predicted depth~\cite{yang2024} and camera intrinsics~\cite{veicht2024} to fit a 3D plane on each side. We project their intersection line onto the image and measure the median perpendicular distance from points on the observed edge to the projected line.
+\captionof{figure}{Two tiled walls meet along the green segment in this detail of a real test photograph. The cyan strips supply the two plane fits. The red line projects their intersection and passes within a median distance of 0.64 px of the observed segment in the original image.}\label{fig:line-example}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.31\linewidth}
+\centering
+\includegraphics[width=0.75\linewidth]{figs/intersection_reproj_c0108.png}
+\end{minipage}
+\end{minipage}\par
+
+% Source: results/vertex_reproj/artifacts.zip, review_overlays/88e9e6b66d0303b0.png; same crop as the two-plane figure.
+\noindent\begin{minipage}{\linewidth}
+\begin{minipage}[c]{0.65\linewidth}
+\textbf{3-plane intersection (vertex) reprojection.} We detect Y junctions where three image segments meet and fit a 3D plane to each of the three surrounding regions. We project the point where the planes intersect onto the image and measure its distance from the observed junction. For both methods, the image score is the median error across accepted candidates, normalized by the image diagonal.
+\captionof{figure}{The same wall edge ends where both walls meet the floor. The shaded sectors show the samples from each surface. The green rays meet at the observed corner, and the red circle marks the projected vertex, 2.36 px away in the original image.}\label{fig:vertex-example}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.31\linewidth}
+\centering
+\includegraphics[width=0.75\linewidth]{figs/vertex_reproj_c0108.png}
+\end{minipage}
+\end{minipage}\par
 
 \textbf{Depth--normal agreement.} The surface normal implied by predicted depth (Depth Anything V2 Metric~\cite{yang2024} with GeoCalib intrinsics~\cite{veicht2024}) should agree with the normal predicted directly from the image (Marigold Normals~\cite{ke2025}). At each pixel we measure $E = 1 - N_D \cdot N_P$, where $N_D$ and $N_P$ are the two unit normals. The image score is the mean of $E$ over all valid pixels.
 
@@ -216,19 +240,20 @@ The results are further limited to indoor scenes, 94\% of which are bathrooms an
 
 \begin{table}[h]
 \centering\footnotesize
-\setlength{\tabcolsep}{2pt}
-\begin{tabular}{lcccccc}
+\setlength{\tabcolsep}{1.4pt}
+\begin{tabular}{@{}lcccccc@{}}
 \toprule
 Rule & SD2.1 & SDXL & SD3 & DALL$\cdot$E 3 & Midjourney & Pooled \\
 \midrule
 Collinearity & 0.452 [0.404, 0.505] & 0.533 [0.482, 0.586] & 0.507 [0.454, 0.556] & 0.522 [0.469, 0.572] & 0.507 [0.461, 0.560] & 0.504 [0.463, 0.543] \\
 Object height$^\S$ & 0.511 [0.364, 0.672] & 0.450 [0.312, 0.599] & 0.478 [0.326, 0.629] & 0.426 [0.286, 0.578] & 0.373 [0.218, 0.519] & 0.448 [0.328, 0.571] \\
-Wall corner & 0.503 [0.442, 0.556] & 0.476 [0.424, 0.529] & 0.436 [0.383, 0.492] & 0.547 [0.493, 0.602] & 0.492 [0.441, 0.544] & 0.491 [0.450, 0.532] \\
+Two-plane line & 0.503 [0.442, 0.556] & 0.476 [0.424, 0.529] & 0.436 [0.383, 0.492] & 0.547 [0.493, 0.602] & 0.492 [0.441, 0.544] & 0.491 [0.450, 0.532] \\
+Three-plane vertex & 0.421 [0.342, 0.506] & 0.372 [0.288, 0.459] & 0.444 [0.358, 0.531] & 0.367 [0.273, 0.464] & 0.467 [0.371, 0.558] & 0.414 [0.339, 0.490] \\
 Depth--normal & 0.483 [0.436, 0.529] & 0.473 [0.429, 0.515] & 0.393 [0.351, 0.435] & 0.675 [0.634, 0.716] & 0.581 [0.539, 0.625] & 0.521 [0.487, 0.554] \\
 Texture$^\dagger$ & 0.510 [0.415, 0.605] & 0.667 [0.587, 0.748] & 0.542 [0.449, 0.633] & 0.707 [0.614, 0.794] & 0.563 [0.465, 0.660] & 0.598 [0.527, 0.668] \\
 \bottomrule
 \end{tabular}
-\caption{Test AUROC of each rule against all real photographs, per generator, with 95\% bootstrap intervals over caption groups; the pooled column is the mean of the five and equals Table~\ref{tab:rules}. $^\S$Object height is scored on 223 of 1,326 test images, so each generator rests on 20 to 55 scored images. $^\dagger$Texture values come from the 300-image pilot (50 images per source).}
+\caption{Test AUROC for six geometric scores from five rule families. Each generator is compared with all scored real photographs. Brackets show 95\% caption-group bootstrap intervals. The pooled column averages the five generators. $^\S$Object height is scored on 223 of 1,326 test images, so each generator rests on 20 to 55 scored images. $^\dagger$Texture values come from the 300-image pilot (50 images per source).}
 \label{tab:rulegen}
 \end{table}
 
@@ -244,7 +269,7 @@ Two properties of how the dataset was built differ between real and generated im
 
 \textbf{Center-crop.} About 97.6\% of the real photos are natively non-square and are center-cropped to a square. All generated images are natively square and are not cropped. On all 8,652 images, restricting the real class to the 35 natively square real photos lowers the line-count AUROC on DALL$\cdot$E 3 from 0.912 to 0.826, and the blob-count AUROC from 0.905 to 0.790. With only 35 photographs this suggests that the crop explains part of the effect, but not all of it. The effect is also not a smooth trend inside the real class: among the 1,442 real photos alone, the correlation between resize ratio and blob count is small ($\rho=-0.015$, $p=0.57$). It appears at the boundary between the two image pipelines.
 
-Part of any low-level signal in this dataset may therefore originate in how it was constructed rather than in the 3D content of the scene. The rules were close to chance regardless, so this does not alter their result. It does imply that a high score from a low-level feature on this dataset needs a check against the resize ratio and the crop, and that we cannot rule out a similar effect in any method in this report, including our 3D model and the pixel detectors. MoGe-2 sees the same resized pixels. We did not rerun at a common resolution.
+Part of any low-level signal in this dataset may therefore originate in how it was constructed rather than in the 3D content of the scene. It does imply that a high score from a low-level feature on this dataset needs a check against the resize ratio and the crop, and that we cannot rule out a similar effect in any method in this report, including our 3D model and the pixel detectors. MoGe-2 sees the same resized pixels. We did not rerun at a common resolution.
 
 \section{Full limitations}\label{app:limits}
 \paragraph{Dataset confounds.} See Appendix~\ref{app:conf} above. A common-resolution rerun and a leave-one-generator-out experiment were not run.
