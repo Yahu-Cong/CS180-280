@@ -1,0 +1,7 @@
+numpy
+opencv-contrib-python-headless
+torch
+git+https://github.com/cvg/GeoCalib.git
+ultralytics
+matplotlib
+pytest

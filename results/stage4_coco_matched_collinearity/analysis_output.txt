@@ -1,0 +1,46 @@
+insufficient_structure counts by source: {'midjourney': 2, 'real': 1, 'sd21': 3, 'sd3': 1}
+
+=== primary: mean residual (score field: mean_score) ===
+scored: 8645  missing (insufficient_structure): 7 (0.1%)
+pooled AUROC: 0.519 (95% CI 0.503-0.534)
+  dalle3       AUROC 0.530 (CI 0.510-0.550)  n_groups=1423  paired_mean_diff=+0.007  frac_generated_higher=0.53
+  midjourney   AUROC 0.507 (CI 0.487-0.526)  n_groups=1421  paired_mean_diff=+0.001  frac_generated_higher=0.50
+  sd21         AUROC 0.475 (CI 0.455-0.495)  n_groups=1420  paired_mean_diff=-0.006  frac_generated_higher=0.48
+  sd3          AUROC 0.518 (CI 0.497-0.539)  n_groups=1422  paired_mean_diff=+0.004  frac_generated_higher=0.52
+  sdxl         AUROC 0.561 (CI 0.542-0.581)  n_groups=1423  paired_mean_diff=+0.011  frac_generated_higher=0.56
+
+=== secondary: median residual (score field: median_score) ===
+scored: 8645  missing (insufficient_structure): 7 (0.1%)
+pooled AUROC: 0.513 (95% CI 0.497-0.529)
+  dalle3       AUROC 0.532 (CI 0.511-0.551)  n_groups=1423  paired_mean_diff=+0.008  frac_generated_higher=0.52
+  midjourney   AUROC 0.505 (CI 0.485-0.524)  n_groups=1421  paired_mean_diff=+0.001  frac_generated_higher=0.51
+  sd21         AUROC 0.467 (CI 0.447-0.488)  n_groups=1420  paired_mean_diff=-0.008  frac_generated_higher=0.48
+  sd3          AUROC 0.511 (CI 0.490-0.531)  n_groups=1422  paired_mean_diff=+0.002  frac_generated_higher=0.51
+  sdxl         AUROC 0.549 (CI 0.529-0.569)  n_groups=1423  paired_mean_diff=+0.011  frac_generated_higher=0.55
+
+=== secondary: best-pair residual (score field: best_score) ===
+scored: 8645  missing (insufficient_structure): 7 (0.1%)
+pooled AUROC: 0.419 (95% CI 0.405-0.433)
+  dalle3       AUROC 0.281 (CI 0.263-0.298)  n_groups=1423  paired_mean_diff=-0.034  frac_generated_higher=0.26
+  midjourney   AUROC 0.384 (CI 0.364-0.404)  n_groups=1421  paired_mean_diff=-0.021  frac_generated_higher=0.38
+  sd21         AUROC 0.429 (CI 0.409-0.448)  n_groups=1420  paired_mean_diff=-0.007  frac_generated_higher=0.42
+  sd3          AUROC 0.529 (CI 0.510-0.549)  n_groups=1422  paired_mean_diff=+0.012  frac_generated_higher=0.52
+  sdxl         AUROC 0.472 (CI 0.453-0.493)  n_groups=1423  paired_mean_diff=-0.003  frac_generated_higher=0.45
+
+=== confound check: raw candidate-pair count (score field: num_pairs) ===
+scored: 8652  missing (insufficient_structure): 0 (0.0%)
+pooled AUROC: 0.583 (95% CI 0.570-0.596)
+  dalle3       AUROC 0.815 (CI 0.802-0.829)  n_groups=1424  paired_mean_diff=+69.045  frac_generated_higher=0.85
+  midjourney   AUROC 0.679 (CI 0.662-0.696)  n_groups=1424  paired_mean_diff=+34.343  frac_generated_higher=0.71
+  sd21         AUROC 0.500 (CI 0.484-0.517)  n_groups=1424  paired_mean_diff=+0.435  frac_generated_higher=0.49
+  sd3          AUROC 0.403 (CI 0.387-0.419)  n_groups=1424  paired_mean_diff=-19.048  frac_generated_higher=0.38
+  sdxl         AUROC 0.518 (CI 0.501-0.535)  n_groups=1424  paired_mean_diff=+0.130  frac_generated_higher=0.53
+
+=== confound check: raw line count (score field: num_lines) ===
+scored: 8652  missing (insufficient_structure): 0 (0.0%)
+pooled AUROC: 0.620 (95% CI 0.610-0.631)
+  dalle3       AUROC 0.912 (CI 0.902-0.921)  n_groups=1424  paired_mean_diff=+152.544  frac_generated_higher=0.95
+  midjourney   AUROC 0.709 (CI 0.694-0.724)  n_groups=1424  paired_mean_diff=+61.678  frac_generated_higher=0.76
+  sd21         AUROC 0.488 (CI 0.472-0.504)  n_groups=1424  paired_mean_diff=+1.550  frac_generated_higher=0.50
+  sd3          AUROC 0.414 (CI 0.399-0.429)  n_groups=1424  paired_mean_diff=-18.619  frac_generated_higher=0.40
+  sdxl         AUROC 0.579 (CI 0.563-0.594)  n_groups=1424  paired_mean_diff=+24.438  frac_generated_higher=0.62

@@ -1,0 +1,9 @@
+{
+  "geocalib_weights": "pinhole",
+  "detector": "yolov8s-seg.pt",
+  "detector_conf": 0.25,
+  "sigma_px": 3.0,
+  "same_class_logstd": 0.05,
+  "min_mask_height_px": 16,
+  "horizon_margin_px": 15
+}

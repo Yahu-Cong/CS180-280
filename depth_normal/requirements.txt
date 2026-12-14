@@ -1,0 +1,12 @@
+torch
+torchvision
+transformers
+diffusers
+accelerate
+numpy
+scipy
+pandas
+pillow
+pyyaml
+matplotlib
+git+https://github.com/cvg/GeoCalib.git

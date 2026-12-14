@@ -1,0 +1,32 @@
+# Settings of the baseline comparison (see ../BaselineComparison.md). Everything trained uses our train split only.
+train:
+  epochs: 20
+  batch_size: 64
+  crop: 224                 # random crop size for training (evaluation uses the full 256 x 256 image)
+  seed: 0
+cnnspot:                    # Wang et al., CVPR 2020: ResNet-50, blur + JPEG augmentation
+  lr: 0.0001
+  blur_prob: 0.5
+  blur_sigma: [0.0, 3.0]
+  jpeg_prob: 0.5
+  jpeg_quality: [30, 100]
+  init: [scratch, imagenet]  # both are run
+npr:                        # Tan et al., CVPR 2024: ResNet on x - nearest-resample(x, 0.5)
+  lr: 0.0001                # official default (Adam, beta1 0.9)
+univfd:                     # Ojha et al., CVPR 2023: frozen CLIP ViT-L/14 + linear layer
+  clip: openai/clip-vit-large-patch14
+  C_grid: [0.01, 0.1, 1.0, 10.0, 100.0]   # inverse regularization of the linear layer; chosen on val
+aeroblade:                  # Ricker et al., CVPR 2024: training-free autoencoder reconstruction error
+  # [name, kind, [(repository, subfolder), ...]]: the first repository that loads is used. The official defaults
+  # are CompVis/stable-diffusion-v1-1, stabilityai/stable-diffusion-2-base and kandinsky-community/kandinsky-2-1;
+  # the SD 1.x and SD 2.x autoencoders are shared across versions, so a mirror/later version is the fallback.
+  autoencoders:
+    - [sd1, kl, [[CompVis/stable-diffusion-v1-1, vae], [stable-diffusion-v1-5/stable-diffusion-v1-5, vae]]]
+    - [sd2, kl, [[stabilityai/stable-diffusion-2-base, vae], [sd2-community/stable-diffusion-2-base, vae], [sd2-community/stable-diffusion-2-1-base, vae]]]
+    - [kandinsky21, vq, [[kandinsky-community/kandinsky-2-1, movq]]]
+  seed: 1                   # generator seed for sampling the KL latents (official: 1)
+  lpips_layer: 1            # second VGG layer of LPIPS (0-based index 1); checked: official lpips_vgg_2 = second layer
+evaluation:
+  bootstrap_resamples: 1000
+  target_fpr: 0.05
+  seed: 0
