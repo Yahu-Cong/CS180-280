@@ -149,38 +149,38 @@ Depth edge & 3.5 / 3.6 & +0.17 & +0.56 / $-1.27$ \\
 To place these numbers in context, we compared the 3D approach with pixel-based detectors trained on the same data (Table~\ref{tab:compare}, Section~\ref{sec:flux}). NPR, CNNSpot and UnivFD attain 0.977 to 0.997. DINOv2 features of the RGB image, with the same linear classifier, attain 0.987. AEROBLADE attains 0.723.
 
 \subsection{Performance partially transfers to the hold-out set}\label{sec:flux}
-To test a further generator, we evaluated the 220-image FLUX hold-out set with the classifiers trained on the COCOAI training split, without retraining (Table~\ref{tab:compare}). The captions and real photographs are those of the test split, so this evaluation measures a change of generator only, not a change of scene distribution or data source. The hand-written rules obtain 0.38 to 0.51, and the texture classifiers attain 0.52 to 0.55. Concerto-3D attains 0.774, against 0.888 on the test split. Random weights attain 0.685 and depth statistics 0.512, which is chance level; Sonata attains 0.748, and Concerto on Depth Anything V2 reconstructions attains 0.796. NPR, CNNSpot and UnivFD attain 0.963 to 0.994 and DINOv2 on RGB attains 0.959; AEROBLADE attains 0.910, above its test value of 0.723. \TODO{add remaining hold-out confidence intervals}
+To test a further generator, we evaluated the 220-image FLUX hold-out set with the classifiers trained on the COCOAI training split, without retraining (Table~\ref{tab:compare}). The captions and real photographs are those of the test split, so this evaluation measures a change of generator only, not a change of scene distribution or data source. The hand-written rules obtain 0.38 to 0.51, and the texture classifiers attain 0.52 to 0.55. Concerto-3D attains 0.774, against 0.888 on the test split. Random weights attain 0.685 [0.636, 0.731] and depth statistics 0.512, which is chance level; Sonata attains 0.748 [0.704, 0.789], and Concerto on Depth Anything V2 reconstructions attains 0.796. NPR, CNNSpot and UnivFD attain 0.963 to 0.994 and DINOv2 on RGB attains 0.959; AEROBLADE attains 0.910, above its test value of 0.723.
 
 \begin{table}[t]
 \centering\small
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2.4pt}
 \begin{tabular}{@{}lcc@{}}
 \toprule
 Method & Test [95\% CI] & Hold-out [95\% CI] \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Hand-written rules}}\\
-Collinearity & 0.504 [0.463, 0.543] & 0.428 \\
-Object height & 0.448 [0.328, 0.571] & 0.444 \\
+Collinearity & 0.504 [0.463, 0.543] & 0.428 [0.380, 0.473] \\
+Object height & 0.448 [0.328, 0.571] & 0.444 [0.297, 0.598] \\
 Two-plane line & 0.491 [0.450, 0.532] & 0.503 [0.450, 0.557] \\
 Three-plane vertex & 0.414 [0.339, 0.490] & 0.387 [0.295, 0.473] \\
-Depth--normal & 0.521 [0.487, 0.554] & 0.381 \\
+Depth--normal & 0.521 [0.487, 0.554] & 0.381 [0.341, 0.416] \\
 Texture$^\dagger$ & 0.598 [0.527, 0.668] & 0.52--0.55$^\ddagger$ \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{3D cues}}\\
-Six depth statistics & 0.618 [0.580, 0.658] & 0.512 \\
-Concerto-3D & 0.888 [0.861, 0.912] & 0.774 \\
-Concerto-3D+RGB & 0.935 [0.915, 0.953] & 0.853 \\
-Concerto-3D (DAv2) & 0.884 [0.858, 0.909] & 0.796 \\
+Six depth statistics & 0.618 [0.580, 0.658] & 0.512 [0.470, 0.553] \\
+Concerto-3D & 0.888 [0.861, 0.912] & 0.774 [0.730, 0.814] \\
+Concerto-3D+RGB & 0.935 [0.915, 0.953] & 0.853 [0.817, 0.883] \\
+Concerto-3D (DAv2) & 0.884 [0.858, 0.909] & 0.796 [0.759, 0.834] \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Pixel detectors}}\\
-AEROBLADE~\cite{ricker2024} & 0.723 [0.696, 0.750] & 0.910 \\
-NPR~\cite{tan2024} & 0.977 [0.967, 0.985] & 0.977 \\
-CNNSpot~\cite{wang2020cnnspot} & 0.996 [0.994, 0.998] & 0.963 \\
-UnivFD~\cite{ojha2023} & 0.997 [0.995, 0.999] & 0.994 \\
-DINOv2 (RGB, 2D) & 0.987 [0.977, 0.994] & 0.959 \\
+AEROBLADE~\cite{ricker2024} & 0.723 [0.696, 0.750] & 0.910 [0.882, 0.934] \\
+NPR~\cite{tan2024} & 0.977 [0.967, 0.985] & 0.977 [0.967, 0.988] \\
+CNNSpot~\cite{wang2020cnnspot} & 0.996 [0.994, 0.998] & 0.963 [0.947, 0.979] \\
+UnivFD~\cite{ojha2023} & 0.997 [0.995, 0.999] & 0.994 [0.989, 0.998] \\
+DINOv2 (RGB, 2D) & 0.987 [0.977, 0.994] & 0.959 [0.943, 0.975] \\
 \bottomrule
 \end{tabular}
-\caption{Pooled (mean over five generators) AUROC on the test split, and on the FLUX hold-out set. \TODO{add 95\% bootstrap intervals for the hold-out column} DAv2: Depth Anything V2 reconstructions, scored on the hold-out set against 221 real photographs. $^\dagger$Pilot on 300 images (Table~\ref{tab:rules}). $^\ddagger$Range of three texture classifiers trained on COCOAI (0.519, 0.521, 0.545); the pilot classifier was not run on the hold-out set. All detectors are re-implemented and trained on our training split only.}
+\caption{Pooled (mean over five generators) AUROC on the test split, and on the FLUX hold-out set. DAv2: Depth Anything V2 reconstructions. $^\dagger$Pilot on 300 images (Table~\ref{tab:rules}). $^\ddagger$Range of three texture classifiers trained on COCOAI (0.519, 0.521, 0.545); the pilot classifier was not run on the hold-out set. All detectors are re-implemented and trained on our training split only.}
 \label{tab:compare}
 \end{table}
 
@@ -274,7 +274,7 @@ Part of any low-level signal in this dataset may therefore originate in how it w
 \section{Full limitations}\label{app:limits}
 \paragraph{Dataset confounds.} See Appendix~\ref{app:conf} above. A common-resolution rerun and a leave-one-generator-out experiment were not run.
 
-\paragraph{Generalization.} The only test on a further generator is the FLUX hold-out set: one generator, 220 images. \TODO{add hold-out confidence intervals} It was generated and processed by us, so its native resolution and generation settings differ from those of COCOAI, and the resolution confound applies to it as well.
+\paragraph{Generalization.} The only test on a further generator is the FLUX hold-out set: one generator, 220 images. It was generated and processed by us, so its native resolution and generation settings differ from those of COCOAI, and the resolution confound applies to it as well.
 
 \paragraph{Data scope.} About 94\% of scenes are bathrooms and kitchens. The generators are from 2023 and 2024. Results may not hold for other scene types or newer generators.
 
