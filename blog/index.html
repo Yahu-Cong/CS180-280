@@ -51,23 +51,35 @@
       <li><strong>Plane intersections.</strong> We fitted planes to the two walls below and projected their intersection back onto the photograph. We measured how far it fell from the visible seam, then repeated the test for the point where both walls meet the floor.</li>
       <li><strong>Texture.</strong> We used the estimated surface orientation to simulate a head-on view of a repeating pattern, such as floor tiles. If the orientation and the pattern agree, the tiles should form a regular grid.</li>
     </ul>
-    <div class="rules">
-      <div class="examples">
-        <figure><img src="figures/intersection_reproj_c0108.png" alt="Reprojected line along the seam between two walls">Line · 0.64 px</figure>
-        <figure><img src="figures/vertex_reproj_c0108.png" alt="Reprojected corner where the walls meet the floor">Vertex · 2.36 px</figure>
-      </div>
-      <table aria-label="Geometric rules, AUROC">
-        <thead><tr><th>AUROC</th><th>Test</th><th>FLUX.1</th></tr></thead>
-        <tbody>
-          <tr><th>Collinearity</th><td>0.504</td><td>0.428</td></tr>
-          <tr><th>Object height</th><td>0.448</td><td>0.444</td></tr>
-          <tr><th>Two-plane line</th><td>0.491</td><td>0.503</td></tr>
-          <tr><th>Three-plane vertex</th><td>0.414</td><td>0.387</td></tr>
-          <tr><th>Depth–normal</th><td>0.521</td><td>0.381</td></tr>
-        </tbody>
-      </table>
+    <div class="examples">
+      <figure>
+        <img src="figures/collinearity.png" alt="Green lines on either side of a faucet in an SD 2.1 bathroom image">
+        <figcaption><strong>Collinearity.</strong> The green segments trace the sink edge on either side of the faucet.</figcaption>
+      </figure>
+      <figure>
+        <img src="figures/intersection_reproj_c0108.png" alt="Cyan strips on two tiled walls beside the projected red line">
+        <figcaption><strong>Two walls.</strong> We estimated each wall’s orientation from the cyan strips. The projected line (red) has a median error of 0.64 px.</figcaption>
+      </figure>
+      <figure>
+        <img src="figures/vertex_reproj_c0108.png" alt="Red circle near the point where three green edges meet">
+        <figcaption><strong>Two walls and a floor.</strong> The projected corner (red circle) falls 2.36 px from the observed corner in the same photograph.</figcaption>
+      </figure>
     </div>
-    <aside>Reprojection errors for one corner in a real photograph. FLUX.1 is the unseen generator we test below.</aside>
+    <figure class="texture">
+      <img src="figures/texture.png" alt="Tile seams and grid crossings before and after correcting for perspective">
+      <figcaption><strong>Texture.</strong> After correcting for perspective, 11 of 20 predicted grid crossings line up with visible tile seams, up from 6 of 24 in the original view.</figcaption>
+    </figure>
+    <table aria-label="Geometric rules, AUROC">
+      <thead><tr><th>AUROC</th><th>Test</th><th>FLUX.1</th></tr></thead>
+      <tbody>
+        <tr><th>Collinearity</th><td>0.504</td><td>0.428</td></tr>
+        <tr><th>Object height</th><td>0.448</td><td>0.444</td></tr>
+        <tr><th>Two-plane line</th><td>0.491</td><td>0.503</td></tr>
+        <tr><th>Three-plane vertex</th><td>0.414</td><td>0.387</td></tr>
+        <tr><th>Depth–normal</th><td>0.521</td><td>0.381</td></tr>
+      </tbody>
+    </table>
+    <aside>Test scores averaged across five generators. FLUX.1 is the unseen generator we test below.</aside>
     <p>Four of the five test scores were close to chance. The vertex score went in the opposite direction to what we expected. Depth–normal disagreement varied by generator, scoring 0.675 on DALL·E 3 and 0.393 on SD 3.</p>
     <p>We tested texture separately on 300 validation images. It reached 0.598 AUROC, but simply counting the detected planes and grids reached 0.609.</p>
   </section>

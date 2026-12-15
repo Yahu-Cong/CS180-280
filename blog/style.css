@@ -17,14 +17,15 @@ h1, h2 { font-family: "Iowan Old Style", Palatino, Georgia, serif; color: #111; 
 h1 { font-size: 31px; margin: 0 auto 1rem; }
 h2 { font-size: 24px; margin: 2.65rem 0 1rem; }
 .authors { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1rem; color: #111; margin-bottom: .3rem; font-size: 15px; }
-.samples, .rules, .examples { display: grid; gap: 14px; }
-.samples { grid-template-columns: repeat(3, 1fr); }
+.samples, .examples { display: grid; gap: 14px; }
+.samples, .examples { grid-template-columns: repeat(3, 1fr); }
 figure { margin: 0; }
-img { display: block; width: 100%; aspect-ratio: 1; margin-bottom: 5px; filter: grayscale(1); }
+img { display: block; width: 100%; aspect-ratio: 1; margin-bottom: 5px; }
 .dataset { margin-top: 1.2rem; }
 strong { color: #111; }
-.rules { grid-template-columns: 44% 1fr; align-items: center; gap: 2rem; }
-.examples { grid-template-columns: 1fr 1fr; gap: 8px; }
+.examples figcaption, .texture figcaption { text-align: left; margin: .55rem 0 0; }
+.texture { margin: 1.6rem 0; }
+.texture img { aspect-ratio: auto; }
 aside, figcaption { color: #555; margin: .85rem 0; font-size: 13px; }
 table { width: 100%; border-collapse: collapse; text-align: right; }
 th, td { padding: 5px 0 5px 8px; }
@@ -51,8 +52,9 @@ ol li + li::before { content: "→"; color: #666; }
   h1 { font-size: 27px; }
   .samples { gap: 10px 6px; }
   figure, table, .dataset { font-size: 13px; }
-  .rules { grid-template-columns: 1fr; gap: 1rem; }
-  .examples { max-width: 380px; margin: auto; }
+  .examples { grid-template-columns: 1fr; }
+  .examples figure { display: grid; grid-template-columns: 38% 1fr; gap: 14px; align-items: center; }
+  .examples figcaption { margin: 0; }
   ol { display: block; }
   ol li { display: block; }
   ol li + li::before { content: "↓ "; }
@@ -62,5 +64,5 @@ ol li + li::before { content: "→"; color: #666; }
 p { margin: 1rem 0; }
 ul { padding-left: 1.3rem; }
 ul li { display: list-item; margin: .7rem 0; }
-.samples, .rules, .chart, ol { margin-block: 1.6rem 1rem; }
+.samples, .examples, .chart, ol { margin-block: 1.6rem 1rem; }
 .chart { margin-bottom: 1.6rem; }
