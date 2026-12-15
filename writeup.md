@@ -91,7 +91,7 @@ The same disagreement that averages to chance carries signal in its spatial patt
 ### 4.2 Main method: 3D scene reconstruction + pretrained 3D encoder (recon3d, Yahu)
 All parts except the last layer are frozen pretrained models; nothing is hand-designed.
 
-1. **Reconstruct.** MoGe-2 (`Ruicheng/moge-2-vitl-normal`) turns each 256 × 256 image into a metric point map (one 3D point per pixel, in metres), a validity mask, and surface normals.
+1. **Reconstruct.** MoGe-2 (`microsoft/moge-2-vitl-normal`, formerly `Ruicheng/moge-2-vitl-normal`) turns each 256 × 256 image into a metric point map (one 3D point per pixel, in metres), a validity mask, and surface normals.
 2. **Make it upright.** GeoCalib estimates gravity; the cloud is rotated so gravity points along −z, the convention the 3D encoders were pretrained with. (GeoCalib's vector points up in the camera frame despite its name; checked against floor normals.)
 3. **Cap the range.** Points farther than 20 m are dropped (MoGe-2 occasionally puts window or sky points kilometres away; one cloud was 1,460 m wide). Clouds with fewer than 1,000 remaining points get a zero embedding (9 of 8,652 images, all generated).
 4. **Encode.** The cloud (about 65,000 points, voxel grid 2 cm) goes through a frozen Point Transformer V3 encoder (`point-transformer-v3` package), which returns 1,232 features per point. Colour is passed as zeros, so the encoder sees **geometry only**: point positions and normals.

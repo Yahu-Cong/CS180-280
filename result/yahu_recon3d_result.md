@@ -8,7 +8,7 @@ All numbers are on the **test** split of the fixed COCOAI indoor split and come 
 
 ## 2. Method
 Everything except the last layer is a frozen pretrained model; nothing is hand-crafted.
-1. **3D reconstruction.** **MoGe-2** (`Ruicheng/moge-2-vitl-normal`) turns each 256 × 256 image into a metric 3D point map: one 3D point per pixel, in metres, in the camera frame, with a mask of valid pixels and surface normals.
+1. **3D reconstruction.** **MoGe-2** (`microsoft/moge-2-vitl-normal`, formerly `Ruicheng/moge-2-vitl-normal`) turns each 256 × 256 image into a metric 3D point map: one 3D point per pixel, in metres, in the camera frame, with a mask of valid pixels and surface normals.
 2. **Upright frame.** **GeoCalib** gives the direction of gravity, and each cloud is rotated so that gravity points along −z, the convention the 3D encoders were pretrained with. (GeoCalib's vector points up in the camera frame, despite its name; checked against floor normals.)
 3. **Range cap.** Points farther than 20 m from the camera are dropped, the same for every image. MoGe-2 occasionally places points far away (windows, sky); one cloud was 1,460 m wide and crashed the encoder's grid.
 4. **3D encoder.** The cloud (about 65,000 points) goes through a frozen Point Transformer V3 encoder from the `point-transformer-v3` package, which gives 1,232 features per point. The features are pooled over the points, as the mean and the maximum of each feature, giving **2,464 numbers per image**.
