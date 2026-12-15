@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detecting AI-Generated Images Using 3D Cues</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Detecting AI-Generated Images Using 3D Cues</h1>
+    <div class="authors">
+      <span>Yahu Cong</span> <span>Alexander Tsai</span>
+      <span>Jiankang Chang</span> <span>Arjun Arin Nanduri</span>
+    </div>
+    <div>UC Berkeley · COMPSCI 180/280 · Fall 2026</div>
+  </header>
+
+  <section>
+    <h2>Motivation</h2>
+    <p>Real photographs capture physical 3D scenes. Image generators learn from 2D images without explicit constraints on the underlying 3D geometry. If a table hides part of a baseboard in a generated image, for example, will the two visible ends still line up?</p>
+    <p>Could we infer enough about a scene’s 3D geometry from a single image to detect AI-generated content (AIGC)? We started with hand-crafted tests of geometric consistency, then asked whether a model could learn to distinguish photographs from generated images using a 3D reconstruction alone.</p>
+  </section>
+
+  <section>
+    <h2>Dataset and evaluation</h2>
+    <p>We chose indoor scenes because walls, floors and furniture give us plenty of straight edges and flat surfaces to measure. In MS COCOAI, five generators each produced an image from the caption of a real photograph. The six images below share one caption.</p>
+    <div class="samples">
+      <figure><img src="figures/real.png" alt="Photograph of a kitchen with wooden cabinets">Real photograph</figure>
+      <figure><img src="figures/sd21.png" alt="Generated kitchen with a built-in oven">SD 2.1</figure>
+      <figure><img src="figures/sdxl.png" alt="Generated kitchen with a central island">SDXL</figure>
+      <figure><img src="figures/sd3.png" alt="Generated kitchen with a window above the counter">SD 3</figure>
+      <figure><img src="figures/dalle3.png" alt="Generated kitchen with tools on the floor">DALL·E 3</figure>
+      <figure><img src="figures/midjourney.png" alt="Generated kitchen with peeling paint">Midjourney v6</figure>
+    </div>
+    <div class="dataset">
+      <strong>MS COCOAI</strong> · 8,652 indoor images · 256 × 256 px<br>
+      6,072 train · 1,254 validation · 1,326 test
+    </div>
+    <p>We kept images with the same caption in the same split. We report AUROC, the probability that a detector ranks a randomly chosen generated image above a randomly chosen photograph. Chance is 0.5. We average the test scores across the five generators.</p>
+  </section>
+
+  <section>
+    <h2>Hand-crafted geometric features</h2>
+    <p>We expected geometric relationships to be more consistent in photographs. We designed five tests around that hypothesis.</p>
+    <ul>
+      <li><strong>Depth–normal agreement.</strong> We estimated which way a surface faces from its depth and the camera parameters. We compared that direction with a surface normal predicted directly from the image.</li>
+      <li><strong>Collinearity.</strong> We extended straight edges across objects that obscured them and measured how far the visible segments fell out of alignment.</li>
+      <li><strong>Object height.</strong> We used the typical heights of objects such as chairs and counters to estimate the camera height. How closely did the estimates agree?</li>
+      <li><strong>Plane intersections.</strong> We fitted planes to the two walls below and projected their intersection back onto the photograph. We measured how far it fell from the visible seam, then repeated the test for the point where both walls meet the floor.</li>
+      <li><strong>Texture.</strong> We used the estimated surface orientation to simulate a head-on view of a repeating pattern, such as floor tiles. If the orientation and the pattern agree, the tiles should form a regular grid.</li>
+    </ul>
+    <div class="rules">
+      <div class="examples">
+        <figure><img src="figures/intersection_reproj_c0108.png" alt="Reprojected line along the seam between two walls">Line · 0.64 px</figure>
+        <figure><img src="figures/vertex_reproj_c0108.png" alt="Reprojected corner where the walls meet the floor">Vertex · 2.36 px</figure>
+      </div>
+      <table aria-label="Geometric rules, AUROC">
+        <thead><tr><th>AUROC</th><th>Test</th><th>FLUX.1</th></tr></thead>
+        <tbody>
+          <tr><th>Collinearity</th><td>0.504</td><td>0.428</td></tr>
+          <tr><th>Object height</th><td>0.448</td><td>0.444</td></tr>
+          <tr><th>Two-plane line</th><td>0.491</td><td>0.503</td></tr>
+          <tr><th>Three-plane vertex</th><td>0.414</td><td>0.387</td></tr>
+          <tr><th>Depth–normal</th><td>0.521</td><td>0.381</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside>Reprojection errors for one corner in a real photograph. FLUX.1 is the unseen generator we test below.</aside>
+    <p>Four of the five test scores were close to chance. The vertex score went in the opposite direction to what we expected. Depth–normal disagreement varied by generator, scoring 0.675 on DALL·E 3 and 0.393 on SD 3.</p>
+    <p>We tested texture separately on 300 validation images. It reached 0.598 AUROC, but simply counting the detected planes and grids reached 0.609.</p>
+  </section>
+
+  <section>
+    <h2>Learning from 3D reconstructions</h2>
+    <p>Each rule reduced a scene to a single measurement. What could a classifier learn if we gave it the entire reconstructed scene?</p>
+    <ol>
+      <li>Input image</li>
+      <li>MoGe-2 point cloud</li>
+      <li>Frozen Concerto encoder</li>
+      <li>Linear classifier</li>
+    </ol>
+    <p>MoGe-2 reconstructed about 65,000 points per image. We gave a pretrained 3D encoder, Concerto, each point’s position and surface normal. We kept the encoder frozen, took the mean and maximum of each feature across the points, and trained a logistic regression on the resulting vector.</p>
+    <p>With geometry alone, the classifier reached <strong>0.888 AUROC</strong>. Adding the RGB color of each point raised that to <strong>0.935</strong>.</p>
+    <table aria-label="Test AUROC by generator">
+      <thead><tr><th>Test AUROC</th><th>3D only</th><th>3D + RGB</th></tr></thead>
+      <tbody>
+        <tr><th>SD 2.1</th><td>0.880</td><td>0.934</td></tr>
+        <tr><th>SDXL</th><td>0.920</td><td>0.951</td></tr>
+        <tr><th>SD 3</th><td>0.836</td><td>0.916</td></tr>
+        <tr><th>DALL·E 3</th><td>0.931</td><td>0.955</td></tr>
+        <tr><th>Midjourney v6</th><td>0.873</td><td>0.920</td></tr>
+      </tbody>
+      <tfoot><tr><th>Mean</th><td>0.888</td><td>0.935</td></tr></tfoot>
+    </table>
+  </section>
+
+  <section>
+    <h2>What is the classifier learning?</h2>
+    <p>Could the classifier simply be picking up on room size? Six summary statistics of depth reached 0.618. Even a randomly initialized encoder reached 0.771, so some of the signal was available before pretraining.</p>
+    <figure class="chart">
+      <figcaption>Pooled test AUROC · 95% confidence intervals · Dashed line at chance (0.5)</figcaption>
+      <div>Depth statistics<i style="--score:61.8%;--low:58%;--high:65.8%"></i>0.618</div>
+      <div>Random weights<i style="--score:77.1%;--low:73.7%;--high:80.5%"></i>0.771</div>
+      <div>Sonata<i style="--score:87%;--low:84.5%;--high:89.6%"></i>0.870</div>
+      <div>Concerto-3D<i style="--score:88.8%;--low:86.1%;--high:91.2%"></i>0.888</div>
+      <div>Concerto-3D (DAv2)<i style="--score:88.4%;--low:85.8%;--high:90.9%"></i>0.884</div>
+      <div>DINOv2 (RGB)<i style="--score:98.7%;--low:97.7%;--high:99.4%"></i>0.987</div>
+    </figure>
+    <p>Replacing MoGe-2 with Depth Anything V2 (DAv2) barely changed the result. Sonata, an encoder pretrained exclusively on 3D data, also performed well.</p>
+    <p>We traced the classifier’s score back to individual points. Floors showed the largest increase in average score per point from real to generated images. Vertical surfaces accounted for about two-thirds of the points, and removing them had the largest effect in a smaller test of 30 images.</p>
+  </section>
+
+  <section>
+    <h2>Generalization to an unseen generator</h2>
+    <p>We used FLUX.1 [schnell] to generate 220 images from test captions and paired them with the corresponding photographs. We evaluated each detector without further training or tuning.</p>
+    <table aria-label="Test and hold-out AUROC">
+      <thead><tr><th>AUROC</th><th>Test</th><th>FLUX.1</th></tr></thead>
+      <tbody>
+        <tr><th>Concerto-3D</th><td>0.888</td><td>0.774</td></tr>
+        <tr><th>Concerto-3D + RGB</th><td>0.935</td><td>0.853</td></tr>
+        <tr><th>DINOv2 (RGB)</th><td>0.987</td><td>0.959</td></tr>
+        <tr><th>UnivFD</th><td>0.997</td><td>0.994</td></tr>
+      </tbody>
+    </table>
+    <p>The 3D classifier generalized to FLUX.1, though its AUROC fell from 0.888 to 0.774. The two image-based models, DINOv2 and UnivFD, scored higher on both datasets.</p>
+  </section>
+
+  <section>
+    <h2>Discussion and limitations</h2>
+    <p>What remains unclear is whether the classifier found physical inconsistencies. A depth estimator can make mistakes at a perfectly straight wall edge. Some rules also need a very specific scene. We could estimate camera height from multiple objects in only 223 of the 1,326 test images.</p>
+    <p>Image preparation matters, too. Nearly all the photographs needed a square crop, while the generated images were already square. The sources also required different amounts of resizing. On DALL·E 3, counting line segments alone reached 0.913 AUROC. A useful next test would match the original resolution and framing across sources before reconstructing each scene.</p>
+  </section>
+</main>
+</body>
+</html>
