@@ -1,8 +1,26 @@
 # Blog handoff
 
+Open [index.html](index.html) for the current article. The earlier [review copy](proposed.html) predates the interactive figures and the revised structure. Its edits have already been reviewed in part. The original notes below describe that earlier copy.
+
+## Interactive figures
+
+The five diagrams in `interactive.js` illustrate the geometric tests with adjustable examples. The point viewer reads the local `clouds.js` so the article also works offline. To rebuild it from the repository root with the MoGe-2 dependencies installed in the project environment, run
+
+```sh
+.venv/bin/python blog/scripts/moge_reconstruct.py \
+  blog/figures/c0247_real.jpg .venv/real.npz \
+  blog/figures/c0247_dalle3.jpg .venv/dalle.npz \
+  blog/figures/c0247_flux.jpg .venv/flux.npz
+.venv/bin/python blog/scripts/pack_clouds.py .venv/real.npz .venv/dalle.npz .venv/flux.npz
+```
+
+For display we sample up to 256 × 256 points, omit the farthest 1% of valid depths, center each cloud, and pack its coordinates and colors. The classifier uses the original evaluation pipeline.
+
+## Earlier review notes
+
 *Written by Claude (AI) for Arjun, as of 2026-12-15. The artifact is due today.*
 
-## Current state
+## Earlier draft
 
 The blog is ready to finish, but two decisions are needed first: which proposed edits to keep, and where to host it.
 
@@ -47,13 +65,6 @@ Each item is a self-contained yellow block, so it can be kept or dropped on its 
 - **Point-cloud renders skip gravity alignment.** They show MoGe-2's camera-frame output, not the GeoCalib-aligned cloud the classifier sees. The caption says so.
 - **"None of the work above checks…"** in the related-work list is true for the five works in the table, not a full literature search.
 - **The rule diagrams are schematic.** The camera heights in the object-height diagram (1.4 m, 2.2 m) are illustrative.
-
-## To publish
-
-1. Decide which yellow blocks to keep (Alex wrote the draft, so he should see this).
-2. Copy the kept blocks into `index.html` and remove the review markup: `<ins>`, `<del>` and the `added` class, the banner, and the review `<style>` rules that are no longer used.
-3. Turn on GitHub Pages: repo Settings → Pages → deploy from `main`, folder `/` (root). The blog will then be at `https://yahu-cong.github.io/CS180-280/blog/`. The paper link `../final_report/final_report.pdf` works from there.
-4. Check the page on a phone width; the stylesheet has a 680 px breakpoint.
 
 ## Regenerating the new figures
 

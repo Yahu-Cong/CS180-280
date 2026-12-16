@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Detecting AI-Generated Images Using 3D Cues</title>
   <link rel="stylesheet" href="style.css">
+  <script defer src="clouds.js"></script>
+  <script defer src="interactive.js"></script>
 </head>
 <body>
 <main>
@@ -15,17 +17,24 @@
       <span>Jiankang Chang</span> <span>Arjun Arin Nanduri</span>
     </div>
     <div>UC Berkeley · COMPSCI 180/280 · Fall 2026</div>
+    <div class="links"><a href="../final_report/final_report.pdf">Paper (PDF)</a> · <a href="https://github.com/Yahu-Cong/CS180-280">Code</a></div>
   </header>
-
   <section>
     <h2>Motivation</h2>
-    <p>Real photographs capture physical 3D scenes. Image generators learn from 2D images without explicit constraints on the underlying 3D geometry. If a table hides part of a baseboard in a generated image, for example, will the two visible ends still line up?</p>
-    <p>Could we infer enough about a scene’s 3D geometry from a single image to detect AI-generated content (AIGC)? We started with hand-crafted tests of geometric consistency, then asked whether a model could learn to distinguish photographs from generated images using a 3D reconstruction alone.</p>
+    <p>The photographs we take every day capture 3D scenes. Image generators learn from these photographs, but the scenes they generate don’t have to obey the same physical constraints.</p>
+    <p>Our study explores whether 3D cues can help us distinguish a real photograph from an AI-generated image.</p>
   </section>
 
   <section>
-    <h2>Dataset and evaluation</h2>
-    <p>We chose indoor scenes because walls, floors and furniture give us plenty of straight edges and flat surfaces to measure. In MS COCOAI, five generators each produced an image from the caption of a real photograph. The six images below share one caption.</p>
+    <h2>Related work</h2>
+    <p>Farid examined inconsistencies in perspective<sup><a id="cite-1" href="#ref-1" aria-label="Reference 1">[1]</a></sup> and lighting<sup><a id="cite-2" href="#ref-2" aria-label="Reference 2">[2]</a></sup> in DALL·E 2 images. Sarkar et al.<sup><a id="cite-3" href="#ref-3" aria-label="Reference 3">[3]</a></sup> trained detectors on 2D cues such as shadows, line segments and perspective fields.</p>
+    <p>Both approaches analyze geometric cues in <strong>2D</strong>. We explore a novel approach by focusing on <strong>3D cues</strong> instead.</p>
+  </section>
+
+  <section>
+    <h2>Dataset and evaluation protocol</h2>
+    <p>We restricted the study to indoor scenes to limit variation in depth estimation across settings. In our ablation study, we used the indoor version of Depth Anything V2.<sup><a id="cite-4" href="#ref-4" aria-label="Reference 4">[4]</a></sup></p>
+    <p>We selected 1,442 indoor photographs from MS COCOAI<sup><a id="cite-5" href="#ref-5" aria-label="Reference 5">[5]</a></sup> and the 7,210 images that five generators produced from their captions. We used 1,012 photographs for training, 209 for validation and 221 for testing.</p>
     <div class="samples">
       <figure><img src="figures/real.png" alt="Photograph of a kitchen with wooden cabinets">Real photograph</figure>
       <figure><img src="figures/sd21.png" alt="Generated kitchen with a built-in oven">SD 2.1</figure>
@@ -38,19 +47,48 @@
       <strong>MS COCOAI</strong> · 8,652 indoor images · 256 × 256 px<br>
       6,072 train · 1,254 validation · 1,326 test
     </div>
-    <p>We kept images with the same caption in the same split. We report AUROC, the probability that a detector ranks a randomly chosen generated image above a randomly chosen photograph. Chance is 0.5. We average the test scores across the five generators.</p>
+    <p>We kept each caption and all its images in one split. Our primary metric was the area under the ROC curve (AUROC), averaged across the five generators.</p>
   </section>
 
   <section>
-    <h2>Hand-crafted geometric features</h2>
-    <p>We expected geometric relationships to be more consistent in photographs. We designed five tests around that hypothesis.</p>
-    <ul>
-      <li><strong>Depth–normal agreement.</strong> We estimated which way a surface faces from its depth and the camera parameters. We compared that direction with a surface normal predicted directly from the image.</li>
-      <li><strong>Collinearity.</strong> We extended straight edges across objects that obscured them and measured how far the visible segments fell out of alignment.</li>
-      <li><strong>Object height.</strong> We used the typical heights of objects such as chairs and counters to estimate the camera height. How closely did the estimates agree?</li>
-      <li><strong>Plane intersections.</strong> We fitted planes to the two walls below and projected their intersection back onto the photograph. We measured how far it fell from the visible seam, then repeated the test for the point where both walls meet the floor.</li>
-      <li><strong>Texture.</strong> We used the estimated surface orientation to simulate a head-on view of a repeating pattern, such as floor tiles. If the orientation and the pattern agree, the tiles should form a regular grid.</li>
-    </ul>
+    <h2>Handcrafted geometric features</h2>
+    <p>We designed five tests around geometric relationships we expected image generators to struggle with.</p>
+    <figure class="rule">
+      <figcaption><strong>1. Collinearity</strong>We extended a straight edge across an object that hid part of it, then measured the offset between the two visible segments.</figcaption>
+      <div>
+        <svg viewBox="0 0 290 148" role="img" aria-label="Collinearity diagram"></svg>
+        <label>Vertical offset <output></output><input type="range" min="0" max="32" value="12"></label>
+      </div>
+    </figure>
+    <figure class="rule">
+      <figcaption><strong>2. Object height</strong>A counter and a chair on the same floor should give us roughly the same estimate of how high the camera was. We used each object’s typical height and its position in the image to estimate the camera height, then measured how far the estimates disagreed.</figcaption>
+      <div>
+        <svg viewBox="0 0 290 148" role="img" aria-label="Object height diagram"></svg>
+        <label>Camera height from chair <output></output><input type="range" min="10" max="24" value="19"></label>
+      </div>
+    </figure>
+    <figure class="rule">
+      <figcaption><strong>3. Plane intersections</strong>We treated each wall as a plane and projected the line where two walls intersect back onto the image. We measured its distance from the visible seam and repeated the test for the corner where both walls meet the floor.</figcaption>
+      <div>
+        <svg viewBox="0 0 290 148" role="img" aria-label="Plane intersections diagram"></svg>
+        <label>Projected seam offset <output></output><input type="range" min="0" max="50" value="18"></label>
+      </div>
+    </figure>
+    <figure class="rule">
+      <figcaption><strong>4. Depth–normal agreement</strong>We estimated the direction a surface faces from its depth and the camera parameters. We then measured the angle between that direction and the surface normal predicted directly from the image.</figcaption>
+      <div>
+        <svg viewBox="0 0 290 148" role="img" aria-label="Depth–normal agreement diagram"></svg>
+        <label>Angle between normals <output></output><input type="range" min="0" max="65" value="28"></label>
+      </div>
+    </figure>
+    <figure class="rule">
+      <figcaption><strong>5. Texture</strong>We used the estimated surface orientation to view a tiled floor head-on. If the estimate is accurate and the tiles are regular, the seams should form an evenly spaced grid.</figcaption>
+      <div>
+        <svg viewBox="0 0 290 148" role="img" aria-label="Texture diagram"></svg>
+        <label>Perspective correction <output></output><input type="range" min="0" max="100" value="65"></label>
+      </div>
+    </figure>
+    <details><summary>Measurements on example images</summary>
     <div class="examples">
       <figure>
         <img src="figures/collinearity.png" alt="Green lines on either side of a faucet in an SD 2.1 bathroom image">
@@ -69,32 +107,132 @@
       <img src="figures/texture.png" alt="Tile seams and grid crossings before and after correcting for perspective">
       <figcaption><strong>Texture.</strong> After correcting for perspective, 11 of 20 predicted grid crossings line up with visible tile seams, up from 6 of 24 in the original view.</figcaption>
     </figure>
-    <table aria-label="Geometric rules, AUROC">
-      <thead><tr><th>AUROC</th><th>Test</th><th>FLUX.1</th></tr></thead>
-      <tbody>
-        <tr><th>Collinearity</th><td>0.504</td><td>0.428</td></tr>
-        <tr><th>Object height</th><td>0.448</td><td>0.444</td></tr>
-        <tr><th>Two-plane line</th><td>0.491</td><td>0.503</td></tr>
-        <tr><th>Three-plane vertex</th><td>0.414</td><td>0.387</td></tr>
-        <tr><th>Depth–normal</th><td>0.521</td><td>0.381</td></tr>
-      </tbody>
-    </table>
-    <aside>Test scores averaged across five generators. FLUX.1 is the unseen generator we test below.</aside>
-    <p>Four of the five test scores were close to chance. The vertex score went in the opposite direction to what we expected. Depth–normal disagreement varied by generator, scoring 0.675 on DALL·E 3 and 0.393 on SD 3.</p>
-    <p>We tested texture separately on 300 validation images. It reached 0.598 AUROC, but simply counting the detected planes and grids reached 0.609.</p>
+    </details>
+    <p>Most of our handcrafted tests performed close to chance (0.5 AUROC). Four of the five scores on the test set fell between 0.448 and 0.521. We report the <a href="#rules">individual results</a> in the appendix.</p>
   </section>
 
   <section>
     <h2>Learning from 3D reconstructions</h2>
-    <p>Each rule reduced a scene to a single measurement. What could a classifier learn if we gave it the entire reconstructed scene?</p>
-    <ol>
-      <li>Input image</li>
-      <li>MoGe-2 point cloud</li>
-      <li>Frozen Concerto encoder</li>
-      <li>Linear classifier</li>
+    <p>We suspected that reducing a room to a single measurement discarded useful information about how its surfaces fit together. We turned to a more deep-learning-esque approach to capture those relationships across the entire scene.</p>
+    <figure class="pipeline">
+      <ol>
+        <li><img src="figures/c0247_real.jpg" alt="Bathroom photograph">Input image</li>
+        <li><canvas id="cloud-preview" width="240" height="240" aria-label="Oblique view of the reconstructed bathroom"></canvas>MoGe-2 point cloud</li>
+        <li>
+          <svg viewBox="0 0 120 120" aria-label="Mean and maximum pooling of point features" role="img">
+            <defs><pattern id="cells" width="9" height="9" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="7" height="7" fill="#777"/></pattern></defs>
+            <path fill="url(#cells)" d="M9 27h45v63H9z M90 27h18v63H90z"/>
+            <path fill="none" stroke="currentColor" d="M59 58H84m-5-5 5 5-5 5"/>
+          </svg>Concerto features
+        </li>
+        <li>
+          <svg viewBox="0 0 120 120" role="img" aria-label="Test score of minus 4.91, classified as a photograph">
+            <text x="60" y="49" font-size="21" text-anchor="middle">−4.91</text>
+            <path stroke="#777" d="M6 67H114 M60 61V73"/>
+            <circle cx="16" cy="67" r="4"/>
+            <text x="60" y="89" text-anchor="middle" font-size="12">Photograph</text>
+          </svg>Linear classifier
+        </li>
+      </ol>
+      <figcaption>For this photograph, the classifier gave a score of −4.91. Scores above zero indicate a generated image.</figcaption>
+    </figure>
+    <p>MoGe-2<sup><a id="cite-6" href="#ref-6" aria-label="Reference 6">[6]</a></sup> reconstructed about 65,000 points per image. We aligned the point cloud with gravity and passed each point’s position and surface normal to Concerto,<sup><a id="cite-7" href="#ref-7" aria-label="Reference 7">[7]</a></sup> a pretrained 3D encoder.</p>
+    <p>Concerto produced 1,232 features per point. We took the mean and maximum of each feature across the point cloud, giving us 2,464 values per image. We kept Concerto’s weights fixed and trained only the logistic regression classifier.</p>
+    <figure class="viewer">
+      <label>Image <select id="scene"><option>Photograph</option><option>DALL·E 3</option><option>FLUX.1</option></select></label>
+      <div class="views">
+        <img src="figures/c0247_real.jpg" alt="Source image of a bathroom with green tile">
+        <canvas tabindex="0" aria-label="3D reconstruction. Use arrows to rotate, Shift and arrows to pan, plus and minus to zoom."></canvas>
+      </div>
+      <div class="tools"><button aria-pressed="true">Rotate</button><button aria-pressed="false">Pan</button><button aria-label="Zoom out">−</button><button aria-label="Zoom in">+</button><button>Top view</button><button>Reset</button></div>
+      <figcaption>Drag the reconstruction to rotate or pan. All three images share the caption “A bathtub is in a bathroom with green tile.”</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Evaluation and generalization</h2>
+    <p>We compared the 3D classifier, with and without color, against two image-based models, DINOv2<sup><a id="cite-8" href="#ref-8" aria-label="Reference 8">[8]</a></sup> and UnivFD.<sup><a id="cite-9" href="#ref-9" aria-label="Reference 9">[9]</a></sup></p>
+    <table aria-label="Overall MS COCOAI test results">
+      <thead><tr><th>Model</th><th>Test AUROC</th></tr></thead>
+      <tbody>
+        <tr><th>Concerto-3D</th><td>0.888</td></tr>
+        <tr><th>Concerto-3D + RGB</th><td>0.935</td></tr>
+        <tr><th>DINOv2 (RGB)</th><td>0.987</td></tr>
+        <tr><th>UnivFD</th><td>0.997</td></tr>
+      </tbody>
+    </table>
+    <h3>Generalization to an unseen generator</h3>
+    <p>A famous issue with AI image detection is that detectors trained on one set of generators can struggle with images from a new generator.<sup><a href="#ref-9" aria-label="Reference 9">[9]</a></sup> To test this, we generated 220 images with FLUX.1 [schnell]<sup><a id="cite-10" href="#ref-10" aria-label="Reference 10">[10]</a></sup> using test captions and paired them with the corresponding photographs. We evaluated each model without retraining.</p>
+    <p>Adding color raised the classifier’s AUROC from 0.888 to <strong>0.935</strong> across the five original generators and from 0.774 to <strong>0.853</strong> on FLUX.1. The <a href="#results">appendix</a> gives the full comparison.</p>
+  </section>
+
+  <section>
+    <h2>Additional experiments</h2>
+    <h3>Ablation studies</h3>
+    <p>Our studies illustrate how well our findings generalize across models. There are also clear, tangible benefits to pretraining the encoder and using a deep learning approach over handcrafted features.</p>
+    <ul class="ablations">
+      <li><strong>Changing the depth estimator.</strong> Replacing MoGe-2 with Depth Anything V2 and GeoCalib lowered AUROC by 0.004, from 0.888 to 0.884.</li>
+      <li><strong>Changing the encoder.</strong> Sonata,<sup><a id="cite-11" href="#ref-11" aria-label="Reference 11">[11]</a></sup> pretrained exclusively on 3D data, reached 0.870 AUROC, a decrease of 0.018.</li>
+      <li><strong>Removing pretraining.</strong> Randomly initializing the encoder reduced AUROC by 0.117, to 0.771.</li>
+      <li><strong>Summarizing scene depth.</strong> Replacing the encoder with <a href="#depth">six measurements of depth and scene size</a> reduced AUROC by 0.270, to 0.618.</li>
+    </ul>
+    <h3>Case study</h3>
+    <p>To better understand why the model made the predictions it did, we traced the classifier’s score back to individual points. Floor points showed the largest average difference between real and generated images. Walls and other vertical surfaces accounted for about two-thirds of all points, so we also tested what happened when we removed entire surface types.</p>
+    <figure class="cases">
+      <div><img src="figures/probe_sd3_removal.png" alt="Red patches across the back wall of a generated shower">SD 3</div>
+      <div><img src="figures/probe_real_removal.png" alt="Blue patches on the walls of a photographed bathroom">Photograph</div>
+      <figcaption>We removed one patch of points at a time and scored the scene again. Red marks patches that favored a generated image. Blue marks patches that favored a photograph.</figcaption>
+    </figure>
+    <p>Across 30 high-confidence predictions, removing vertical surfaces had the largest average effect. In the shower above, removing them lowered the score from 5.97 to 1.68. In the photograph, it raised the score from −5.30 to −0.90. Both predictions became less confident.</p>
+    <p>We suspect the background of a scene plays a heavy role in the model’s decision. The photograph it most confidently misclassified shows knives on a magnetic strip. The highest-scoring DALL·E 3 image came from the same caption. Both are close-ups of a wall, which may ultimately affect how effective adding depth is.</p>
+    <details><summary>Examples of correct and incorrect predictions</summary>
+    <figure class="full"><img src="figures/gallery.png" alt="Four rows of five images: most confident generated, most confident real, missed generated images and false alarms on real photos"><figcaption>Top row: the highest-scoring image from each generator. Other rows: the five lowest- or highest-scoring images in each group.</figcaption></figure>
+    </details>
+  </section>
+
+  <section>
+    <h2>Discussion and limitations</h2>
+    <p>Our classifier, given the full 3D reconstruction with color (3D + RGB), reached <strong>0.935 AUROC</strong>. Our model also shows strong generalization ability, reaching <strong>0.853 AUROC</strong> on FLUX.1.</p>
+    <p>While frontier methods such as UnivFD scored higher, our work remains preliminary and exploratory. Our method also offers a way to interpret the results by tracing predictions back to individual surfaces in a scene. This could be particularly useful for businesses investigating fraud involving AI-generated images.</p>
+    <p>Further work would involve testing across a more diverse set of scenes and a more diverse set of images, as well as testing a full training pipeline by unfreezing the backbone of our 3D reconstruction models.</p>
+  </section>
+
+  <section>
+    <h2>References</h2>
+    <ol class="references">
+      <li id="ref-1">H. Farid (2022). <a href="https://arxiv.org/abs/2206.14617">Perspective (in)consistency of paint by text</a>. <a href="#cite-1" aria-label="Back to citation 1">Return</a></li>
+      <li id="ref-2">H. Farid (2022). <a href="https://arxiv.org/abs/2207.13744">Lighting (in)consistency of paint by text</a>. <a href="#cite-2" aria-label="Back to citation 2">Return</a></li>
+      <li id="ref-3">A. Sarkar et al. (CVPR 2024). <a href="https://arxiv.org/abs/2311.17138">Shadows Don’t Lie and Lines Can’t Bend! Generative Models Don’t Know Projective Geometry… for Now</a>. <a href="#cite-3" aria-label="Back to citation 3">Return</a></li>
+      <li id="ref-4">L. Yang et al. (2024). <a href="https://github.com/DepthAnything/Depth-Anything-V2/tree/main/metric_depth">Depth Anything V2, metric depth models</a>. <a href="#cite-4" aria-label="Back to citation 4">Return</a></li>
+      <li id="ref-5">R. Roy et al. (2026). <a href="https://arxiv.org/abs/2601.00553">A comprehensive dataset for human vs. AI generated image detection (MS COCOAI)</a>. <a href="#cite-5" aria-label="Back to citation 5">Return</a></li>
+      <li id="ref-6">R. Wang et al. (2025). <a href="https://arxiv.org/abs/2507.02546">MoGe-2: Accurate Monocular Geometry with Metric Scale and Sharp Details</a>. <a href="#cite-6" aria-label="Back to citation 6">Return</a></li>
+      <li id="ref-7">Y. Zhang et al. (2025). <a href="https://arxiv.org/abs/2510.23607">Concerto: Joint 2D–3D Self-Supervised Learning Emerges Spatial Representations</a>. <a href="#cite-7" aria-label="Back to citation 7">Return</a></li>
+      <li id="ref-8">M. Oquab et al. (2023). <a href="https://arxiv.org/abs/2304.07193">DINOv2: Learning Robust Visual Features without Supervision</a>. <a href="#cite-8" aria-label="Back to citation 8">Return</a></li>
+      <li id="ref-9">U. Ojha, Y. Li and Y. J. Lee (CVPR 2023). <a href="https://arxiv.org/abs/2302.10174">Towards Universal Fake Image Detectors that Generalize Across Generative Models</a>. <a href="#cite-9" aria-label="Back to citation 9">Return</a></li>
+      <li id="ref-10">Black Forest Labs (2024). <a href="https://huggingface.co/black-forest-labs/FLUX.1-schnell">FLUX.1 [schnell] model card</a>. <a href="#cite-10" aria-label="Back to citation 10">Return</a></li>
+      <li id="ref-11">X. Wu et al. (CVPR 2025). <a href="https://arxiv.org/abs/2503.16429">Sonata: Self-supervised Learning of Reliable Point Representations</a>. <a href="#cite-11" aria-label="Back to citation 11">Return</a></li>
     </ol>
-    <p>MoGe-2 reconstructed about 65,000 points per image. We gave a pretrained 3D encoder, Concerto, each point’s position and surface normal. We kept the encoder frozen, took the mean and maximum of each feature across the points, and trained a logistic regression on the resulting vector.</p>
-    <p>With geometry alone, the classifier reached <strong>0.888 AUROC</strong>. Adding the RGB color of each point raised that to <strong>0.935</strong>.</p>
+  </section>
+
+  <section id="appendix">
+    <h2>Appendix</h2>
+    <h3 id="results">Test and hold-out results</h3>
+    <p>Each test AUROC averages five comparisons, one per generator against the real photographs. The hold-out column compares FLUX.1 images with their corresponding photographs.</p>
+    <table aria-label="Test and hold-out AUROC">
+      <thead><tr><th>AUROC</th><th>Test</th><th>FLUX.1</th></tr></thead>
+      <tbody>
+        <tr><th>Concerto-3D</th><td>0.888</td><td>0.774</td></tr>
+        <tr><th>Concerto-3D + RGB</th><td>0.935</td><td>0.853</td></tr>
+        <tr><th>DINOv2 (RGB)</th><td>0.987</td><td>0.959</td></tr>
+        <tr><th>UnivFD</th><td>0.997</td><td>0.994</td></tr>
+        <tr><th>Depth Anything V2 + Concerto</th><td>0.884</td><td>0.796</td></tr>
+        <tr><th>Six depth statistics</th><td>0.618</td><td>0.512</td></tr>
+        <tr><th>AEROBLADE</th><td>0.723</td><td>0.910</td></tr>
+        <tr><th>NPR</th><td>0.977</td><td>0.977</td></tr>
+        <tr><th>CNNSpot</th><td>0.996</td><td>0.963</td></tr>
+      </tbody>
+    </table>
+    <h3>Results by generator</h3>
     <table aria-label="Test AUROC by generator">
       <thead><tr><th>Test AUROC</th><th>3D only</th><th>3D + RGB</th></tr></thead>
       <tbody>
@@ -106,43 +244,38 @@
       </tbody>
       <tfoot><tr><th>Mean</th><td>0.888</td><td>0.935</td></tr></tfoot>
     </table>
-  </section>
-
-  <section>
-    <h2>What is the classifier learning?</h2>
-    <p>Could the classifier simply be picking up on room size? Six summary statistics of depth reached 0.618. Even a randomly initialized encoder reached 0.771, so some of the signal was available before pretraining.</p>
+    <details><summary>All methods by generator</summary>
+    <figure class="full"><img src="figures/heatmap_auroc.png" alt="Heatmap of test AUROC for sixteen methods across five generators"><figcaption>Test AUROC per generator, each generator against all real test images; 0.5 is chance. Rule values are from the final report, and texture comes from a 300-image pilot.</figcaption></figure>
+    </details>
+    <h3 id="rules">Handcrafted features</h3>
+    <p>The plane intersection test produced two scores, one for a seam and one for a corner. The corner error tended to be larger in photographs, contrary to our prediction.</p>
+    <table aria-label="Geometric rules, AUROC">
+      <thead><tr><th>AUROC</th><th>Test</th><th>FLUX.1</th></tr></thead>
+      <tbody>
+        <tr><th>Collinearity</th><td>0.504</td><td>0.428</td></tr>
+        <tr><th>Object height</th><td>0.448</td><td>0.444</td></tr>
+        <tr><th>Two-plane line</th><td>0.491</td><td>0.503</td></tr>
+        <tr><th>Three-plane vertex</th><td>0.414</td><td>0.387</td></tr>
+        <tr><th>Depth–normal</th><td>0.521</td><td>0.381</td></tr>
+      </tbody>
+    </table>
+    <p>We could estimate camera height from two or more objects in only 223 of the 1,326 test images. We evaluated texture separately on 300 validation images, where it reached 0.598 AUROC.</p>
+    <h3 id="depth">Depth and scene size</h3>
+    <p>For each reconstruction, we measured the median depth, the 10th and 90th percentiles of depth, the difference between those percentiles, the fraction of pixels with valid depth, and the mean distance of the 3D points from their centroid.</p>
     <figure class="chart">
       <figcaption>Pooled test AUROC · 95% confidence intervals · Dashed line at chance (0.5)</figcaption>
       <div>Depth statistics<i style="--score:61.8%;--low:58%;--high:65.8%"></i>0.618</div>
       <div>Random weights<i style="--score:77.1%;--low:73.7%;--high:80.5%"></i>0.771</div>
       <div>Sonata<i style="--score:87%;--low:84.5%;--high:89.6%"></i>0.870</div>
-      <div>Concerto-3D<i style="--score:88.8%;--low:86.1%;--high:91.2%"></i>0.888</div>
+      <div class="hl">Concerto-3D<i style="--score:88.8%;--low:86.1%;--high:91.2%"></i>0.888</div>
       <div>Concerto-3D (DAv2)<i style="--score:88.4%;--low:85.8%;--high:90.9%"></i>0.884</div>
       <div>DINOv2 (RGB)<i style="--score:98.7%;--low:97.7%;--high:99.4%"></i>0.987</div>
     </figure>
-    <p>Replacing MoGe-2 with Depth Anything V2 (DAv2) barely changed the result. Sonata, an encoder pretrained exclusively on 3D data, also performed well.</p>
-    <p>We traced the classifier’s score back to individual points. Floors showed the largest increase in average score per point from real to generated images. Vertical surfaces accounted for about two-thirds of the points, and removing them had the largest effect in a smaller test of 30 images.</p>
-  </section>
-
-  <section>
-    <h2>Generalization to an unseen generator</h2>
-    <p>We used FLUX.1 [schnell] to generate 220 images from test captions and paired them with the corresponding photographs. We evaluated each detector without further training or tuning.</p>
-    <table aria-label="Test and hold-out AUROC">
-      <thead><tr><th>AUROC</th><th>Test</th><th>FLUX.1</th></tr></thead>
-      <tbody>
-        <tr><th>Concerto-3D</th><td>0.888</td><td>0.774</td></tr>
-        <tr><th>Concerto-3D + RGB</th><td>0.935</td><td>0.853</td></tr>
-        <tr><th>DINOv2 (RGB)</th><td>0.987</td><td>0.959</td></tr>
-        <tr><th>UnivFD</th><td>0.997</td><td>0.994</td></tr>
-      </tbody>
-    </table>
-    <p>The 3D classifier generalized to FLUX.1, though its AUROC fell from 0.888 to 0.774. The two image-based models, DINOv2 and UnivFD, scored higher on both datasets.</p>
-  </section>
-
-  <section>
-    <h2>Discussion and limitations</h2>
-    <p>What remains unclear is whether the classifier found physical inconsistencies. A depth estimator can make mistakes at a perfectly straight wall edge. Some rules also need a very specific scene. We could estimate camera height from multiple objects in only 223 of the 1,326 test images.</p>
-    <p>Image preparation matters, too. Nearly all the photographs needed a square crop, while the generated images were already square. The sources also required different amounts of resizing. On DALL·E 3, counting line segments alone reached 0.912 AUROC. A useful next test would match the original resolution and framing across sources before reconstructing each scene.</p>
+    <details><summary>ROC curves and score distributions</summary>
+    <figure class="full"><img src="figures/roc.png" alt="ROC curves: DINOv2 highest, then Concerto-3D and Sonata, then random weights, depth statistics and the depth–normal rule near the diagonal"><figcaption>ROC curves on all 1,326 test images, with the five generators pooled into one generated class. Up and to the left is better; the dotted diagonal is chance.</figcaption></figure>
+    <p>At a 10% false positive rate, Concerto-3D detected 69% of generated images. At the default threshold of zero, it detected 86% but also flagged 26% of photographs.</p>
+    <figure class="full"><img src="figures/score_hist.png" alt="Histograms of Concerto-3D scores for real and generated images, one panel per generator"><figcaption>Concerto-3D scores for real (blue) and generated (red) test images, one panel per generator. The real histogram is the same in every panel. Scores are log-odds; the dotted line is 0.</figcaption></figure>
+    </details>
   </section>
 </main>
 </body>
