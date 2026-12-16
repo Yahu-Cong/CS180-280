@@ -1,6 +1,12 @@
 # Blog handoff
 
-Open [index.html](index.html) for the current article. The earlier [review copy](proposed.html) predates the interactive figures and the revised structure. Its edits have already been reviewed in part. The original notes below describe that earlier copy.
+Open [index.html](index.html) for the current article. The old review copy (`proposed.html`) has been deleted; its useful parts are in `index.html`.
+
+## Story restructure (Claude, 2026-12-15)
+
+`index.html` now follows the order the work happened: kicker "CS 180/280 Final Project" → Motivation (why detection matters, class inspiration, pointer to the paper) → Background (pixel, embedding and training-free detectors, then Farid and Sarkar) → Handcrafted tests (each tied to a lecture) → Dataset and evaluation → Initial results (rule table, moved from the appendix) → Learning from 3D reconstructions → Evaluation (full comparison table, moved from the appendix) and FLUX.1 → Additional experiments → Discussion.
+
+Every new or rewritten sentence is wrapped in `<mark>` (yellow); new figures and tables carry `class="added"`. Text that was only moved is not highlighted. Three references are new (CNNSpot, NPR, AEROBLADE), and all citation numbers were renumbered by first appearance. To drop the highlighting, delete the `.added`, `table.added` and `mark` rules at the end of `style.css`.
 
 ## Yellow blocks in index.html (added by Claude, 2026-12-15)
 

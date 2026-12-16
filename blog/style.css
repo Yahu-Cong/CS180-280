@@ -171,9 +171,13 @@ button[aria-pressed=true] { font-weight: 600; }
   .pipeline li:nth-child(3)::before { content: none; }
 }
 
-/* Additions highlighted for review: remove the .added rule to drop the highlight */
+/* Highlights for review: delete the .added, table.added and mark rules below to drop them */
 .added { background: #fff3a3; padding: .6rem .8rem; margin-inline: -.8rem; border-radius: 4px; }
 .strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 0 0 .4rem; }
 .strip figure { margin: 0; font: 11px var(--sans); }
 .strip img { aspect-ratio: auto; }
 @media (max-width: 680px) { .strip { grid-template-columns: repeat(4, 1fr); } }
+mark { background: #fff3a3; color: inherit; padding: 0 .1em; }
+.kicker { font: 13px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #555; margin-bottom: .5rem; }
+.note { font: 13px/1.5 var(--sans); color: #555; }
+table.added { margin-inline: 0; padding: 0; }
