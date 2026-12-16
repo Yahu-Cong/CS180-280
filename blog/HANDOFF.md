@@ -2,6 +2,16 @@
 
 Open [index.html](index.html) for the current article. The earlier [review copy](proposed.html) predates the interactive figures and the revised structure. Its edits have already been reviewed in part. The original notes below describe that earlier copy.
 
+## Yellow blocks in index.html (added by Claude, 2026-12-15)
+
+Three figures from the review copy that were not yet in the article are now in `index.html`, highlighted yellow (`.added` in `style.css`):
+
+- the per-surface attribution bar chart (`chart_attribution.png`) in the case study, which shows the floor result the text describes;
+- the surface-removal bar charts (`probe_sd3_bars.png`, `probe_real_bars.png`) below the patch maps; each bar is the full score minus the score with that surface removed;
+- the seven-source "green tile bathroom" strip (`c0247_*.jpg`) in the FLUX.1 section.
+
+To keep them and drop the highlight, delete the `.added` rule at the end of `style.css`. To drop one, delete its `<figure class="... added">` block.
+
 ## Interactive figures
 
 The five diagrams in `interactive.js` illustrate the geometric tests with adjustable examples. The point viewer reads the local `clouds.js` so the article also works offline. To rebuild it from the repository root with the MoGe-2 dependencies installed in the project environment, run

@@ -163,6 +163,18 @@
     </table>
     <h3>Generalization to an unseen generator</h3>
     <p>A famous issue with AI image detection is that detectors trained on one set of generators can struggle with images from a new generator.<sup><a href="#ref-9" aria-label="Reference 9">[9]</a></sup> To test this, we generated 220 images with FLUX.1 [schnell]<sup><a id="cite-10" href="#ref-10" aria-label="Reference 10">[10]</a></sup> using test captions and paired them with the corresponding photographs. We evaluated each model without retraining.</p>
+    <figure class="added">
+      <div class="strip">
+        <figure><img src="figures/c0247_real.jpg" alt="Real bathroom with green tile">Real</figure>
+        <figure><img src="figures/c0247_sd21.jpg" alt="SD 2.1 bathroom">SD 2.1</figure>
+        <figure><img src="figures/c0247_sdxl.jpg" alt="SDXL bathroom">SDXL</figure>
+        <figure><img src="figures/c0247_sd3.jpg" alt="SD 3 bathroom">SD 3</figure>
+        <figure><img src="figures/c0247_dalle3.jpg" alt="DALL·E 3 bathroom">DALL·E 3</figure>
+        <figure><img src="figures/c0247_midjourney.jpg" alt="Midjourney bathroom">Midjourney</figure>
+        <figure><img src="figures/c0247_flux.jpg" alt="FLUX.1 bathroom with a clawfoot tub"><strong>FLUX.1</strong></figure>
+      </div>
+      <figcaption>“A bathtub is in a bathroom with green tile.” The classifier was trained on the first six sources and never saw FLUX.1.</figcaption>
+    </figure>
     <p>Adding color raised the classifier’s AUROC from 0.888 to <strong>0.935</strong> across the five original generators and from 0.774 to <strong>0.853</strong> on FLUX.1. The <a href="#results">appendix</a> gives the full comparison.</p>
   </section>
 
@@ -178,10 +190,19 @@
     </ul>
     <h3>Case study</h3>
     <p>To better understand why the model made the predictions it did, we traced the classifier’s score back to individual points. Floor points showed the largest average difference between real and generated images. Walls and other vertical surfaces accounted for about two-thirds of all points, so we also tested what happened when we removed entire surface types.</p>
+    <figure class="full added">
+      <img style="max-width:560px;margin-inline:auto;display:block" src="figures/chart_attribution.png" alt="Bar chart of average score per point, generated minus real, by surface type">
+      <figcaption>Average score per point in generated images minus real images, over all 1,326 test images (units of 10<sup>−4</sup>). Positive values push toward “generated”. Ceiling points (3% of the total) are not shown.</figcaption>
+    </figure>
     <figure class="cases">
       <div><img src="figures/probe_sd3_removal.png" alt="Red patches across the back wall of a generated shower">SD 3</div>
       <div><img src="figures/probe_real_removal.png" alt="Blue patches on the walls of a photographed bathroom">Photograph</div>
       <figcaption>We removed one patch of points at a time and scored the scene again. Red marks patches that favored a generated image. Blue marks patches that favored a photograph.</figcaption>
+    </figure>
+    <figure class="cases added">
+      <div><img src="figures/probe_sd3_bars.png" alt="Bars: removing walls lowers the generated shower's score by 4.3">SD 3</div>
+      <div><img src="figures/probe_real_bars.png" alt="Bars: removing walls raises the photograph's score by 4.4">Photograph</div>
+      <figcaption>How much each surface type contributed to the score: the full score minus the score with that surface removed. Positive bars pushed toward “generated”, negative bars toward “real”. In both images the walls contributed the most.</figcaption>
     </figure>
     <p>Across 30 high-confidence predictions, removing vertical surfaces had the largest average effect. In the shower above, removing them lowered the score from 5.97 to 1.68. In the photograph, it raised the score from −5.30 to −0.90. Both predictions became less confident.</p>
     <p>We suspect the background of a scene plays a heavy role in the model’s decision. The photograph it most confidently misclassified shows knives on a magnetic strip. The highest-scoring DALL·E 3 image came from the same caption. Both are close-ups of a wall, which may ultimately affect how effective adding depth is.</p>

@@ -170,3 +170,10 @@ button[aria-pressed=true] { font-weight: 600; }
   .pipeline li { font-size: 12px; }
   .pipeline li:nth-child(3)::before { content: none; }
 }
+
+/* Additions highlighted for review: remove the .added rule to drop the highlight */
+.added { background: #fff3a3; padding: .6rem .8rem; margin-inline: -.8rem; border-radius: 4px; }
+.strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 0 0 .4rem; }
+.strip figure { margin: 0; font: 11px var(--sans); }
+.strip img { aspect-ratio: auto; }
+@media (max-width: 680px) { .strip { grid-template-columns: repeat(4, 1fr); } }
