@@ -211,28 +211,24 @@ The results are further limited to indoor scenes, 94\% of which are bathrooms an
 \textbf{Object-height consistency.} Floor-standing objects of known typical height (chairs, toilets, counters) each imply a camera height, given the horizon and vertical vanishing point from GeoCalib~\cite{veicht2024} and a single-view metrology (cross-ratio) construction. In a real photo these camera heights should agree. The score is their dispersion, relative to the dispersion expected from object-height priors and pixel noise. It needs at least two such objects, so it scores only a small part of the images (15.1\% of all images).
 
 % Source: results/intersection_reproj/artifacts.zip, test/scores.jsonl, 88e9e6b66d0303b0, candidate_index 0; detail of test/c0108/real_0.jpg.
-\noindent\begin{minipage}{\linewidth}
-\begin{minipage}[c]{0.65\linewidth}
-\textbf{2-plane intersection (line) reprojection.} We detect straight edges in the image. For each edge, we use predicted depth~\cite{yang2024} and camera intrinsics~\cite{veicht2024} to fit a 3D plane on each side. We project their intersection line onto the image and measure the median perpendicular distance from points on the observed edge to the projected line.
-\captionof{figure}{Two tiled walls meet along the green segment in this detail of a real test photograph. The cyan strips supply the two plane fits. The red line projects their intersection and passes within a median distance of 0.64 px of the observed segment in the original image.}\label{fig:line-example}
-\end{minipage}\hfill
-\begin{minipage}[c]{0.31\linewidth}
+\textbf{2-plane intersection (line) reprojection.} We detect straight edges in the image. For each edge, we use predicted depth~\cite{yang2024} and camera intrinsics~\cite{veicht2024} to fit a 3D plane on each side. We project their intersection line onto the image and measure the median perpendicular distance from points on the observed edge to the projected line. Figure~\ref{fig:line-example} shows an example.
+
+\begin{figure}[!ht]
 \centering
-\includegraphics[width=0.75\linewidth]{figs/intersection_reproj_c0108.png}
-\end{minipage}
-\end{minipage}\par
+\includegraphics[width=0.42\linewidth]{figs/intersection_reproj_c0108.png}
+\caption{Two tiled walls meet along the green segment in this detail of a real test photograph. The cyan strips supply the two plane fits. The red line projects their intersection and passes within a median distance of 0.64 px of the observed segment in the original image.}\label{fig:line-example}
+\end{figure}
+
 
 % Source: results/vertex_reproj/artifacts.zip, review_overlays/88e9e6b66d0303b0.png; same crop as the two-plane figure.
-\noindent\begin{minipage}{\linewidth}
-\begin{minipage}[c]{0.65\linewidth}
-\textbf{3-plane intersection (vertex) reprojection.} We detect Y junctions where three image segments meet and fit a 3D plane to each of the three surrounding regions. We project the point where the planes intersect onto the image and measure its distance from the observed junction. For both methods, the image score is the median error across accepted candidates, normalized by the image diagonal.
-\captionof{figure}{The same wall edge ends where both walls meet the floor. The shaded sectors show the samples from each surface. The green rays meet at the observed corner, and the red circle marks the projected vertex, 2.36 px away in the original image.}\label{fig:vertex-example}
-\end{minipage}\hfill
-\begin{minipage}[c]{0.31\linewidth}
+\textbf{3-plane intersection (vertex) reprojection.} We detect Y junctions where three image segments meet and fit a 3D plane to each of the three surrounding regions. We project the point where the planes intersect onto the image and measure its distance from the observed junction. Figure~\ref{fig:vertex-example} shows an example. For both methods, the image score is the median error across accepted candidates, normalized by the image diagonal.
+
+\begin{figure}[!ht]
 \centering
-\includegraphics[width=0.75\linewidth]{figs/vertex_reproj_c0108.png}
-\end{minipage}
-\end{minipage}\par
+\includegraphics[width=0.42\linewidth]{figs/vertex_reproj_c0108.png}
+\caption{The same wall edge ends where both walls meet the floor. The shaded sectors show the samples from each surface. The green rays meet at the observed corner, and the red circle marks the projected vertex, 2.36 px away in the original image.}\label{fig:vertex-example}
+\end{figure}
+
 
 \textbf{Depth--normal agreement.} The surface normal implied by predicted depth (Depth Anything V2 Metric~\cite{yang2024} with GeoCalib intrinsics~\cite{veicht2024}) should agree with the normal predicted directly from the image (Marigold Normals~\cite{ke2025}). At each pixel we measure $E = 1 - N_D \cdot N_P$, where $N_D$ and $N_P$ are the two unit normals. The image score is the mean of $E$ over all valid pixels.
 
