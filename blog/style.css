@@ -171,13 +171,31 @@ button[aria-pressed=true] { font-weight: 600; }
   .pipeline li:nth-child(3)::before { content: none; }
 }
 
-/* Highlights for review: delete the .added, table.added and mark rules below to drop them */
-.added { background: #fff3a3; padding: .6rem .8rem; margin-inline: -.8rem; border-radius: 4px; }
-.strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 0 0 .4rem; }
-.strip figure { margin: 0; font: 11px var(--sans); }
-.strip img { aspect-ratio: auto; }
-@media (max-width: 680px) { .strip { grid-template-columns: repeat(4, 1fr); } }
-mark { background: #fff3a3; color: inherit; padding: 0 .1em; }
 .kicker { font: 13px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #555; margin-bottom: .5rem; }
 .note { font: 13px/1.5 var(--sans); color: #555; }
-table.added { margin-inline: 0; padding: 0; }
+.ours th, .ours td { font-weight: 650; }
+.strip {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 16px 10px;
+  margin: 1.5rem 0 .4rem;
+}
+.strip figure { grid-column: span 2; font-size: 13px; }
+.strip figure:nth-child(5) { grid-column: 2 / span 2; }
+.surface-plot { margin: 1.6rem 0; }
+.bars { font: 13px/1.4 var(--sans); font-variant-numeric: tabular-nums; text-align: left; color: #222; }
+.bars strong { display: block; margin-bottom: .6rem; text-align: center; }
+.bars > div { display: grid; grid-template-columns: 9rem 1fr 3.4rem; align-items: center; min-height: 30px; gap: 8px; }
+.bars span:last-child { text-align: right; }
+.bars i { position: relative; height: 12px; }
+.bars i::before { content: ""; position: absolute; left: 50%; top: -9px; height: 30px; border-left: 1px solid #888; }
+.bars i::after { content: ""; position: absolute; height: 100%; width: var(--width); }
+.bars .positive::after { left: 50%; background: #222; }
+.bars .negative::after { right: 50%; background: #aaa; }
+.cases .bars > div { grid-template-columns: 7.2rem 1fr 2.9rem; gap: 5px; }
+@media (max-width: 600px) {
+  .strip { gap: 12px 4px; }
+  .strip figure { font-size: clamp(10px, 2.8vw, 13px); }
+  .surface-plot.cases { grid-template-columns: 1fr; row-gap: .8rem; }
+  .bars > div { grid-template-columns: 7.2rem 1fr 2.9rem; gap: 5px; }
+}

@@ -2,21 +2,7 @@
 
 Open [index.html](index.html) for the current article. The old review copy (`proposed.html`) has been deleted; its useful parts are in `index.html`.
 
-## Story restructure (Claude, 2026-12-15)
-
-`index.html` now follows the order the work happened: kicker "CS 180/280 Final Project" → Motivation (why detection matters, class inspiration, pointer to the paper) → Background (pixel, embedding and training-free detectors, then Farid and Sarkar) → Handcrafted tests (each tied to a lecture) → Dataset and evaluation → Initial results (rule table, moved from the appendix) → Learning from 3D reconstructions → Evaluation (full comparison table, moved from the appendix) and FLUX.1 → Additional experiments → Discussion.
-
-Every new or rewritten sentence is wrapped in `<mark>` (yellow); new figures and tables carry `class="added"`. Text that was only moved is not highlighted. Three references are new (CNNSpot, NPR, AEROBLADE), and all citation numbers were renumbered by first appearance. To drop the highlighting, delete the `.added`, `table.added` and `mark` rules at the end of `style.css`.
-
-## Yellow blocks in index.html (added by Claude, 2026-12-15)
-
-Three figures from the review copy that were not yet in the article are now in `index.html`, highlighted yellow (`.added` in `style.css`):
-
-- the per-surface attribution bar chart (`chart_attribution.png`) in the case study, which shows the floor result the text describes;
-- the surface-removal bar charts (`probe_sd3_bars.png`, `probe_real_bars.png`) below the patch maps; each bar is the full score minus the score with that surface removed;
-- the seven-source "green tile bathroom" strip (`c0247_*.jpg`) in the FLUX.1 section.
-
-To keep them and drop the highlight, delete the `.added` rule at the end of `style.css`. To drop one, delete its `<figure class="... added">` block.
+The article incorporates the editorial review. The case study uses HTML bars styled in `style.css`. The values come from `colab/results/phase3/attribution_summary.csv` (per_point_gap) and `occlusion_regions.csv` (score_drop for c0788_sd3_0 and c0945_real_0). The two example charts share a scale. The bathroom comparison uses seven images in two rows.
 
 ## Interactive figures
 
