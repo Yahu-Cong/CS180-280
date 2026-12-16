@@ -17,15 +17,14 @@
       <span>Yahu Cong</span> <span>Alexander Tsai</span>
       <span>Jiankang Chang</span> <span>Arjun Arin Nanduri</span>
     </div>
-    <div>UC Berkeley · COMPSCI 180/280 · Fall 2026</div>
+    <div>UC Berkeley · Fall 2026</div>
     <div class="links"><a href="https://github.com/Yahu-Cong/CS180-280/blob/main/final_report/final_report.pdf">Paper (PDF)</a> · <a href="https://github.com/Yahu-Cong/CS180-280/tree/main">Code</a></div>
   </header>
   <section>
     <h2>Motivation</h2>
     <p>AI image generators can now produce pictures that are hard to tell apart from photographs. That makes it easier to use generated images to commit fraud or spread misinformation. When we were deciding what to work on, we wanted a project with a real-world application. As image generators improve, we need to keep exploring new ways to detect the images they produce.</p>
     <p>Much of our class was about how a camera turns a 3D scene into a 2D image. We studied vanishing points, measured heights from a single view and worked with homographies. That gave us our first clue! What if we went in the other direction and reconstructed a 3D scene from a 2D image?</p>
-    <p>The photographs we take every day capture 3D scenes. Image generators learn from these photographs, but the scenes they generate don’t have to obey the same physical constraints.</p>
-    <p>Our study explores whether 3D cues can help us distinguish a real photograph from an AI-generated image.</p>
+    <p>The photographs we take every day capture 3D scenes. Image generators learn from these photographs, but the scenes they generate don’t have to obey the same physical constraints. Our study explores whether 3D cues can help us distinguish a real photograph from an AI-generated image.</p>
   </section>
 
   <section>
@@ -96,7 +95,7 @@
 
   <section>
     <h2>Dataset and evaluation protocol</h2>
-    <p>To find out whether the tests could tell real images from generated ones, we needed photographs and generated images based on the same captions. We restricted the study to indoor scenes to limit variation in depth estimation across settings. In our ablation study, we used the indoor version of Depth Anything V2.<sup><a id="cite-9" href="#ref-9" aria-label="Reference 9">[9]</a></sup></p>
+    <p>To find out whether the tests could tell real images from generated ones, we needed photographs and generated images based on the same captions. We restricted the study to indoor scenes to limit variation in depth estimation across settings and ultimately used the indoor version of Depth Anything V2.<sup><a id="cite-9" href="#ref-9" aria-label="Reference 9">[9]</a></sup></p>
     <p>We selected 1,442 indoor photographs from MS COCOAI<sup><a id="cite-10" href="#ref-10" aria-label="Reference 10">[10]</a></sup> and the 7,210 images that five generators produced from their captions. We used 1,012 photographs for training, 209 for validation and 221 for testing.</p>
     <div class="samples">
       <figure><img src="figures/real.png" alt="Photograph of a kitchen with wooden cabinets">Real photograph</figure>
@@ -115,7 +114,7 @@
 
   <section>
     <h2>Initial results</h2>
-    <p>Most of our handcrafted tests performed close to chance (0.5 AUROC). Four of the five scores on the test set fell between 0.448 and 0.521.</p>
+    <p>Most of our handcrafted tests performed close to chance (0.5 AUROC).</p>
     <table aria-label="Geometric rules, AUROC">
       <thead><tr><th>AUROC</th><th>Test</th><th>FLUX.1</th></tr></thead>
       <tbody>
@@ -204,7 +203,7 @@
 
   <section>
     <h2>Ablation studies</h2>
-    <p>We ran several ablation studies to see how much of our model’s success we could attribute to the learned 3D features. Changing the depth estimator made little difference, but pretraining the encoder gave us a clear advantage.</p>
+    <p>We also ran several ablation studies to see how much of our model’s success we could attribute to the learned 3D features. Changing the depth estimator made little difference, but pretraining the encoder gave us a clear advantage.</p>
     <ul class="ablations">
       <li><strong>Changing the depth estimator.</strong> Replacing MoGe-2 with Depth Anything V2 and GeoCalib lowered AUROC by 0.004, from 0.888 to 0.884.</li>
       <li><strong>Changing the encoder.</strong> Sonata,<sup><a id="cite-14" href="#ref-14" aria-label="Reference 14">[14]</a></sup> pretrained exclusively on 3D data, reached 0.870 AUROC, a decrease of 0.018.</li>
@@ -257,9 +256,9 @@
 
   <section>
     <h2>Discussion and limitations</h2>
-    <p>From geometry alone, our classifier reached <strong>0.888 AUROC</strong> on the original test set and <strong>0.774</strong> on images from FLUX.1, a generator it hadn’t seen during training. With color (3D + RGB), those scores rose to <strong>0.935</strong> and <strong>0.853</strong>, respectively.</p>
-    <p>Our work is still exploratory. Image-based methods such as UnivFD scored higher on both tests. One advantage of our approach is that we can trace predictions back to individual surfaces in a scene. This could be particularly useful for businesses investigating fraud involving AI-generated images.</p>
-    <p>In future work, we’d like to test a wider variety of scenes and image sources. We’d also like to unfreeze the backbone of our 3D reconstruction model and train the entire pipeline end to end.</p>
+    <p>Our model showed both strongly differential and generalization ability. From geometry alone, we reached <strong>0.888 AUROC</strong> on the original test set and <strong>0.774</strong> on images from FLUX.1, an out-of-distribution generator. With color (3D + RGB), those scores rose to <strong>0.935</strong> and <strong>0.853</strong>, respectively.</p>
+    <p>While image-based methods such as UnivFD scored higher on both tests, we frame our work as exploratory and invite others to further explore this promising direction. One clear advantage of our approach is that we can trace predictions back to individual surfaces in a scene. This could be particularly useful for businesses that require interpretable results when investigating fraud involving AI-generated images.</p>
+    <p>In future work, we’d like to test a wider variety of scenes and image sources. We’d also like to unfreeze the backbone of our 3D reconstruction model and train the entire pipeline.</p>
   </section>
 
   <section>
